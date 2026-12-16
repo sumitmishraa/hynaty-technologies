@@ -1,110 +1,163 @@
 import type { ImageMetadata } from 'astro';
-import analyst from '../assets/photos/analyst.jpg';
-import coding from '../assets/photos/coding.jpg';
+import type { ServiceId } from './services';
+import blueCables from '../assets/photos/blue-cables.jpg';
+import boardroom from '../assets/photos/boardroom.jpg';
+import call from '../assets/photos/call.jpg';
 import connaught from '../assets/photos/connaught.jpg';
-import designer from '../assets/photos/designer.jpg';
-import laptopsTable from '../assets/photos/laptops-table.jpg';
-import metro from '../assets/photos/metro.jpg';
-import notes from '../assets/photos/notes.jpg';
-import phone from '../assets/photos/phone.jpg';
-import planningCards from '../assets/photos/planning-cards.jpg';
-import roadmap from '../assets/photos/roadmap.jpg';
-import skyline from '../assets/photos/skyline.jpg';
-import teamWindow from '../assets/photos/team-window.jpg';
+import controlRoom from '../assets/photos/control-room.jpg';
+import dataHall from '../assets/photos/data-hall.jpg';
+import delhi from '../assets/photos/delhi.jpg';
+import fibre from '../assets/photos/fibre.jpg';
+import hospital from '../assets/photos/hospital.jpg';
+import monitors from '../assets/photos/monitors.jpg';
+import optics from '../assets/photos/optics.jpg';
+import patching from '../assets/photos/patching.jpg';
+import payment from '../assets/photos/payment.jpg';
+import reports from '../assets/photos/reports.jpg';
+import review from '../assets/photos/review.jpg';
+import shop from '../assets/photos/shop.jpg';
+import startup from '../assets/photos/startup.jpg';
+import sticky from '../assets/photos/sticky.jpg';
+import talking from '../assets/photos/talking.jpg';
+import tangled from '../assets/photos/tangled.jpg';
 import technician from '../assets/photos/technician.jpg';
-import warehouse from '../assets/photos/warehouse.jpg';
+import tidy from '../assets/photos/tidy.jpg';
+import truck from '../assets/photos/truck.jpg';
+import unplugged from '../assets/photos/unplugged.jpg';
 import whiteboard from '../assets/photos/whiteboard.jpg';
-import meeting from '../assets/photos/meeting.jpg';
-import developers from '../assets/photos/developers.jpg';
-import securityScreen from '../assets/photos/security-screen.jpg';
-import cables from '../assets/photos/cables.jpg';
-import doctor from '../assets/photos/doctor.jpg';
-import saris from '../assets/photos/saris.jpg';
-import mill from '../assets/photos/mill.jpg';
+import wireframes from '../assets/photos/wireframes.jpg';
 
 interface Entry {
   src: ImageMetadata;
   alt: string;
+  /** Photographer, credited in the footer of every page that uses the picture. */
   by: string;
-  /** Page on unsplash.com/photos/ */
+  /** The page is unsplash.com/photos/ followed by this. */
   source: string;
 }
 
-// Every picture on the site. All are free for commercial use under the Unsplash licence
-// (https://unsplash.com/license). None shows Hynaty's own people, clients or office:
-// to use your own, replace the file in src/assets/photos and update the alt text here.
+// Every photograph is used under the Unsplash licence (unsplash.com/license): free for commercial use.
+// None of them shows Hynaty's own staff, clients or office.
 export const photos = {
-  'team-window': {
-    src: teamWindow,
-    alt: 'A small group talking around a wooden table, seen through an office window',
-    by: 'Redd Francisco',
-    source: 'people-sitting-on-chair-5U_28ojjgms',
+  fibre: {
+    src: fibre,
+    alt: 'Yellow fibre-optic cables plugged into rows of green connectors in a network rack',
+    by: 'Kirill Sh',
+    source: 'fiber-optic-cables-in-network-switch-eVWWr6nmDf8',
   },
-  warehouse: {
-    src: warehouse,
-    alt: 'A worker carrying a sack on one shoulder past tall stacks in a pale green warehouse',
-    by: 'Ajith S',
-    source: 'woman-in-blue-long-sleeve-shirt-and-black-pants-standing-on-gray-concrete-floor-FDLTHjU_k0Q',
+  tangled: {
+    src: tangled,
+    alt: 'A server rack buried under hundreds of loose, tangled cables',
+    by: 'Ivan N',
+    source: 'a-bunch-of-wires-and-wires-in-a-room-AfStyhXC5kM',
   },
-  roadmap: {
-    src: roadmap,
-    alt: 'A hand pointing at the second step of a plan drawn on a whiteboard',
-    by: 'Slidebean',
-    source: 'person-writing-on-white-board-iW9oP7Ljkbg',
+  tidy: {
+    src: tidy,
+    alt: 'Blue network cables bundled neatly and plugged into a rack in order',
+    by: 'U. Storsberg',
+    source: 'a-blue-and-black-machine-_MauPmUJJ08',
   },
-  analyst: {
-    src: analyst,
-    alt: 'A woman with glasses smiling at what she reads on her laptop',
-    by: 'Veera Batlu',
-    source: 'a-woman-sitting-in-front-of-a-laptop-computer-_UVUzbC-kIM',
+  'data-hall': {
+    src: dataHall,
+    alt: 'A bright aisle between rows of dark server cabinets in a data centre',
+    by: 'Paul Hanaoka',
+    source: 'a-long-hallway-with-glass-doors-leading-to-another-room-s0XabTAKvak',
   },
-  coding: {
-    src: coding,
-    alt: 'Hands typing code on a laptop beside a window, with a mug and a plant on the desk',
-    by: 'Nubelson Fernandes',
-    source: 'person-coding-on-laptop-workspace-UcYBL5V0xWQ',
+  monitors: {
+    src: monitors,
+    alt: 'A developer working at two screens filled with code in a dark room',
+    by: 'Mohammad Rahmani',
+    source: 'man-in-black-long-sleeve-shirt-using-computer-_Fx34KeqIEw',
   },
-  technician: {
-    src: technician,
-    alt: 'A technician in an orange vest wiring equipment inside a server cabinet',
-    by: 'Valentin Lacoste',
-    source: 'technician-working-on-server-equipment-with-tools-ufT32_VFS-I',
+  wireframes: {
+    src: wireframes,
+    alt: 'A hand sketching the screens of a mobile app on paper',
+    by: 'Amélie Mourichon',
+    source: 'person-holding-pen-near-paper-sv8oOQaUb-o',
   },
-  'laptops-table': {
-    src: laptopsTable,
-    alt: 'Three people working on laptops around one wooden table',
-    by: 'Annie Spratt',
-    source: 'selective-focus-photography-of-woman-and-man-using-macbook-pro-on-table-dWYU3i-mqEo',
+  reports: {
+    src: reports,
+    alt: 'An analyst at a desk reading a bar chart on a laptop',
+    by: 'litoon dev',
+    source: 'a-man-sitting-in-front-of-a-laptop-computer-NOZETh4j2FE',
   },
-  notes: {
-    src: notes,
-    alt: 'A woman writing in a notebook beside her laptop at a sunlit table',
-    by: 'Sweet Life',
-    source: 'a-woman-sitting-at-a-table-with-a-laptop-TJTw4djEhGg',
+  'control-room': {
+    src: controlRoom,
+    alt: 'An operator watching a wall of monitoring screens in a control room',
+    by: 'Tasha Kostyuk',
+    source: 'a-man-sitting-in-front-of-multiple-monitors-TtMKq3lJm-U',
+  },
+  patching: {
+    src: patching,
+    alt: 'An engineer plugging network cables into a server rack',
+    by: 'ThisisEngineering',
+    source: 'man-in-black-and-white-plaid-dress-shirt-zBLtU0zbJcU',
   },
   whiteboard: {
     src: whiteboard,
-    alt: 'Two people sketching a system together on a whiteboard',
+    alt: 'Two colleagues drawing a system plan on a whiteboard',
     by: 'Kaleidico',
-    source: 'two-people-drawing-on-whiteboard-26MJGnCM0Wc',
+    source: 'man-wearing-gray-polo-shirt-beside-dry-erase-board-3V8xo5Gbusk',
   },
-  designer: {
-    src: designer,
-    alt: 'A man in a grey sweatshirt working on a page layout on a large screen',
-    by: 'Studio Republic',
-    source: 'man-in-gray-sweatshirt-sitting-on-chair-in-front-of-imac-fotKKqWNMQ4',
+  payment: {
+    src: payment,
+    alt: 'A customer holding a bank card over a payment terminal',
+    by: 'Nathana Rebouças',
+    source: 'a-person-holding-a-credit-card-in-front-of-a-machine-3YSDTzqnVtQ',
   },
-  metro: {
-    src: metro,
-    alt: 'A Delhi Metro train on its raised track among palm trees',
+  shop: {
+    src: shop,
+    alt: 'A shopkeeper sitting among glass cabinets packed with bangles',
+    by: 'Lewis J Goetz',
+    source: 'man-holding-newspaper-APW4dNHPxJs',
+  },
+  truck: {
+    src: truck,
+    alt: 'A painted goods truck on an Indian highway with Horn Please written across the back',
+    by: 'Siddhesh Mangela',
+    source: 'a-large-truck-driving-down-a-street-next-to-a-white-car-IXi9rM9yMPM',
+  },
+  hospital: {
+    src: hospital,
+    alt: 'A clean, empty hospital corridor with green waiting chairs',
+    by: 'Tasha Kostyuk',
+    source: 'empty-hospital-corridor-with-benches-and-doors-Pk-KuizxQv8',
+  },
+  startup: {
+    src: startup,
+    alt: 'A modern shared office with blue seating, white desks and black chairs',
+    by: 'The Yardcoworking',
+    source: 'modern-office-space-with-blue-seating-and-desks-hhkbgL35J5I',
+  },
+  boardroom: {
+    src: boardroom,
+    alt: 'A team around a long meeting table listening to a colleague at a screen',
+    by: 'Smartworks Coworking',
+    source: 'people-sitting-at-the-table-looking-to-another-person-standing-in-front-of-them-Uz8THWPXwhI',
+  },
+  talking: {
+    src: talking,
+    alt: 'Two men sitting and talking in a bright courtyard',
+    by: 'DP Singh Bhullar',
+    source: 'two-men-talking-on-sunlit-patio-9EvHU74U0-Q',
+  },
+  optics: {
+    src: optics,
+    alt: 'Aqua fibre cables plugged into a switch, its port lights glowing orange',
+    by: 'Lightsaber Collection',
+    source: 'a-bunch-of-wires-that-are-connected-to-a-server-T-IN5o3kxyA',
+  },
+  delhi: {
+    src: delhi,
+    alt: 'The roofs of New Delhi with high towers on the horizon',
     by: 'Zoshua Colah',
-    source: 'delhi-metro-train-on-elevated-track-1vqKMMOfmQs',
+    source: 'urban-cityscape-in-new-delhi-Or21sB2eYU8',
   },
-  phone: {
-    src: phone,
-    alt: 'A man with round glasses and a marigold T-shirt smiling on a phone call',
-    by: 'Alok Singh',
-    source: 'a-man-with-glasses-talking-on-a-cell-phone-pqlWwAMfOOI',
+  call: {
+    src: call,
+    alt: 'A man in a chair on a balcony, talking on his phone',
+    by: 'Paras Kapoor',
+    source: 'a-man-sitting-in-a-chair-talking-on-a-cell-phone-hC2WPoZMRUg',
   },
   connaught: {
     src: connaught,
@@ -112,60 +165,46 @@ export const photos = {
     by: 'Deepak Swarnkar',
     source: 'a-large-white-building-sitting-on-the-side-of-a-street-DLIo9wm1zso',
   },
-  'planning-cards': {
-    src: planningCards,
-    alt: 'A hand pinning a screen design to a wall of plans joined up with thread',
-    by: 'Alvaro Reyes',
-    source: 'person-working-on-blue-and-white-paper-on-board-qWwpHwip31M',
+  technician: {
+    src: technician,
+    alt: 'A technician in an orange vest wiring equipment inside a server cabinet',
+    by: 'Valentin Lacoste',
+    source: 'technician-working-on-server-equipment-with-tools-ufT32_VFS-I',
   },
-  skyline: {
-    src: skyline,
-    alt: 'Office towers rising behind a green park under a blue sky in New Delhi',
-    by: 'Nitin Taiwal',
-    source: 'a-view-of-a-park-with-a-lot-of-trees-and-buildings-in-the-background-dG_Nm9ZMvXM',
+  unplugged: {
+    src: unplugged,
+    alt: 'A hand holding an unplugged network cable in front of an empty blue socket',
+    by: '2H Media',
+    source: 'a-person-holding-a-blue-and-white-object-in-their-hand-HAWbM1VDBQI',
   },
-  meeting: {
-    src: meeting,
-    alt: 'Six colleagues with laptops around a conference table, city blocks behind them',
-    by: 'Ngital',
-    source: 'six-colleagues-collaborating-around-a-conference-table-with-laptops-RdEFWm0N84o',
+  'blue-cables': {
+    src: blueCables,
+    alt: 'Dark blue network cables falling in order from a patch panel with small yellow lights',
+    by: 'Scott Rodgerson',
+    source: 'a-bunch-of-blue-wires-connected-to-each-other-PSpf_XgOM5w',
   },
-  developers: {
-    src: developers,
-    alt: 'Developers working side by side on laptops at a long white table',
-    by: 'Ofspace LLC',
-    source: 'a-group-of-people-sitting-around-a-table-with-laptops-TSqG5q3zRQs',
+  review: {
+    src: review,
+    alt: 'Two people reviewing code together on a laptop',
+    by: 'Christina @ wocintechchat.com M',
+    source: 'woman-using-macbook-FVgECvTjlBQ',
   },
-  'security-screen': {
-    src: securityScreen,
-    alt: 'A screen listing the security and privacy state of a computer, with ticks and warnings',
-    by: 'Zulfugar Karimov',
-    source: 'a-security-and-privacy-dashboard-with-its-status--nBClEqKKVM',
-  },
-  cables: {
-    src: cables,
-    alt: 'Blue and white network cables plugged into a numbered panel',
-    by: 'Jordan Harrison',
-    source: 'blue-utp-cord-40XgDxBfYXM',
-  },
-  doctor: {
-    src: doctor,
-    alt: 'A young doctor in a white coat with a stethoscope, arms folded, against a red wall',
-    by: 'Fotos',
-    source: 'a-woman-in-a-white-coat-H9lg5Noj660',
-  },
-  saris: {
-    src: saris,
-    alt: 'Mannequins in bright orange saris in a shop window',
-    by: 'Ranmali Kirinde',
-    source: 'mannequins-in-traditional-indian-saris-displayed-in-store-window-NLxe33-GgVU',
-  },
-  mill: {
-    src: mill,
-    alt: 'Teal weaving machinery in a long, bright textile mill',
-    by: 'Lalit Kumar',
-    source: 'a-large-room-with-blue-machines-uDoezY1cPLY',
+  sticky: {
+    src: sticky,
+    alt: 'Two colleagues arranging a project plan on a glass wall with paper notes',
+    by: 'airfocus',
+    source: 'people-collaborating-on-project-plan-v89zhr0iBFY',
   },
 } satisfies Record<string, Entry>;
 
 export type PhotoName = keyof typeof photos;
+
+export const servicePhoto: Record<ServiceId, { name: PhotoName; focus: string }> = {
+  consulting: { name: 'whiteboard', focus: '50% 40%' },
+  cloud: { name: 'data-hall', focus: '50% 60%' },
+  web: { name: 'wireframes', focus: '60% 35%' },
+  devops: { name: 'monitors', focus: '55% 40%' },
+  data: { name: 'reports', focus: '62% 50%' },
+  security: { name: 'control-room', focus: '50% 60%' },
+  it: { name: 'patching', focus: '60% 45%' },
+};

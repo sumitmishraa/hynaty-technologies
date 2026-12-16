@@ -1,54 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ribbons from '../components/Ribbons.astro';
+import Photo from '../components/Photo.astro';
 import { site } from '../data/site';
 ---
 
-<Base title={`Page not found | ${site.shortName}`} description="This page does not exist. Go back to the home page, or contact us." noindex>
-  <section>
-    <Ribbons />
-    <div>
-      <h1>This page is not here</h1>
-      <p class="lead">Start again from the home page, or tell us what you were looking for.</p>
+<Base
+  title={`Page not found | ${site.shortName}`}
+  description="This page does not exist. Go back to the home page, or contact us."
+  credits={['unplugged']}
+  noindex
+>
+  <section class="dark">
+    <div class="say">
+      <h1>This page is not connected</h1>
+      <p class="lead">The link may be old or mistyped. Start again from the home page, or tell us what you were looking for.</p>
       <p class="actions">
         <a class="button" href="/">Go to the home page</a>
         <a class="button quiet" href="/contact">Contact us</a>
       </p>
     </div>
+    <Photo name="unplugged" focus="50% 50%" ratio="auto" sizes="(min-width: 60rem) 60vw, 100vw" eager />
   </section>
 </Base>
 
 <style>
   section {
-    position: relative;
     display: grid;
-    place-items: center;
     min-height: calc(100svh - var(--bar));
-    padding: 3rem var(--margin);
-    overflow: clip;
-    background: var(--lilac);
-    text-align: center;
   }
 
-  div {
-    position: relative;
+  .say {
     display: grid;
-    justify-items: center;
+    align-content: center;
+    justify-items: start;
     gap: 1.5rem;
-    max-width: 38rem;
+    padding: 3rem var(--margin);
   }
 
-  .actions {
-    justify-content: center;
+  h1 {
+    font-size: clamp(2.125rem, 1.4rem + 3vw, 4rem);
   }
 
-  @media (max-width: 59.99rem) {
+  section :global(.photo) {
+    min-height: 18rem;
+    border-radius: 0;
+  }
+
+  @media (min-width: 60rem) {
     section {
-      align-items: start;
-    }
-
-    section :global(.ribbons svg) {
-      height: 45%;
+      grid-template-columns: 2fr 3fr;
     }
   }
 </style>

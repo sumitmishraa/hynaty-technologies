@@ -1,28 +1,30 @@
-/* 60% white and warm grey, 30% violet and blue, 10% orange. Orange is kept for buttons. */
+/* 60% white and cool grey, 30% ink navy, 10% fibre yellow. Yellow is for the main action and the live cable. */
 :root {
   --white: #fff;
-  --grey: #f4f3f0;
-  --lilac: #f5efff;
-  --lilac-deep: #e6d8fd;
-  --violet: #7522e8;
-  --blue: #3f0af8;
-  --pink: #f059c6;
-  --coral: #fd7195;
-  --orange: #fb8e4d;
-  --orange-up: #ffa469;
-  --ink: #16151c;
-  --ink-soft: #595965;
+  --mist: #eef2f5;
+  --mist-2: #dbe4eb;
+  --ink: #0b1b2b;
+  --ink-2: #14293d;
+  --ink-3: #213d57;
+  --soft: #42566a;
+  --soft-on-ink: #bccad6;
+  --yellow: #ffc91f;
+  --yellow-up: #ffd75a;
+  --aqua: #0a7e8c;
+  --aqua-up: #4cc9d6;
+  --wrong: #a3271b;
 
-  --face: 'Inter Variable', system-ui, sans-serif;
-  --h1: clamp(2.375rem, 1.35rem + 4.1vw, 4.5rem);
-  --h2: clamp(2rem, 1.35rem + 2.5vw, 3.375rem);
-  --h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
-  --lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --head: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --text: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --h1: clamp(2.125rem, 1.1rem + 4.4vw, 5rem);
+  --h2: clamp(1.875rem, 1.35rem + 2.2vw, 3.25rem);
+  --h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --lead: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
 
-  --margin: clamp(1.25rem, 5vw, 5rem);
-  --section: clamp(4.5rem, 8.5vw, 8.5rem);
-  --gap: clamp(1rem, 1.7vw, 1.5rem);
-  --round: clamp(1.25rem, 2.2vw, 2rem);
-  --bar: 5rem;
+  --margin: clamp(1.25rem, 4.5vw, 4.5rem);
+  --section: clamp(4.5rem, 8vw, 8rem);
+  --gap: clamp(1rem, 1.8vw, 1.75rem);
+  --round: 4px;
+  --bar: 4.75rem;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }

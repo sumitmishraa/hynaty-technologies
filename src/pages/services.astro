@@ -6,190 +6,204 @@ import Icon from '../components/Icon.astro';
 import CallBand from '../components/CallBand.astro';
 import { site } from '../data/site';
 import { services, problems, type ServiceId } from '../data/services';
-import type { PhotoName } from '../data/images';
+import { servicePhoto } from '../data/images';
 
-const views: Record<ServiceId, { photo: PhotoName; focus: string }> = {
-  consulting: { photo: 'roadmap', focus: '60% 50%' },
-  cloud: { photo: 'cables', focus: '50% 50%' },
-  web: { photo: 'coding', focus: '50% 45%' },
-  devops: { photo: 'developers', focus: '78% 45%' },
-  data: { photo: 'analyst', focus: '50% 40%' },
-  security: { photo: 'security-screen', focus: '15% 60%' },
-  it: { photo: 'technician', focus: '50% 48%' },
-};
 const needOf = (id: ServiceId) => problems.find((p) => p.start === id)!.id;
 ---
 
 <Base
   title={`IT services | Cloud, web, DevOps, data, security and support | ${site.name}`}
   description="Seven IT services from one team in New Delhi: consulting, cloud, web and app development, DevOps, data analytics, cyber security and managed IT."
-  credits={['designer', 'roadmap', 'cables', 'coding', 'developers', 'analyst', 'security-screen', 'technician']}
+  credits={['optics', ...services.map((s) => servicePhoto[s.id].name)]}
 >
-  <PageHero photo="designer" focus="45% 50%">
-    <h1>Seven services, one team</h1>
-    <p class="lead">Start with a plan, or go straight to the part that hurts. Each one lists the signs, the work and the steps.</p>
-    <p class="actions"><a class="button" href="/contact">Tell us the problem</a></p>
+  <PageHero title="Seven services, one accountable team" photo="optics" focus="50% 55%">
+    <p class="lead">
+      Start with a plan, or go straight to the part that hurts. Each service below lists the signs, the work, the steps and the
+      tools.
+    </p>
   </PageHero>
 
-  <nav class="wrap jump" aria-label="Services on this page">
-    {
-      services.map((s) => (
-        <a href={`#${s.id}`}>
-          <Icon name={s.id} />
-          {s.name}
-        </a>
-      ))
-    }
-  </nav>
+  <div class="wrap page">
+    <nav aria-label="Services on this page">
+      <ul>
+        {
+          services.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>
+                <Icon name="port" />
+                {s.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-  <div class="wrap all">
-    {
-      services.map((s) => (
-        <section id={s.id} aria-labelledby={`${s.id}-name`}>
-          <div class="card on-colour">
-            <Icon name={s.id} />
-            <h2 id={`${s.id}-name`}>{s.name}</h2>
-            <p class="line">{s.headline}</p>
-            <p>{s.intro}</p>
-            <a class="button" href={`/contact?need=${needOf(s.id)}`} aria-label={`Ask about this: ${s.name}`}>
-              Ask about this
-            </a>
-          </div>
-          <Photo name={views[s.id].photo} focus={views[s.id].focus} ratio="auto" sizes="(min-width: 60rem) 56vw, 92vw" />
-          <div class="facts">
-            <div>
-              <h3>You may recognise</h3>
-              <ul>
-                {s.problems.map((p) => (
-                  <li>{p}</li>
-                ))}
-              </ul>
+    <div class="all">
+      {
+        services.map((s) => (
+          <section id={s.id} aria-labelledby={`${s.id}-name`}>
+            <div class="top">
+              <h2 id={`${s.id}-name`}>{s.name}</h2>
+              <p class="lead">{s.intro}</p>
             </div>
-            <div>
-              <h3>What is included</h3>
-              <ul class="ticks">
-                {s.includes.map((p) => (
-                  <li>
-                    <Icon name="check" />
-                    {p}
-                  </li>
-                ))}
-              </ul>
+            <Photo {...servicePhoto[s.id]} ratio="auto" sizes="(min-width: 60rem) 64vw, 92vw" />
+            <div class="work">
+              <div class="signs">
+                <h3>Signs you need it</h3>
+                <ul>
+                  {s.problems.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>What is included</h3>
+                <ul class="ticks">
+                  {s.includes.map((p) => (
+                    <li>
+                      <Icon name="check" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <div>
-              <h3>How it runs</h3>
-              <ol>
-                {s.steps.map((p) => (
-                  <li>{p}</li>
-                ))}
-              </ol>
+            <div class="run">
+              <div>
+                <h3>How it runs</h3>
+                <ol>
+                  {s.steps.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <h3>Often used for</h3>
+                <ul>
+                  {s.uses.map((p) => (
+                    <li>{p}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Tools and methods</h3>
+                <p>{s.tools.join(', ')}</p>
+                <a class="button" href={`/contact?need=${needOf(s.id)}`} aria-label={`Ask about this: ${s.name}`}>
+                  Ask about this
+                </a>
+              </div>
             </div>
-            <div>
-              <h3>Often used for</h3>
-              <ul class="uses">
-                {s.uses.map((p) => (
-                  <li>{p}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      ))
-    }
+          </section>
+        ))
+      }
+    </div>
   </div>
 
   <CallBand title="Not sure which one you need?" line="Describe the problem. We will tell you which of the seven it belongs to." />
 </Base>
 
+<script>
+  // Marks the service being read in the side menu.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.page nav a')].map((a) => [a.hash.slice(1), a] as const),
+  );
+  const watch = new IntersectionObserver(
+    (entries) => {
+      const now = entries.find((e) => e.isIntersecting);
+      if (!now) return;
+      links.forEach((a, id) => (id === now.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    },
+    { rootMargin: '-30% 0px -65% 0px' },
+  );
+  document.querySelectorAll('.all > section').forEach((s) => watch.observe(s));
+</script>
+
 <style>
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+  .page {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 4.5rem);
+    padding-block: clamp(2.5rem, 6vw, 6rem) var(--section);
   }
 
-  .jump a {
-    display: inline-flex;
+  nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  nav a {
+    display: flex;
     align-items: center;
     gap: 0.6rem;
-    min-height: 3rem;
-    padding: 0.5rem 1.2rem 0.5rem 0.9rem;
-    border-radius: 100px;
-    background: var(--grey);
-    font-weight: 560;
+    height: 100%;
+    min-height: 3.375rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--round);
+    background: var(--mist);
+    font-weight: 500;
+    line-height: 1.25;
     text-decoration: none;
     transition: background-color 160ms ease;
   }
 
-  .jump :global(.icon) {
-    color: var(--violet);
+  nav :global(.icon) {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #74889a;
+    fill: var(--white);
   }
 
   .all {
     display: grid;
-    gap: var(--section);
-    padding-bottom: var(--section);
+    gap: clamp(5rem, 9vw, 9rem);
+    min-width: 0;
   }
 
-  .all section {
+  .top {
     display: grid;
-    gap: var(--gap);
-  }
-
-  .card {
-    display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: 1.1rem;
-    padding: clamp(1.75rem, 3.4vw, 3.25rem);
-    border-radius: var(--round);
-    background: var(--violet);
-    color: var(--white);
-  }
-
-  section:nth-child(even) .card {
-    background: var(--blue);
-  }
-
-  .card > :global(.icon) {
-    width: 2.75rem;
-    height: 2.75rem;
-    stroke-width: 1.6;
-  }
-
-  .line {
-    font-size: var(--lead);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  .card .button {
-    margin-top: 0.75rem;
+    gap: 1rem;
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
   }
 
   .all :global(.photo) {
-    min-height: 17rem;
+    height: clamp(14rem, 34vw, 28rem);
   }
 
-  .facts {
+  .work,
+  .run {
     display: grid;
-    gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
-    padding: clamp(1.75rem, 3.4vw, 3.25rem);
+    gap: 2.25rem clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .work {
+    padding-block: clamp(2rem, 3.4vw, 3rem);
+  }
+
+  .run {
+    padding: clamp(1.5rem, 2.6vw, 2.25rem);
     border-radius: var(--round);
-    background: var(--grey);
+    background: var(--mist);
   }
 
-  .facts h3 {
+  .all h3 {
     margin-bottom: 1rem;
-    font-size: 1.3125rem;
   }
 
-  .facts ul,
-  .facts ol {
-    display: grid;
-    gap: 0.65rem;
+  .all li {
     line-height: 1.4;
+  }
+
+  .all ul,
+  .all ol {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+  }
+
+  .signs li {
+    font-size: 1.125rem;
   }
 
   .ticks li {
@@ -201,77 +215,93 @@ const needOf = (id: ServiceId) => problems.find((p) => p.start === id)!.id;
     flex: none;
     width: 1.25rem;
     height: 1.4em;
-    color: var(--violet);
+    color: var(--aqua);
     stroke-width: 2.6;
   }
 
   ol li {
     position: relative;
-    padding-left: 1.6rem;
+    padding-left: 1.75rem;
   }
 
+  /* The steps hang on one cable. */
   ol li::before {
     content: '';
     position: absolute;
     z-index: 1;
     left: 0;
-    top: 0.32em;
-    width: 0.8rem;
-    height: 0.8rem;
-    border-radius: 50%;
-    background: var(--violet);
+    top: 0.25em;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 3px solid var(--ink);
+    border-radius: 2px;
+    background: var(--yellow);
   }
 
   ol li:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: 0.275rem;
-    top: 0.9em;
+    left: calc(0.45rem - 2px);
+    top: 0.8em;
     bottom: -1.2em;
-    width: 0.25rem;
-    background: var(--lilac-deep);
+    width: 4px;
+    background: var(--yellow);
   }
 
-  .facts .uses {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  .run p {
+    line-height: 1.5;
   }
 
-  .uses li {
-    padding: 0.45rem 0.95rem;
-    border-radius: 100px;
-    background: var(--lilac-deep);
+  .run .button {
+    margin-top: 1.5rem;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .jump a:hover {
-      background: var(--lilac-deep);
+  @media (max-width: 59.99rem) {
+    nav li:last-child {
+      grid-column: 1 / -1;
     }
   }
 
-  @media (min-width: 40rem) {
-    .facts {
+  @media (hover: hover) and (pointer: fine) {
+    nav a:not([aria-current]):hover {
+      background: var(--mist-2);
+    }
+  }
+
+  @media (min-width: 46rem) {
+    .work {
+      grid-template-columns: 4fr 7fr;
+    }
+
+    .ticks {
       grid-template-columns: 1fr 1fr;
+      column-gap: 1.5rem;
+    }
+
+    .run {
+      grid-template-columns: 1.15fr 1fr 1fr;
     }
   }
 
   @media (min-width: 60rem) {
-    .all section {
-      grid-template-columns: 1fr 1fr;
+    .page {
+      grid-template-columns: 17rem minmax(0, 1fr);
     }
 
-    .all section:nth-child(even) :global(.photo) {
-      order: -1;
+    nav ul {
+      position: sticky;
+      top: calc(var(--bar) + 2rem);
+      grid-template-columns: none;
     }
 
-    .all :global(.photo) {
-      min-height: 29rem;
+    nav a[aria-current] {
+      background: var(--ink);
+      color: var(--white);
     }
 
-    .facts {
-      grid-column: 1 / -1;
-      grid-template-columns: repeat(4, 1fr);
+    nav a[aria-current] :global(.icon) {
+      color: var(--yellow);
+      fill: var(--yellow);
     }
   }
 </style>

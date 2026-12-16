@@ -4,132 +4,154 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import { site, mapUrl } from '../data/site';
+import { faq } from '../data/faq';
 
 const ways = [
   { icon: 'phone', name: 'Call', value: site.phone.display, href: `tel:${site.phone.tel}` },
   { icon: 'mail', name: 'Email', value: site.email, href: `mailto:${site.email}` },
-  { icon: 'chat', name: 'WhatsApp', value: 'Message us now', href: `https://wa.me/${site.phone.whatsapp}` },
+  { icon: 'chat', name: 'WhatsApp', value: 'Send a message', href: `https://wa.me/${site.phone.whatsapp}` },
 ] as const;
 ---
 
 <Base
   title={`Contact ${site.name} | Rajendra Place, New Delhi`}
   description={`Call ${site.phone.display}, write to ${site.email} or visit ${site.address.office}, Pragati Tower, Rajendra Place, New Delhi.`}
-  credits={['phone', 'skyline', 'connaught', 'metro']}
+  credits={['connaught', 'delhi', 'call']}
 >
   <section class="top">
     <div class="wrap">
-      <div class="say">
-        <h1>Tell us what’s not working</h1>
+      <div class="say dark">
+        <h1>Tell us what is not working</h1>
         <p class="lead">Two or three plain sentences are enough. You do not need to know which service you need.</p>
-        <Photo name="phone" focus="50% 32%" ratio="auto" sizes="(min-width: 60rem) 42vw, 92vw" eager />
+        <ul class="ways">
+          {
+            ways.map((w) => (
+              <li>
+                <a href={w.href} {...(w.icon === 'chat' ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <Icon name={w.icon} />
+                  <span>
+                    {w.name}
+                    <strong>{w.value}</strong>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <div class="form"><EnquiryForm /></div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <h2>Or reach us directly</h2>
-      <ul class="ways">
-        {
-          ways.map((w) => (
-            <li>
-              <a href={w.href} {...(w.icon === 'chat' ? { target: '_blank', rel: 'noopener' } : {})}>
-                <Icon name={w.icon} />
-                <span>{w.name}</span>
-                <strong>{w.value}</strong>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="wrap visit">
+      <div class="where">
+        <h2>Visit the office</h2>
+        <address class="lead">
+          {site.legalName}<br />
+          {site.address.office}, {site.address.building}<br />
+          {site.address.area}, {site.address.city}
+        </address>
+        <p>
+          Rajendra Place has its own station on the Delhi Metro’s Blue Line. Please call before you come, so the right person is at
+          their desk.
+        </p>
+        <a class="button" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <Photo name="connaught" focus="50% 45%" ratio="auto" sizes="(min-width: 60rem) 28vw, 92vw" />
+      <Photo name="delhi" focus="60% 40%" ratio="auto" sizes="(min-width: 60rem) 38vw, 92vw" />
     </div>
   </section>
 
-  <section class="wrap visit">
-    <div class="where on-colour">
-      <Icon name="pin" />
-      <h2>Come to the fifth floor</h2>
-      <address class="lead">
-        {site.legalName}<br />
-        {site.address.office}, {site.address.building}<br />
-        {site.address.area}, {site.address.city}
-      </address>
-      <p>
-        Rajendra Place has its own station on the Delhi Metro’s Blue Line. Please call before you visit, so the right person is
-        at their desk.
-      </p>
-      <a class="button" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+  <section class="faq section">
+    <div class="wrap">
+      <div class="ask">
+        <h2>Questions people ask first</h2>
+        <Photo name="call" focus="70% 40%" ratio="4 / 3" sizes="(min-width: 60rem) 36vw, 92vw" />
+      </div>
+      <div class="list">
+        {
+          faq.map((f, i) => (
+            <details name="faq" open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
-    <Photo name="connaught" class="tall" focus="50% 45%" ratio="auto" sizes="(min-width: 60rem) 30vw, 92vw" />
-    <Photo name="metro" focus="42% 55%" ratio="auto" sizes="(min-width: 60rem) 34vw, 92vw" />
-    <Photo name="skyline" focus="60% 70%" ratio="auto" sizes="(min-width: 60rem) 40vw, 92vw" />
   </section>
 </Base>
 
 <style>
+  /* Ink behind the first screen; the form steps down into the page. */
   .top {
-    background: var(--lilac);
+    --step: clamp(2rem, 5vw, 5rem);
+    position: relative;
+    margin-bottom: var(--step);
+    background: var(--ink);
   }
 
   .top .wrap {
     display: grid;
-    gap: 2.5rem clamp(2rem, 5vw, 5rem);
-    padding-block: clamp(3rem, 5vw, 5rem);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    padding-top: clamp(2.5rem, 5vw, 5rem);
   }
 
   .say {
     display: grid;
-    grid-template-rows: auto auto 1fr;
+    align-content: start;
     gap: 1.5rem;
   }
 
-  .say :global(.photo) {
-    min-height: clamp(17rem, 55vw, 27rem);
-  }
-
-  .form {
-    padding: clamp(1.25rem, 2.8vw, 2.75rem);
-    border-radius: calc(var(--round) * 1.3);
-    background: var(--white);
+  h1 {
+    font-size: clamp(2.125rem, 1.2rem + 3.3vw, 4rem);
   }
 
   .ways {
     display: grid;
-    gap: var(--gap);
-    margin-top: clamp(1.75rem, 3.5vw, 3rem);
+    gap: 4px;
+    margin-top: 1rem;
   }
 
   .ways a {
-    display: grid;
-    gap: 0.35rem;
-    padding: clamp(1.5rem, 2.4vw, 2.25rem);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 1.35rem;
     border-radius: var(--round);
-    background: var(--grey);
+    background: var(--ink-2);
+    color: var(--soft-on-ink);
+    line-height: 1.35;
     text-decoration: none;
     transition: background-color 160ms ease;
   }
 
   .ways :global(.icon) {
-    width: 2rem;
-    height: 2rem;
-    margin-bottom: 1.5rem;
-    color: var(--violet);
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--yellow);
   }
 
   .ways strong {
-    font-size: clamp(1.25rem, 1rem + 0.95vw, 1.75rem);
-    font-weight: 620;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
+    display: block;
+    color: var(--white);
+    font-size: clamp(1.1875rem, 1.1rem + 0.5vw, 1.4375rem);
+    font-weight: 600;
     overflow-wrap: anywhere;
+  }
+
+  .form {
+    margin-bottom: calc(var(--step) * -1);
+    padding: clamp(1.25rem, 3vw, 2.75rem);
+    border-radius: var(--round);
+    background: var(--mist);
   }
 
   .visit {
     display: grid;
     gap: var(--gap);
-    padding-bottom: var(--section);
   }
 
   .where {
@@ -137,30 +159,99 @@ const ways = [
     align-content: center;
     justify-items: start;
     gap: 1.25rem;
-    padding: clamp(1.75rem, 3.4vw, 3.25rem);
-    border-radius: calc(var(--round) * 1.3);
-    background: var(--violet);
-    color: var(--white);
+    padding-block: 0.5rem 1.5rem;
   }
 
-  .where > :global(.icon) {
-    width: 2.5rem;
-    height: 2.5rem;
+  .where p {
+    max-width: 30em;
   }
 
   .visit :global(.photo) {
-    height: 15rem;
+    height: clamp(16rem, 34vw, 30rem);
+  }
+
+  .faq {
+    background: var(--mist);
+  }
+
+  .faq .wrap {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .ask {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .list {
+    display: grid;
+    gap: 4px;
+  }
+
+  details {
+    border-radius: var(--round);
+    background: var(--white);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.35rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A plus that turns into a minus. */
+  summary::after {
+    content: '';
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: var(--aqua);
+    clip-path: polygon(
+      42% 0,
+      58% 0,
+      58% 42%,
+      100% 42%,
+      100% 58%,
+      58% 58%,
+      58% 100%,
+      42% 100%,
+      42% 58%,
+      0 58%,
+      0 42%,
+      42% 42%
+    );
+  }
+
+  details[open] summary::after {
+    clip-path: inset(42% 0);
+  }
+
+  details p {
+    max-width: 38em;
+    padding: 0 1.35rem 1.5rem;
+    font-size: 1.0625rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .ways a:hover {
-      background: var(--lilac-deep);
+      background: var(--ink-3);
     }
-  }
 
-  @media (min-width: 46rem) {
-    .ways {
-      grid-template-columns: repeat(3, 1fr);
+    summary:hover {
+      color: var(--aqua);
     }
   }
 
@@ -170,17 +261,11 @@ const ways = [
     }
 
     .visit {
-      grid-template-columns: 5fr 3.4fr 4fr;
-      grid-template-rows: 17rem 17rem;
+      grid-template-columns: 4fr 3fr 4.4fr;
     }
 
-    .where,
-    .visit :global(.tall) {
-      grid-row: 1 / -1;
-    }
-
-    .visit :global(.photo) {
-      height: 100%;
+    .faq .wrap {
+      grid-template-columns: 4fr 7fr;
     }
   }
 </style>

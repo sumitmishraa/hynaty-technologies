@@ -139,12 +139,12 @@ const needs = Object.fromEntries(
   label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   label span {
     font-weight: 400;
-    color: var(--ink-soft);
+    color: var(--soft);
   }
 
   input,
@@ -153,8 +153,8 @@ const needs = Object.fromEntries(
     width: 100%;
     min-height: 3.5rem;
     padding: 0.8rem 1rem 0.7rem;
-    border: 1.5px solid #85838f;
-    border-radius: 0.875rem;
+    border: 1.5px solid #74889a;
+    border-radius: var(--round);
     background: var(--white);
     line-height: 1.4;
     transition: border-color 160ms ease;
@@ -172,18 +172,18 @@ const needs = Object.fromEntries(
   input:focus,
   select:focus,
   textarea:focus {
-    outline: none;
-    border-color: var(--violet);
-    box-shadow: 0 0 0 3px var(--lilac-deep);
+    outline: 3px solid #8fd0d8;
+    outline-offset: 0;
+    border-color: var(--aqua);
   }
 
   [aria-invalid='true'] {
-    border-color: #a3271b;
+    border-color: var(--wrong);
   }
 
   .error {
     margin-top: 0.4rem;
-    color: #8f2016;
+    color: var(--wrong);
   }
 
   .send {

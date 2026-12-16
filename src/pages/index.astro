@@ -1,183 +1,166 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ribbons from '../components/Ribbons.astro';
 import Photo from '../components/Photo.astro';
-import Finder from '../components/Finder.astro';
+import PatchPanel from '../components/PatchPanel.astro';
 import Icon from '../components/Icon.astro';
 import CallBand from '../components/CallBand.astro';
 import { site } from '../data/site';
 import { serviceById, type ServiceId } from '../data/services';
-import type { PhotoName } from '../data/images';
+import { servicePhoto, type PhotoName } from '../data/images';
 
-const sides: { title: string; text: string; photo: PhotoName; focus: string; ids: ServiceId[] }[] = [
-  {
-    title: 'Build something new',
-    text: 'A plan, a website, an app or a report, designed around the people who will use it.',
-    photo: 'whiteboard',
-    focus: '60% 50%',
-    ids: ['consulting', 'web', 'devops', 'data'],
-  },
-  {
-    title: 'Run what you have',
-    text: 'Servers, laptops and accounts that are looked after, backed up and locked properly.',
-    photo: 'technician',
-    focus: '50% 42%',
-    ids: ['cloud', 'security', 'it'],
-  },
+const order: ServiceId[] = ['cloud', 'security', 'web', 'devops', 'data', 'it', 'consulting'];
+
+const before = [
+  'Several suppliers, and nobody owns the whole',
+  'Faults that return because the cause was never traced',
+  'Backups that nobody has tested',
+  'Bills that grow without an explanation',
 ];
-
-const claims = [
-  { name: 'One plan', text: 'Cloud, code, data and security decided together, so they fit together.' },
-  { name: 'One owner', text: 'A named person answers for the result, not just for their part of it.' },
-  { name: 'One number', text: 'Whatever breaks, you call the same people who built it.' },
+const after = [
+  'One plan, and one team that answers for it',
+  'Causes traced, fixed and written down',
+  'Backups restored on purpose, to prove they work',
+  'Every cost matched to a system and an owner',
 ];
 
 const steps = [
-  { name: 'Assess', text: 'We look at your systems, costs and risks, and talk to the people who use them every day.' },
+  { name: 'Assess', text: 'We map your systems, costs and risks, and talk to the people who use them every day.' },
   { name: 'Design', text: 'You get a plan in plain words: what changes, in what order, what it costs and who owns it.' },
-  { name: 'Implement', text: 'We build and move things in stages you can see, with a way back at every stage.' },
-  { name: 'Optimise', text: 'We stay on to measure, tune and trim, so the system keeps fitting the business.' },
+  { name: 'Build', text: 'We deliver in stages you can see and test, with a way back at every stage.' },
+  { name: 'Run', text: 'We stay on to support, measure and tune, so the system keeps fitting the business.' },
 ];
 
 const trades: { name: string; text: string; photo: PhotoName; focus: string }[] = [
-  { name: 'Retail', text: 'One stock figure across the shop, the website and the store room.', photo: 'saris', focus: '40% 50%' },
-  { name: 'Healthcare', text: 'Records that are private, backed up and quick to find.', photo: 'doctor', focus: '48% 30%' },
-  { name: 'Manufacturing', text: 'Old systems replaced in phases, while the machines keep running.', photo: 'mill', focus: '62% 50%' },
-  { name: 'Logistics', text: 'Dispatch, tracking and warehouse systems that stay connected.', photo: 'warehouse', focus: '40% 60%' },
-];
-
-const questions = [
-  { q: 'Do I need to know which service I need?', a: 'No. Describe the problem in plain words and we will tell you where we would start, and why.' },
-  { q: 'Can you work with the systems we already have?', a: 'Yes. Every project starts with a look at what you run today. We keep what works and replace the rest in stages.' },
-  { q: 'How will I know what it costs?', a: 'Before work starts you get a written scope: what is included, what is not, and what would change the price.' },
-  { q: 'Who will I deal with?', a: 'A project gets the people it needs, and one lead who stays from the first call.' },
-  { q: 'What happens after launch?', a: 'We keep reviewing, tuning and trimming. You also get a written handover, so you are never locked in to us.' },
+  { name: 'Finance', text: 'Payments and records that are secure, traceable and ready for an audit.', photo: 'payment', focus: '52% 50%' },
+  { name: 'Retail', text: 'One stock figure across the counter, the website and the store room.', photo: 'shop', focus: '78% 50%' },
+  { name: 'Logistics', text: 'Dispatch, tracking and billing that stay connected on the road.', photo: 'truck', focus: '72% 50%' },
+  { name: 'Healthcare', text: 'Patient records that are private, backed up and quick to find.', photo: 'hospital', focus: '30% 50%' },
+  { name: 'Startups', text: 'A base you can launch on now and still use when you grow.', photo: 'startup', focus: '50% 50%' },
 ];
 ---
 
 <Base
   title={`${site.name} | Cloud, web, data and security in New Delhi`}
   description={site.description}
-  credits={['meeting', 'developers', 'analyst', 'cables', 'designer', 'technician', 'security-screen', 'roadmap', 'whiteboard', 'laptops-table', 'saris', 'doctor', 'mill', 'warehouse']}
+  credits={['fibre', ...order.map((id) => servicePhoto[id].name), 'tangled', 'tidy', 'technician', ...trades.map((t) => t.photo)]}
 >
-  <section class="hero">
-    <Ribbons />
+  <section class="hero dark">
+    <Photo name="fibre" focus="60% 42%" ratio="auto" sizes="100vw" eager />
     <div class="wrap">
-      <h1>One IT team for your whole business</h1>
+      <h1>Technology your business runs on</h1>
       <p class="lead">
-        Hynaty Technologies plans, builds and looks after cloud, websites, data and security for growing companies, from New
-        Delhi.
+        Hynaty plans, builds and looks after cloud, websites, data, security and daily IT. One team in New Delhi answers for all
+        of it.
       </p>
       <p class="actions">
-        <a class="button" href="/contact">Tell us the problem</a>
+        <a class="button" href="/contact">Talk to us</a>
         <a class="button quiet" href="/services">See our services</a>
       </p>
-      <div class="strip">
-        <Photo name="developers" focus="78% 45%" ratio="auto" sizes="(min-width: 46rem) 30vw, 45vw" eager />
-        <Photo name="meeting" focus="50% 45%" ratio="auto" sizes="(min-width: 46rem) 46vw, 92vw" eager />
-        <Photo name="analyst" focus="52% 40%" ratio="auto" sizes="(min-width: 46rem) 30vw, 45vw" eager />
-      </div>
     </div>
   </section>
 
-  <Finder />
+  <section class="section">
+    <div class="wrap">
+      <div class="open">
+        <h2>What is the problem?</h2>
+        <p class="lead">
+          Pick the sentence that sounds like your company. The yellow cable shows where we would start, and the aqua ones show what
+          usually belongs to it.
+        </p>
+      </div>
+      <PatchPanel />
+    </div>
+  </section>
 
-  <section class="wrap sides" aria-labelledby="sides">
-    <h2 id="sides">Two kinds of work, one team</h2>
-    {
-      sides.map((s) => (
-        <div class="side">
-          <div class="say">
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </div>
-          <Photo name={s.photo} focus={s.focus} ratio="16 / 9" sizes="(min-width: 60rem) 42vw, 92vw" />
-          <ul>
-            {s.ids.map((id) => (
-              <li>
-                <a href={`/services#${id}`}>
-                  <Icon name={id} />
-                  <span>{serviceById[id].name}</span>
+  <section class="services">
+    <div class="wrap">
+      <h2>Seven services that fit together</h2>
+      <ul>
+        {
+          order.map((id) => (
+            <li class={id}>
+              <a href={`/services#${id}`}>
+                <Photo {...servicePhoto[id]} ratio="auto" sizes="(min-width: 60rem) 50vw, 92vw" />
+                <h3>
+                  {serviceById[id].name}
                   <Icon name="arrow" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))
-    }
-  </section>
-
-  <section class="team on-colour section">
-    <div class="wrap">
-      <div class="say">
-        <h2>When five suppliers each own a piece, nobody owns the outage</h2>
-        <p class="lead">So we take all of it: the plan, the build, the security and the support.</p>
-        <a class="link" href="/why-us">Why companies choose us</a>
-      </div>
-      <Photo name="laptops-table" focus="50% 45%" ratio="4 / 3" sizes="(min-width: 60rem) 46vw, 92vw" />
-      <dl>
-        {
-          claims.map((c) => (
-            <div>
-              <dt>{c.name}</dt>
-              <dd>{c.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-  </section>
-
-  <section class="section steps">
-    <div class="wrap">
-      <h2>How a project runs</h2>
-      <ol>
-        {
-          steps.map((s) => (
-            <li>
-              <div class="top">
-                <h3>{s.name}</h3>
-                <svg viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M0 14C40 34 80 34 120 18S200 0 240 14S300 30 320 20V40H0Z" />
-                </svg>
-              </div>
-              <p>{s.text}</p>
+                </h3>
+                <p>{serviceById[id].line}</p>
+              </a>
             </li>
           ))
         }
-      </ol>
+      </ul>
     </div>
   </section>
 
-  <section class="wrap trades">
-    <h2>Systems for real work</h2>
-    <ul>
-      {
-        trades.map((t) => (
-          <li>
-            <Photo name={t.photo} focus={t.focus} ratio="4 / 5" sizes="(min-width: 60rem) 34vw, 70vw" />
-            <h3>{t.name}</h3>
-            <p>{t.text}</p>
-          </li>
-        ))
-      }
-    </ul>
+  <section class="order dark section">
+    <div class="wrap">
+      <h2>From tangled to under control</h2>
+      <div class="side">
+        <Photo name="tangled" focus="50% 45%" ratio="4 / 3" sizes="(min-width: 60rem) 45vw, 92vw" />
+        <h3>What we often find</h3>
+        <ul>
+          {before.map((b) => <li>{b}</li>)}
+        </ul>
+      </div>
+      <div class="side good">
+        <Photo name="tidy" focus="40% 50%" ratio="4 / 3" sizes="(min-width: 60rem) 45vw, 92vw" />
+        <h3>What we leave behind</h3>
+        <ul>
+          {
+            after.map((a) => (
+              <li>
+                <Icon name="check" />
+                {a}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
   </section>
 
-  <section class="section faq">
-    <div class="wrap">
-      <h2>Questions people ask first</h2>
+  <section class="section">
+    <div class="wrap how">
+      <Photo name="technician" focus="50% 60%" ratio="auto" sizes="(min-width: 60rem) 38vw, 92vw" />
       <div>
+        <h2>How we work</h2>
+        <ol>
+          {
+            steps.map((s) => (
+              <li>
+                <Icon name="port" />
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="button" href="/why-us">Why companies choose us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="trades section">
+    <div class="wrap">
+      <div class="open">
+        <h2>Built around your trade</h2>
+        <p class="lead">A clinic, a warehouse and a shop do not break in the same way, so we start with how your day runs.</p>
+      </div>
+      <ul>
         {
-          questions.map((f, i) => (
-            <details name="faq" open={i === 0}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
+          trades.map((t) => (
+            <li>
+              <Photo name={t.photo} focus={t.focus} ratio="auto" sizes="(min-width: 60rem) 34vw, 45vw" />
+              <div>
+                <h3>{t.name}</h3>
+                <p>{t.text}</p>
+              </div>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </div>
   </section>
 
@@ -185,358 +168,291 @@ const questions = [
 </Base>
 
 <style>
+  /* The photograph fills the screen; the headline sits on an ink panel that steps up into it. */
   .hero {
-    position: relative;
+    display: grid;
+    grid-template-rows: minmax(13rem, 1fr) auto;
+    min-height: min(100svh - var(--bar), 58rem);
     overflow: clip;
-    background: var(--lilac);
+  }
+
+  .hero > :global(.photo) {
+    grid-area: 1 / 1;
+    border-radius: 0;
   }
 
   .hero .wrap {
     position: relative;
     display: grid;
-    justify-items: center;
-    gap: 1.5rem;
-    padding-top: clamp(3rem, 6.5vh, 5rem);
-    text-align: center;
+    gap: 1.25rem var(--gap);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
   .hero h1 {
-    max-width: 13em;
-  }
-
-  .hero .lead {
-    max-width: 31em;
-  }
-
-  .hero .actions {
-    justify-content: center;
-  }
-
-  .strip {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--gap);
-    width: 100%;
-    margin-top: clamp(1.5rem, 3.5vh, 2.75rem);
-    padding-bottom: clamp(2rem, 4vw, 4rem);
-  }
-
-  .strip :global(.photo) {
-    height: 11rem;
-  }
-
-  .strip :global(.photo:nth-child(2)) {
-    grid-area: 1 / 1 / auto / span 2;
-    height: 15rem;
-  }
-
-  .sides {
-    display: grid;
-    gap: var(--gap);
-    padding-bottom: var(--section);
-  }
-
-  .sides h2,
-  .steps h2,
-  .trades h2 {
-    margin-bottom: clamp(1.25rem, 2.6vw, 2.5rem);
-  }
-
-  .side {
-    display: grid;
-    grid-template-rows: auto auto 1fr;
-    gap: 1.75rem;
-    padding: clamp(1.25rem, 2.6vw, 2.5rem);
-    border-radius: calc(var(--round) * 1.3);
-    background: var(--grey);
-  }
-
-  .side .say {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  .side h3 {
-    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  }
-
-  .side ul {
-    display: grid;
-    align-content: start;
-    gap: 0.25rem;
-  }
-
-  .side a {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0.9rem;
-    min-height: 3.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 100px;
-    font-size: 1.1875rem;
-    font-weight: 560;
-    letter-spacing: -0.015em;
-    text-decoration: none;
-    transition: background-color 160ms ease;
-  }
-
-  .side a :global(.icon) {
-    color: var(--violet);
-  }
-
-  .team {
-    background: var(--violet);
-    color: var(--white);
-  }
-
-  .team .wrap {
-    display: grid;
-    gap: 3rem clamp(2rem, 6vw, 6rem);
-  }
-
-  .team .say {
-    display: grid;
-    align-content: center;
-    justify-items: start;
-    gap: 1.5rem;
-  }
-
-  .team h2 {
-    font-size: clamp(2rem, 1.3rem + 2.1vw, 3rem);
-  }
-
-  .team dl {
-    display: grid;
-    gap: 2rem var(--gap);
-  }
-
-  .team dt {
-    font-size: var(--h3);
-    font-weight: 620;
-    letter-spacing: -0.024em;
-  }
-
-  .team dd {
-    margin-top: 0.35rem;
-    font-size: 1.125rem;
-    line-height: 1.5;
-  }
-
-  .steps ol {
-    display: grid;
-    gap: 1.5rem;
-  }
-
-  .steps li {
-    --on: var(--white);
-    overflow: hidden;
-    border-radius: var(--round);
-    background: var(--lilac);
-  }
-
-  .steps li:nth-child(1) {
-    --tone: var(--violet);
-  }
-
-  .steps li:nth-child(2) {
-    --tone: var(--blue);
-  }
-
-  .steps li:nth-child(3) {
-    --tone: var(--pink);
-    --on: var(--ink);
-  }
-
-  .steps li:nth-child(4) {
-    --tone: var(--coral);
-    --on: var(--ink);
-  }
-
-  .top {
+    --up: clamp(2.5rem, 11vw, 11rem);
     position: relative;
-    display: grid;
-    align-items: end;
-    min-height: 9.5rem;
-    padding: 1.5rem 1.5rem 3.25rem;
-    background: var(--tone);
-    color: var(--on);
+    z-index: 1;
+    width: fit-content;
+    max-width: 9.6em;
+    margin-top: calc(var(--up) * -1);
+    padding: clamp(1.5rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem) 0 0;
+    background: var(--ink);
   }
 
-  .top h3 {
-    font-size: clamp(1.875rem, 1.4rem + 1.2vw, 2.375rem);
-  }
-
-  .top svg {
+  .hero h1::before {
+    content: '';
     position: absolute;
-    inset: auto 0 -1px;
-    width: 100%;
-    height: 2.25rem;
-    fill: var(--lilac);
+    z-index: -1;
+    inset: 0 100% 0 -50vw;
+    background: var(--ink);
   }
 
-  .steps p {
-    padding: 0.75rem 1.5rem 2rem;
-    font-size: 1.125rem;
-    line-height: 1.5;
-  }
-
-  .trades ul {
+  .services ul {
     display: grid;
-    grid-auto-columns: min(74vw, 20rem);
-    grid-auto-flow: column;
-    gap: var(--gap);
-    margin-inline: calc(var(--margin) * -1);
-    padding-inline: var(--margin);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--margin);
+    gap: 2.5rem var(--gap);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
   }
 
-  .trades li {
-    scroll-snap-align: start;
+  .services a {
+    display: block;
+    text-decoration: none;
   }
 
-  .trades h3 {
-    margin: 1.25rem 0 0.4rem;
+  .services :global(.photo) {
+    height: clamp(13rem, 30vw, 24rem);
   }
 
-  .faq .wrap {
-    display: grid;
-    gap: 2.5rem clamp(2rem, 6vw, 6rem);
-    align-items: start;
-  }
-
-  .faq .wrap > div {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  details {
-    border-radius: var(--round);
-    background: var(--grey);
-  }
-
-  details[open] {
-    background: var(--lilac);
-  }
-
-  summary {
+  .services h3 {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    border-radius: var(--round);
-    font-size: 1.1875rem;
-    font-weight: 600;
-    letter-spacing: -0.018em;
-    line-height: 1.3;
-    cursor: pointer;
-    list-style: none;
+    margin: 1.1rem 0 0.4rem;
+    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
+    letter-spacing: -0.02em;
   }
 
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary::after {
-    content: '+';
+  .services h3 :global(.icon) {
     flex: none;
+    color: var(--aqua);
+    transition: transform 200ms var(--ease);
+  }
+
+  .services p {
+    max-width: 32em;
+    color: var(--soft);
+  }
+
+  .order {
+    margin-top: var(--section);
+  }
+
+  .order .wrap {
     display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    background: var(--violet);
-    color: var(--white);
-    font-size: 1.5rem;
-    font-weight: 500;
-    line-height: 1;
+    gap: 2.5rem var(--gap);
   }
 
-  details[open] summary::after {
-    content: '\2212';
+  .order h3 {
+    margin: 1.5rem 0 1rem;
   }
 
-  details p {
-    max-width: 40em;
-    padding: 0 1.5rem 1.5rem;
+  .side ul {
+    display: grid;
+    gap: 0.75rem;
+    color: var(--soft-on-ink);
     font-size: 1.125rem;
+    line-height: 1.4;
+  }
+
+  .good ul {
+    color: var(--white);
+  }
+
+  .good li {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .good li :global(.icon) {
+    flex: none;
+    color: var(--yellow);
+    stroke-width: 2.6;
+  }
+
+  .how {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  }
+
+  .how > :global(.photo) {
+    min-height: 22rem;
+  }
+
+  .how ol {
+    margin-block: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  /* One cable runs through the four ports. */
+  .how li {
+    --jack: 2.25rem;
+    position: relative;
+    padding: 0.2rem 0 2.25rem calc(var(--jack) + 1.5rem);
+  }
+
+  .how li :global(.icon) {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: var(--jack);
+    height: var(--jack);
+    color: var(--ink);
+    fill: var(--yellow);
+  }
+
+  .how li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--jack) / 2 - 4px);
+    top: 1.75rem;
+    bottom: -0.5rem;
+    width: 8px;
+    background: var(--yellow);
+  }
+
+  .how li:last-child {
+    padding-bottom: 0;
+  }
+
+  .how h3 {
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    letter-spacing: -0.02em;
+  }
+
+  .how li p {
+    max-width: 32em;
+    margin-top: 0.4rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .trades {
+    background: var(--mist);
+  }
+
+  .trades ul {
+    display: grid;
+    gap: 1.25rem var(--gap);
+  }
+
+  .trades li {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.1rem;
+    align-items: center;
+  }
+
+  .trades li :global(.photo) {
+    height: 9rem;
+  }
+
+  .trades li p {
+    margin-top: 0.35rem;
+    line-height: 1.45;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .side a:hover {
-      background: var(--lilac-deep);
+    .services a:hover h3 :global(.icon) {
+      transform: translateX(0.4rem);
     }
   }
 
-  @media (min-width: 46rem) {
-    .strip {
-      grid-template-columns: 1fr 1.9fr 1fr;
-      align-items: end;
+  @media (min-width: 40rem) {
+    .hero {
+      grid-template-rows: minmax(16rem, 1fr) auto;
     }
 
-    .strip :global(.photo) {
-      height: clamp(14rem, 23vw, 22rem);
+    .services ul {
+      grid-template-columns: repeat(12, 1fr);
     }
 
-    .strip :global(.photo:nth-child(2)) {
-      grid-area: auto;
-      height: clamp(17rem, 29vw, 27rem);
+    .services li {
+      grid-column: span 6;
     }
 
-    .team dl {
-      grid-template-columns: repeat(3, 1fr);
+    .services .cloud {
+      grid-column: 1 / -1;
     }
+  }
 
-    .steps ol {
+  @media (min-width: 48rem) {
+    .order .wrap {
       grid-template-columns: 1fr 1fr;
+    }
+
+    .order h2 {
+      grid-column: 1 / -1;
     }
   }
 
   @media (min-width: 60rem) {
-    .sides {
-      grid-template-columns: 1fr 1fr;
+    .hero .wrap {
+      grid-template-columns: 7fr 5fr;
+      align-items: end;
     }
 
-    .sides h2 {
+    .hero h1 {
       grid-column: 1 / -1;
+      justify-self: start;
     }
 
-    .team .wrap {
-      grid-template-columns: 1fr 1fr;
+    .hero .actions {
+      justify-content: end;
     }
 
-    .team dl {
-      grid-column: 1 / -1;
+    .services .cloud,
+    .services .consulting {
+      grid-column: span 7;
     }
 
-    .steps ol {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      padding-block: 1rem;
+    .services .security,
+    .services .it {
+      grid-column: span 5;
     }
 
-    .steps li:nth-child(odd) {
-      rotate: -2deg;
+    .services .web,
+    .services .devops,
+    .services .data {
+      grid-column: span 4;
     }
 
-    .steps li:nth-child(even) {
-      rotate: 1.6deg;
-      translate: 0 0.75rem;
+    .services .web :global(.photo),
+    .services .devops :global(.photo),
+    .services .data :global(.photo) {
+      height: clamp(13rem, 22vw, 18rem);
+    }
+
+    .services .web h3,
+    .services .devops h3,
+    .services .data h3 {
+      font-size: 1.375rem;
+    }
+
+    .how {
+      grid-template-columns: 5fr 6fr;
     }
 
     .trades ul {
-      grid-template-columns: repeat(4, 1fr);
-      grid-auto-flow: row;
-      margin-inline: 0;
-      padding-inline: 0;
-      overflow: visible;
+      grid-template-columns: repeat(5, 1fr);
     }
 
-    .faq .wrap {
-      grid-template-columns: 5fr 8fr;
+    .trades li {
+      grid-template-columns: none;
+      align-content: start;
+    }
+
+    .trades li :global(.photo) {
+      height: clamp(17rem, 30vw, 26rem);
     }
   }
 </style>

@@ -1,73 +1,60 @@
 ---
-// The opening of an inner page: title and action beside a photograph, tied in by the ribbons.
+// The opening of an inner page: title and lead on ink, and a wide photograph that steps down into the page.
 import Photo from './Photo.astro';
 import type { PhotoName } from '../data/images';
 interface Props {
+  title: string;
   photo: PhotoName;
   focus?: string;
 }
-const { photo, focus } = Astro.props;
+const { title, photo, focus } = Astro.props;
 ---
 
-<section class="hero">
-  <svg class="ribbon" viewBox="0 0 760 560" fill="none" stroke-width="72" aria-hidden="true">
-    <path d="M60 -60C60 80 190 60 250 140C330 250 200 330 250 430C290 510 430 480 480 620" stroke="var(--pink)"></path>
-    <path class="top" d="M560 -60C560 60 660 90 820 90" stroke="var(--blue)"></path>
-    <path d="M820 420C680 420 640 500 640 620" stroke="var(--violet)"></path>
-  </svg>
+<section class="hero dark">
   <div class="wrap">
+    <h1>{title}</h1>
     <div class="say"><slot /></div>
-    <Photo name={photo} focus={focus} ratio="5 / 4" sizes="(min-width: 60rem) 45vw, 92vw" eager />
+    <Photo name={photo} focus={focus} ratio="auto" sizes="(min-width: 91rem) 82rem, 92vw" eager />
   </div>
 </section>
 
 <style>
   .hero {
-    position: relative;
-    overflow: clip;
-    background: var(--lilac);
+    --step: clamp(3rem, 8vw, 8rem);
+    margin-bottom: var(--step);
   }
 
   .wrap {
-    position: relative;
     display: grid;
-    gap: 3rem;
-    padding-block: clamp(3rem, 5vw, 5rem);
+    gap: 1.5rem var(--gap);
+    padding-top: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  h1 {
+    max-width: 12em;
+    font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4.25rem);
   }
 
   .say {
     display: grid;
+    align-content: end;
     justify-items: start;
-    align-content: center;
     gap: 1.5rem;
   }
 
-  .ribbon {
-    position: absolute;
-    right: -6%;
-    bottom: 0;
-    height: 24rem;
-    width: auto;
-    max-width: none;
-  }
-
-  .top {
-    display: none;
+  .wrap :global(.photo) {
+    height: clamp(15rem, 38vw, 32rem);
+    margin-top: clamp(1rem, 2.5vw, 2.5rem);
+    margin-bottom: calc(var(--step) * -1);
   }
 
   @media (min-width: 60rem) {
-    .top {
-      display: inline;
-    }
-
     .wrap {
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(3rem, 6vw, 6rem);
+      grid-template-columns: 7fr 5fr;
     }
 
-    .ribbon {
-      right: 0;
-      height: 100%;
+    .wrap :global(.photo) {
+      grid-column: 1 / -1;
     }
   }
 </style>

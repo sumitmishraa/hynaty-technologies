@@ -3,6 +3,8 @@ export type ServiceId = 'it' | 'cloud' | 'security' | 'devops' | 'web' | 'data' 
 export interface Service {
   id: ServiceId;
   name: string;
+  /** For narrow screens. */
+  short: string;
   /** One line, used in lists. */
   line: string;
   headline: string;
@@ -11,6 +13,8 @@ export interface Service {
   includes: string[];
   steps: string[];
   uses: string[];
+  /** Products and methods named on the services page. Remove any the team does not work with. */
+  tools: string[];
 }
 
 // First the plan, last the daily care.
@@ -18,6 +22,7 @@ export const services: Service[] = [
   {
     id: 'consulting',
     name: 'IT Consulting',
+    short: 'Consulting',
     line: 'A long list of problems, turned into a plan you can fund.',
     headline: 'A plan you can fund and finish',
     intro:
@@ -34,6 +39,8 @@ export const services: Service[] = [
       'Vendor evaluation',
       'Technology budgeting',
       'Architecture advice',
+      'IT due diligence for mergers',
+      'A part-time technology lead',
     ],
     steps: [
       'Clarify the business goals',
@@ -43,10 +50,12 @@ export const services: Service[] = [
       'Support the rollout',
     ],
     uses: ['Transformation planning', 'Investment reviews', 'Choosing a vendor', 'Modernising old systems'],
+    tools: ['TOGAF', 'ITIL', 'PRINCE2', 'Agile', 'AWS Well-Architected'],
   },
   {
     id: 'cloud',
     name: 'Cloud Solutions',
+    short: 'Cloud',
     line: 'Plan, move and run cloud systems sized to the work they do.',
     headline: 'Cloud sized to your workload',
     intro:
@@ -63,6 +72,8 @@ export const services: Service[] = [
       'Backup and disaster recovery',
       'Cost optimisation',
       'Managed cloud operations',
+      'Cloud readiness assessment',
+      'Multi-cloud setups',
     ],
     steps: [
       'Assess current workloads',
@@ -72,10 +83,12 @@ export const services: Service[] = [
       'Tune cost and performance',
     ],
     uses: ['Moving applications to the cloud', 'Recovery planning', 'Mixed office and cloud setups', 'Cloud bill review'],
+    tools: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Cloudflare', 'DigitalOcean'],
   },
   {
     id: 'web',
     name: 'Web & App Development',
+    short: 'Web & apps',
     line: 'Websites, portals and mobile apps, hosted in the cloud from day one.',
     headline: 'Websites and apps that earn it',
     intro:
@@ -92,6 +105,8 @@ export const services: Service[] = [
       'APIs and system integrations',
       'Online stores',
       'Care and updates after launch',
+      'Modernising older software',
+      'Screen and interface design',
     ],
     steps: [
       'Agree what the site or app must do',
@@ -101,10 +116,12 @@ export const services: Service[] = [
       'Launch, measure and improve',
     ],
     uses: ['A new company website', 'Customer and dealer portals', 'Internal business tools', 'Replacing an ageing app'],
+    tools: ['React', 'Vue.js', 'Node.js', 'TypeScript', 'GraphQL'],
   },
   {
     id: 'devops',
     name: 'DevOps',
+    short: 'DevOps',
     line: 'Automated builds, matching environments and calm releases.',
     headline: 'Release often, without nerves',
     intro:
@@ -121,6 +138,8 @@ export const services: Service[] = [
       'Monitoring and alerting',
       'Release automation',
       'Environment management',
+      'GitOps workflows',
+      'Security checks in the pipeline',
     ],
     steps: [
       'Review how you release today',
@@ -130,10 +149,12 @@ export const services: Service[] = [
       'Adjust the release rhythm',
     ],
     uses: ['Automated deployments', 'Moving to containers', 'Production monitoring', 'Repeatable server setup'],
+    tools: ['Docker', 'Kubernetes', 'Terraform', 'Ansible', 'Jenkins', 'GitHub Actions'],
   },
   {
     id: 'data',
     name: 'Data Analytics',
+    short: 'Data',
     line: 'One trusted set of numbers, in front of the people who decide.',
     headline: 'Numbers everyone can trust',
     intro:
@@ -150,6 +171,8 @@ export const services: Service[] = [
       'Automated reporting',
       'Forecasting models',
       'KPI design',
+      'Data governance',
+      'Database design and care',
     ],
     steps: [
       'Audit the data you already hold',
@@ -159,10 +182,12 @@ export const services: Service[] = [
       'Refine as priorities change',
     ],
     uses: ['Management dashboards', 'Sales and demand forecasts', 'Operations reporting', 'Customer analysis'],
+    tools: ['Power BI', 'Tableau', 'PostgreSQL', 'MongoDB', 'Snowflake', 'BigQuery', 'Apache Spark', 'Kafka'],
   },
   {
     id: 'security',
     name: 'Cyber Security',
+    short: 'Security',
     line: 'Find the gaps, close them, and know what to do if one opens.',
     headline: 'Security from the first drawing',
     intro:
@@ -179,6 +204,8 @@ export const services: Service[] = [
       'Identity and access control',
       'Incident response planning',
       'Staff awareness training',
+      'Penetration testing for web, mobile and networks',
+      'Security event monitoring (SIEM)',
     ],
     steps: [
       'Assess current exposure',
@@ -188,10 +215,12 @@ export const services: Service[] = [
       'Review on a fixed schedule',
     ],
     uses: ['Security health check', 'Access clean-up', 'Protecting laptops and servers', 'Preparing for an audit'],
+    tools: ['CrowdStrike', 'Splunk', 'Nessus', 'Palo Alto', 'Metasploit'],
   },
   {
     id: 'it',
     name: 'Managed IT Services',
+    short: 'IT support',
     line: 'Networks, devices and a helpdesk that people can actually reach.',
     headline: 'IT that stays out of the way',
     intro:
@@ -208,6 +237,8 @@ export const services: Service[] = [
       'Laptop and device care',
       'Software installation',
       'Planned maintenance',
+      'Email and account setup',
+      'Backup checks',
     ],
     steps: [
       'Map what you have today',
@@ -217,6 +248,7 @@ export const services: Service[] = [
       'Review performance together',
     ],
     uses: ['New office setup', 'Hybrid and remote teams', 'Unreliable networks', 'Yearly maintenance planning'],
+    tools: ['Microsoft 365', 'Google Workspace', 'Windows', 'macOS', 'Linux'],
   },
 ];
 

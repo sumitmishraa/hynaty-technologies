@@ -9,240 +9,234 @@ import type { ServiceId } from '../data/services';
 
 const values = [
   { name: 'Clarity', text: 'Plain words, written down. If you cannot explain our plan to a colleague, we have not finished writing it.' },
-  { name: 'Reliability', text: 'Boring is a compliment. Systems should work on an ordinary Tuesday and on your busiest day.' },
+  { name: 'Reliability', text: 'Systems should work on an ordinary Tuesday and on your busiest day of the year.' },
   { name: 'Security', text: 'We treat your data as we would want ours treated, from the first sketch to the last login.' },
-  { name: 'Accountability', text: 'We put a name against every task. When we get something wrong, you hear it from us first.' },
-  { name: 'Craft', text: 'Tidy code, labelled cables, documents that are up to date. Small things decide how long a system lasts.' },
+  { name: 'Accountability', text: 'Every task has a name against it. The person who promised it is the person who answers for it.' },
+  { name: 'Honesty', text: 'If you do not need something, we say so. If we get something wrong, you hear it from us first.' },
 ];
 
 const roles: { name: string; icon: ServiceId; text: string }[] = [
   { name: 'Technology consultants', icon: 'consulting', text: 'Turn business goals into an order of work.' },
   { name: 'Cloud engineers', icon: 'cloud', text: 'Design, move and run the systems underneath.' },
-  { name: 'Web and app developers', icon: 'web', text: 'Build what your customers and staff actually touch.' },
-  { name: 'DevOps engineers', icon: 'devops', text: 'Make releases small, frequent and dull.' },
-  { name: 'Data analysts', icon: 'data', text: 'Turn scattered records into numbers you can use.' },
-  { name: 'Security specialists', icon: 'security', text: 'Look for the gap before someone else does.' },
+  { name: 'Web and app developers', icon: 'web', text: 'Build what your customers and staff use.' },
+  { name: 'DevOps engineers', icon: 'devops', text: 'Make releases small, frequent and calm.' },
+  { name: 'Data analysts', icon: 'data', text: 'Turn scattered records into useful numbers.' },
+  { name: 'Security specialists', icon: 'security', text: 'Find the gap before someone else does.' },
   { name: 'Support specialists', icon: 'it', text: 'Answer when something stops working.' },
 ];
 ---
 
 <Base
   title={`About ${site.name} | An IT company in New Delhi`}
-  description="Pragati is the Hindi word for progress. It is the name of our building in Rajendra Place, New Delhi, and a fair description of the job: practical technology that moves a business forward."
-  credits={['meeting', 'metro', 'connaught', 'whiteboard']}
+  description="Hynaty Technologies Pvt Ltd is an IT company in Rajendra Place, New Delhi. We advise on technology, build it and look after it once it is running."
+  credits={['delhi', 'talking', 'whiteboard', 'review']}
 >
-  <PageHero photo="meeting" focus="55% 45%">
-    <h1>Pragati means progress</h1>
+  <PageHero title="We keep growing businesses running" photo="delhi" focus="50% 45%">
     <p class="lead">
-      It is the name on our building in Rajendra Place. It is also the whole job: leave a business running better than we found
-      it.
+      {site.legalName} is an IT company in Rajendra Place, New Delhi. We advise on technology, build it, and look after it once it
+      is running.
     </p>
-    <p class="actions"><a class="button" href="/contact">Talk to us</a></p>
   </PageHero>
 
   <section class="section">
     <div class="wrap who">
-      <div class="say">
+      <Photo name="talking" focus="50% 50%" ratio="16 / 10" sizes="(min-width: 60rem) 50vw, 92vw" />
+      <div>
         <h2>Who we are</h2>
-        <p class="lead">
-          {site.legalName} is an IT company in New Delhi. We advise on technology, build it, and look after it once it is
-          running.
+        <p>
+          Most growing businesses collect technology one piece at a time, from different shops, for reasons nobody remembers. It
+          works until it has to work together.
         </p>
         <p>
-          Most growing businesses collect technology the way a house collects furniture: one piece at a time, from different
-          shops, for reasons nobody remembers. It works until it has to work together.
+          We bring the cloud, the website, the data, the security and the daily support under one roof, and take responsibility for
+          how they connect.
         </p>
         <p>
-          We bring the cloud, the website, the data, the security and the daily support under one roof, and take responsibility
-          for how they fit.
+          Our office is in Pragati Tower. Pragati is the Hindi word for progress, and that is how we judge a project: the business
+          should run better after it than before.
         </p>
       </div>
-      <Photo name="metro" focus="42% 55%" ratio="auto" sizes="(min-width: 60rem) 60vw, 80vw" />
-      <Photo name="connaught" focus="50% 45%" ratio="auto" sizes="(min-width: 60rem) 26vw, 46vw" />
     </div>
   </section>
 
   <section class="wrap aims">
-    <div class="mission on-colour">
+    <div class="dark">
       <h2>Our mission</h2>
-      <p>To give every business technology it can understand, afford and rely on.</p>
+      <p>Help businesses work better, decide faster, stay secure and grow.</p>
     </div>
-    <div class="vision on-colour">
+    <Photo name="whiteboard" focus="30% 45%" ratio="auto" sizes="(min-width: 60rem) 30vw, 92vw" />
+    <div class="vision">
       <h2>Our vision</h2>
-      <p>A city full of companies whose systems help them grow instead of holding them back.</p>
+      <p>Every company running on systems it understands and trusts.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap">
+    <div class="wrap values">
       <h2>What we care about</h2>
-      <ul class="values">
+      <dl>
         {
           values.map((v) => (
-            <li>
-              <h3>{v.name}</h3>
-              <p>{v.text}</p>
-            </li>
+            <div>
+              <dt>{v.name}</dt>
+              <dd>{v.text}</dd>
+            </div>
           ))
         }
-      </ul>
+      </dl>
     </div>
   </section>
 
-  <section class="wrap team">
-    <div class="say">
-      <h2>Who works on your project</h2>
-      <p class="lead">A project gets the people it needs, and one lead who stays from the first call.</p>
-      <Photo name="whiteboard" focus="60% 50%" ratio="4 / 3" sizes="(min-width: 60rem) 44vw, 92vw" />
+  <section class="team section">
+    <div class="wrap">
+      <div class="open">
+        <h2>Who works on your project</h2>
+        <p class="lead">A project gets the people it needs, and one lead who stays from the first call.</p>
+      </div>
+      <div class="people">
+        <Photo name="review" focus="50% 50%" ratio="auto" sizes="(min-width: 60rem) 40vw, 92vw" />
+        <ul>
+          {
+            roles.map((r) => (
+              <li>
+                <Icon name={r.icon} />
+                <div>
+                  <h3>{r.name}</h3>
+                  <p>{r.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
-    <ul>
-      {
-        roles.map((r) => (
-          <li>
-            <span>
-              <Icon name={r.icon} />
-            </span>
-            <div>
-              <h3>{r.name}</h3>
-              <p>{r.text}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
-  <CallBand title="What would progress look like?" line="Tell us what you would like to be different a year from now." />
+  <CallBand title="Where should it run better?" line="Tell us what you would like to be different a year from now." />
 </Base>
 
 <style>
   .who {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: var(--gap);
-  }
-
-  .who .say {
-    grid-column: 1 / -1;
-    display: grid;
-    align-content: center;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .who p {
-    max-width: 36em;
-  }
-
-  .who p:not(.lead) {
-    font-size: 1.125rem;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
   }
 
   .who :global(.photo) {
-    height: clamp(15rem, 40vw, 33rem);
+    align-self: center;
+  }
+
+  .who > div {
+    display: grid;
+    align-content: center;
+    gap: 1.25rem;
+  }
+
+  .who p {
+    max-width: 34em;
+    font-size: 1.125rem;
   }
 
   .aims {
     display: grid;
-    gap: var(--gap);
+    overflow: hidden;
+    border-radius: var(--round);
   }
 
   .aims > div {
     display: grid;
     align-content: space-between;
-    gap: 3rem;
-    min-height: 20rem;
-    padding: clamp(1.75rem, 3.4vw, 3.25rem);
-    border-radius: calc(var(--round) * 1.3);
-    color: var(--white);
-  }
-
-  .mission {
-    background: var(--violet);
+    gap: 2.5rem;
+    padding: clamp(1.75rem, 4vw, 3.75rem);
   }
 
   .vision {
-    background: var(--blue);
+    background: var(--mist-2);
+  }
+
+  .aims :global(.photo) {
+    min-height: 16rem;
+    border-radius: 0;
   }
 
   .aims h2 {
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
+    font-size: var(--h3);
+    letter-spacing: -0.015em;
   }
 
   .aims p {
-    font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
-    font-weight: 580;
-    letter-spacing: -0.028em;
+    max-width: 18em;
+    font-family: var(--head);
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+    font-stretch: 112%;
+    font-weight: 560;
+    letter-spacing: -0.025em;
     line-height: 1.2;
-    text-wrap: balance;
+    text-wrap: pretty;
   }
 
   .values {
     display: grid;
     gap: 2.5rem var(--gap);
-    margin-top: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
   }
 
-  .values h3 {
-    margin-bottom: 0.6rem;
-    color: var(--violet);
-    font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.25rem);
+  dl {
+    display: grid;
+    gap: clamp(1.75rem, 2.8vw, 2.5rem);
   }
 
-  .values p {
+  dt {
+    font-family: var(--head);
+    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+    font-stretch: 112%;
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  dd {
+    max-width: 32em;
+    margin-top: 0.35rem;
     font-size: 1.125rem;
     line-height: 1.5;
   }
 
   .team {
+    background: var(--mist);
+  }
+
+  .people {
     display: grid;
-    gap: 3rem clamp(2rem, 6vw, 6rem);
-    padding-bottom: var(--section);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
   }
 
-  .team .say {
+  .people :global(.photo) {
+    min-height: 16rem;
+  }
+
+  .people ul {
     display: grid;
-    align-content: start;
-    gap: 1.25rem;
+    gap: 4px;
   }
 
-  .team .say :global(.photo) {
-    margin-top: 1rem;
-  }
-
-  .team ul {
-    display: grid;
-    align-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .team li {
+  .people li {
     display: flex;
     align-items: center;
-    gap: 1.1rem;
-    padding: 0.9rem 1.1rem;
+    gap: 1.25rem;
+    padding: 1rem 1.35rem;
     border-radius: var(--round);
-    background: var(--grey);
+    background: var(--white);
   }
 
-  .team li span {
+  .people li > :global(.icon) {
     flex: none;
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 50%;
-    background: var(--violet);
-    color: var(--white);
+    width: 1.75rem;
+    height: 1.75rem;
+    color: var(--aqua);
   }
 
-  .team h3 {
-    font-size: 1.25rem;
-  }
-
-  .team li p {
-    margin-top: 0.15rem;
+  .people li p {
+    margin-top: 0.1rem;
     line-height: 1.4;
   }
 
@@ -251,33 +245,43 @@ const roles: { name: string; icon: ServiceId; text: string }[] = [
       grid-template-columns: 1fr 1fr;
     }
 
-    .values {
-      grid-template-columns: repeat(6, 1fr);
+    .aims :global(.photo) {
+      grid-row: 1;
+      grid-column: 1 / -1;
     }
 
-    .values li {
-      grid-column: span 2;
-      padding-right: 1.5rem;
+    dl > div {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: baseline;
+      gap: var(--gap);
     }
 
-    .values li:nth-child(n + 4) {
-      grid-column: span 3;
+    dd {
+      margin: 0;
     }
   }
 
   @media (min-width: 60rem) {
     .who {
-      grid-template-columns: 6fr 4fr 3fr;
+      grid-template-columns: 7fr 6fr;
     }
 
-    .who .say {
+    .values {
+      grid-template-columns: 4fr 8fr;
+    }
+
+    .people {
+      grid-template-columns: 5fr 6fr;
+    }
+
+    .aims {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .aims :global(.photo) {
+      grid-row: auto;
       grid-column: auto;
-      margin: 0;
-      padding-right: clamp(1rem, 4vw, 4rem);
-    }
-
-    .team {
-      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

@@ -1,65 +1,74 @@
 ---
-import Ribbons from './Ribbons.astro';
 import { site } from '../data/site';
 interface Props {
   title?: string;
   line: string;
 }
-const { title = 'Tell us what’s not working', line } = Astro.props;
+const { title = 'Tell us what is not working', line } = Astro.props;
 ---
 
-<section class="wrap band">
-  <Ribbons />
-  <div class="say">
-    <h2>{title}</h2>
-    <p class="lead">{line}</p>
-    <p class="actions">
-      <a class="button" href="/contact">Contact us</a>
-      <a class="button quiet" href={`https://wa.me/${site.phone.whatsapp}`} target="_blank" rel="noopener">Message on WhatsApp</a>
-    </p>
+<section class="band">
+  <div class="wrap">
+    <div class="say">
+      <h2>{title}</h2>
+      <p class="lead">{line}</p>
+    </div>
+    <div class="ways">
+      <a class="number" href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
+      <p class="actions">
+        <a class="button solid" href="/contact">Write to us</a>
+        <a class="button solid" href={`https://wa.me/${site.phone.whatsapp}`} target="_blank" rel="noopener">Message on WhatsApp</a>
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
   .band {
-    position: relative;
-    display: grid;
-    place-items: center;
-    min-height: 30rem;
-    margin-bottom: var(--section);
-    padding: 4.5rem 1.25rem;
-    overflow: clip;
-    border-radius: calc(var(--round) * 1.4);
-    background: var(--lilac);
-    text-align: center;
+    padding-block: clamp(3.5rem, 6.5vw, 6rem);
+    background: var(--yellow);
   }
 
-  .say {
-    position: relative;
+  .band :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  .wrap,
+  .say,
+  .ways {
     display: grid;
-    justify-items: center;
+    gap: 2rem var(--gap);
+  }
+
+  .say,
+  .ways {
     gap: 1.25rem;
-    max-width: 38rem;
+    align-content: start;
+    justify-items: start;
   }
 
-  .lead {
-    max-width: 26em;
+  .number {
+    font-family: var(--head);
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem);
+    font-stretch: 112%;
+    font-weight: 640;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  .actions {
-    justify-content: center;
-    margin-top: 0.75rem;
-  }
-
-  @media (max-width: 59.99rem) {
-    .band {
-      align-items: start;
-      min-height: 0;
-      padding-bottom: 10rem;
+  @media (hover: hover) and (pointer: fine) {
+    .number:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.18em;
     }
+  }
 
-    .band :global(.ribbons svg) {
-      height: 17rem;
+  @media (min-width: 60rem) {
+    .wrap {
+      grid-template-columns: 7fr 5fr;
     }
   }
 </style>

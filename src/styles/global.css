@@ -6,15 +6,16 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--bar) + 1.5rem);
+  scroll-padding-top: calc(var(--bar) + 2rem);
 }
 
 body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--face);
-  font-optical-sizing: auto;
+  font: 400 1.0625rem/1.6 var(--text);
+  accent-color: var(--aqua);
+  caret-color: var(--aqua);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -30,6 +31,12 @@ figure {
   margin: 0;
 }
 
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
 ul,
 ol {
   padding: 0;
@@ -39,15 +46,17 @@ ol {
 h1,
 h2,
 h3 {
-  font-weight: 620;
-  letter-spacing: -0.032em;
-  line-height: 1.06;
+  font-family: var(--head);
+  font-stretch: 112%;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--h1);
-  letter-spacing: -0.042em;
+  letter-spacing: -0.035em;
   line-height: 1.02;
 }
 
@@ -57,8 +66,8 @@ h2 {
 
 h3 {
   font-size: var(--h3);
-  letter-spacing: -0.024em;
-  line-height: 1.16;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 img,
@@ -84,21 +93,26 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--aqua);
   outline-offset: 3px;
 }
 
-.on-colour :focus-visible {
-  outline-color: var(--white);
-}
-
-::selection {
-  background: var(--violet);
+.dark {
+  background: var(--ink);
   color: var(--white);
 }
 
+.dark :focus-visible {
+  outline-color: var(--yellow);
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
 .wrap {
-  width: min(100% - 2 * var(--margin), 78rem);
+  width: min(100% - 2 * var(--margin), 82rem);
   margin-inline: auto;
 }
 
@@ -106,8 +120,15 @@ textarea {
   padding-block: var(--section);
 }
 
+/* A heading on the left, its explanation on the right. */
+.open {
+  display: grid;
+  gap: 1rem var(--gap);
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
 .lead {
-  max-width: 36em;
+  max-width: 34em;
   font-size: var(--lead);
   line-height: 1.5;
   text-wrap: pretty;
@@ -124,13 +145,12 @@ textarea {
   align-items: center;
   justify-content: center;
   min-height: 3.375rem;
-  padding: 0.75rem 1.6rem;
+  padding: 0.75rem 1.5rem;
   border: 0;
-  border-radius: 100px;
-  background: var(--orange);
+  border-radius: var(--round);
+  background: var(--yellow);
   color: var(--ink);
-  font-weight: 620;
-  letter-spacing: -0.01em;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
@@ -144,32 +164,53 @@ textarea {
 }
 
 .button.quiet {
-  background: var(--white);
-  box-shadow:
-    0 1px 1px rgb(49 20 72 / 0.1),
-    0 4px 10px rgb(49 20 72 / 0.08);
+  background: var(--mist-2);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .button:hover {
-    background: var(--orange-up);
-  }
+.dark .button.quiet {
+  background: var(--ink-3);
+  color: var(--white);
+}
 
-  .button.quiet:hover {
-    background: var(--lilac-deep);
-  }
+.button.solid {
+  background: var(--ink);
+  color: var(--white);
 }
 
 .link {
-  font-weight: 620;
-  text-decoration: underline;
-  text-decoration-color: var(--violet);
+  color: var(--aqua);
+  font-weight: 600;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
 }
 
-.on-colour .link {
-  text-decoration-color: var(--orange);
+.dark .link {
+  color: var(--aqua-up);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--yellow-up);
+  }
+
+  .button.quiet:hover {
+    background: #cbd7e0;
+  }
+
+  .dark .button.quiet:hover {
+    background: #2c4d6b;
+  }
+
+  .button.solid:hover {
+    background: var(--ink-3);
+  }
+}
+
+@media (min-width: 60rem) {
+  .open {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
 }
 
 [hidden] {
