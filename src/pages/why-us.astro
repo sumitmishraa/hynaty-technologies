@@ -6,91 +6,48 @@ import Icon from '../components/Icon.astro';
 import CallBand from '../components/CallBand.astro';
 import { site } from '../data/site';
 
-const promises = [
-  {
-    name: 'One accountable team',
-    text: 'Planning, building, securing and supporting sit together. You do not carry messages between suppliers.',
-  },
-  {
-    name: 'Business first, tools second',
-    text: 'Every recommendation starts with a cost, a risk or a delay you already feel. A tool that changes none of them stays out.',
-  },
-  {
-    name: 'Sized to you',
-    text: 'A ten-person office does not need what a bank needs. We build for the load you have and leave room for the next step.',
-  },
-  {
-    name: 'Security built in',
-    text: 'Access, backups and recovery are part of the first design, and part of the first price.',
-  },
-  {
-    name: 'Clear communication',
-    text: 'You get a named lead, updates in plain language and decisions in writing, so nothing depends on memory.',
-  },
-  {
-    name: 'Tuned after launch',
-    text: 'Costs drift and systems age. We keep reviewing and trimming once the project is live.',
-  },
+const reasons = [
+  { name: 'One team for everything', text: 'Website, cloud, security and support sit together. You make one call, not five.' },
+  { name: 'We speak plainly', text: 'No jargon. If something is hard to follow, we explain it again until it is clear.' },
+  { name: 'You only pay for what you need', text: 'We suggest what fits your size. If you do not need something, we say so.' },
+  { name: 'Safe from the start', text: 'Passwords, backups and protection are part of every job, not an extra for later.' },
 ];
 
 const rows = [
-  ['Where advice starts', 'With the product they sell', 'With the problem you have'],
-  ['When something breaks', 'Each supplier checks their own part', 'One team finds the cause and fixes it'],
-  ['Who holds the plan', 'You do, between meetings', 'A named lead, in a document you can read'],
-  ['Security', 'Added later, quoted separately', 'Part of the design from the start'],
-  ['A change of scope', 'Several contracts to reopen', 'One conversation and one revised plan'],
-  ['What you keep at the end', 'It lives in several people’s heads', 'Written notes, handed to you'],
+  ['When something breaks', 'Each one blames the other', 'One team finds it and fixes it'],
+  ['The plan', 'You keep track of it', 'We keep it, and you can read it any time'],
+  ['Security', 'Added later, at extra cost', 'Included from the first day'],
+  ['When the work ends', 'The knowledge leaves with them', 'You get written notes to keep'],
 ];
 
-const papers = [
-  { name: 'The scope', text: 'What is included, what is not, and what would change the price.' },
-  { name: 'The owners', text: 'Who is responsible for each part, on our side and on yours.' },
-  { name: 'The order of work', text: 'Stages with dates, and what you can check at the end of each one.' },
-  { name: 'The handover', text: 'How your systems are set up, so you are never locked in to us.' },
-];
-
-const fits = [
-  'You have more than one IT supplier and no single owner',
-  'You are growing, and the systems are starting to creak',
-  'You want a clear roadmap and the same people to deliver it',
-  'You would like to understand what you are paying for',
-];
-const misfits = [
-  'The solution is already fixed and there is no room to question it',
-  'You only need spare hands for a few weeks',
-  'Nobody on your side has time to answer questions',
-];
-const know = [
-  'Larger work starts with workshops, so we need time with your team.',
-  'We deliver in phases. The first results come early, the full result takes longer.',
-  'Decisions move faster with one person on your side who can say yes.',
+const written = [
+  'What is included, and what is not',
+  'The price, and what could change it',
+  'The dates for each stage',
+  'Who is responsible for what',
+  'How everything is set up, when we finish',
 ];
 ---
 
 <Base
-  title={`Why choose ${site.shortName} | One IT team instead of several vendors`}
-  description="One accountable team, advice that starts from your business, security planned in from the start and everything in writing. See how that compares with several vendors."
-  credits={['boardroom', 'blue-cables', 'sticky', 'patching']}
+  title={`Why choose ${site.shortName} | One friendly IT team in New Delhi`}
+  description="One team for all your IT, plain language, a price in writing and security from the start. See how that compares with using several vendors."
+  credits={['handshake', 'notes', 'call']}
 >
-  <PageHero title="One team answers for all of it" photo="boardroom" focus="50% 60%">
-    <p class="lead">
-      When five suppliers each own a piece, nobody owns the outage. We take the plan, the build, the security and the support
-      together.
-    </p>
+  <PageHero title="One team you can always call" photo="handshake" focus="35% 40%">
+    <p class="lead">You should not have to chase five companies to fix one problem. With us, the same people plan it, build it and look after it.</p>
+    <a class="button solid" href="/contact">Talk to us</a>
   </PageHero>
 
   <section class="section">
-    <div class="wrap hold">
-      <div class="say">
-        <h2>What you can hold us to</h2>
-        <Photo name="blue-cables" focus="50% 30%" ratio="auto" sizes="(min-width: 60rem) 34vw, 92vw" />
-      </div>
-      <ul class="rack dark">
+    <div class="wrap">
+      <h2>Why people choose us</h2>
+      <ul class="reasons">
         {
-          promises.map((p) => (
+          reasons.map((r) => (
             <li>
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
+              <h3>{r.name}</h3>
+              <p>{r.text}</p>
             </li>
           ))
         }
@@ -98,7 +55,7 @@ const know = [
     </div>
   </section>
 
-  <section class="compare section">
+  <section class="section sand">
     <div class="wrap">
       <h2>Several vendors, or one team</h2>
       <table>
@@ -106,7 +63,7 @@ const know = [
           <tr>
             <td></td>
             <th scope="col">Several vendors</th>
-            <th scope="col" class="us">Hynaty</th>
+            <th scope="col" class="us">{site.shortName}</th>
           </tr>
         </thead>
         <tbody>
@@ -115,7 +72,7 @@ const know = [
               <tr>
                 <th scope="row">{what}</th>
                 <td data-label="Several vendors">{them}</td>
-                <td class="us" data-label="Hynaty">
+                <td class="us" data-label={site.shortName}>
                   {us}
                 </td>
               </tr>
@@ -126,111 +83,50 @@ const know = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap written">
-      <div>
-        <h2>What you get in writing</h2>
-        <dl>
-          {
-            papers.map((p) => (
-              <div>
-                <dt>{p.name}</dt>
-                <dd>{p.text}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-      <Photo name="sticky" focus="60% 40%" ratio="auto" sizes="(min-width: 60rem) 52vw, 92vw" />
-    </div>
-  </section>
-
-  <section class="fit dark section">
+  <section class="section written">
     <div class="wrap">
+      <Photo name="notes" focus="50% 50%" ratio="3 / 2" sizes="(min-width: 56rem) 45vw, 92vw" />
       <div>
-        <h2>We fit well when</h2>
-        <ul class="yes">
+        <h2>You get it in writing</h2>
+        <p class="lead">Before we start, so there are no surprises.</p>
+        <ul class="ticks">
           {
-            fits.map((f) => (
+            written.map((w) => (
               <li>
                 <Icon name="check" />
-                {f}
+                {w}
               </li>
             ))
           }
         </ul>
       </div>
-      <div>
-        <h2>We may not when</h2>
-        <ul>
-          {misfits.map((f) => <li>{f}</li>)}
-        </ul>
-      </div>
-      <div class="know">
-        <Photo name="patching" focus="50% 45%" ratio="auto" sizes="(min-width: 46rem) 46vw, 92vw" />
-        <div>
-          <h3>Worth knowing before we start</h3>
-          <ul>
-            {know.map((k) => <li>{k}</li>)}
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
-  <CallBand title="Bring us the hard one" line="The problem your last supplier could not own is a good place to start." />
+  <CallBand />
 </Base>
 
 <style>
-  .hold {
+  .reasons {
     display: grid;
-    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(1.75rem, 3vw, 2.75rem);
   }
 
-  .say {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: clamp(1.75rem, 3vw, 2.75rem);
+  .reasons h3 {
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
   }
 
-  .say :global(.photo) {
-    min-height: 15rem;
-  }
-
-  .rack {
-    display: grid;
-    gap: 4px;
-    padding: clamp(0.6rem, 1vw, 0.9rem);
-    border-radius: var(--round);
-  }
-
-  .rack li {
-    display: grid;
-    align-content: center;
-    gap: 0.4rem var(--gap);
-    padding: clamp(1.25rem, 2vw, 1.75rem);
-    border-radius: var(--round);
-    background: var(--ink-2);
-  }
-
-  .rack h3 {
-    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  }
-
-  .rack p {
-    color: var(--soft-on-ink);
-    font-size: 1.0625rem;
-    line-height: 1.5;
-  }
-
-  .compare {
-    background: var(--mist);
+  .reasons p {
+    max-width: 30em;
+    margin-top: 0.4rem;
+    color: var(--soft);
   }
 
   table {
     width: 100%;
-    margin-top: clamp(2rem, 4vw, 3rem);
-    border-spacing: 0 4px;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    border-spacing: 0;
     text-align: left;
   }
 
@@ -240,111 +136,29 @@ const know = [
   }
 
   th {
+    font-weight: 650;
+  }
+
+  .us {
+    background: var(--sun);
     font-weight: 600;
   }
 
-  thead th {
-    font-family: var(--head);
-    font-size: var(--h3);
-    font-stretch: 112%;
-    font-weight: 640;
-    letter-spacing: -0.015em;
-  }
-
-  tbody th,
-  tbody td {
-    background: var(--white);
-  }
-
-  .us,
-  tbody .us {
-    background: var(--ink);
-    color: var(--white);
-  }
-
   .written {
+    padding-bottom: 0;
+  }
+
+  .written .wrap {
     display: grid;
-    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
   }
 
-  .written :global(.photo) {
-    min-height: 18rem;
+  .written .lead {
+    margin: 0.75rem 0 1.5rem;
   }
 
-  dl {
-    display: grid;
-    gap: 1.75rem;
-    margin-top: clamp(1.75rem, 3vw, 2.75rem);
-  }
-
-  dt {
-    font-family: var(--head);
-    font-size: var(--h3);
-    font-stretch: 112%;
-    font-weight: 640;
-    letter-spacing: -0.015em;
-  }
-
-  dd {
-    max-width: 30em;
-    margin-top: 0.3rem;
-    font-size: 1.125rem;
-    line-height: 1.5;
-  }
-
-  .fit .wrap {
-    display: grid;
-    gap: 3rem clamp(2rem, 6vw, 6rem);
-  }
-
-  .fit h2 {
-    margin-bottom: 1.5rem;
-    font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
-  }
-
-  .fit ul {
-    display: grid;
-    gap: 0.9rem;
-    color: var(--soft-on-ink);
-    font-size: 1.125rem;
-    line-height: 1.4;
-  }
-
-  .fit .yes {
-    color: var(--white);
-  }
-
-  .yes li {
-    display: flex;
-    gap: 0.75rem;
-  }
-
-  .yes :global(.icon) {
-    flex: none;
-    color: var(--yellow);
-    stroke-width: 2.6;
-  }
-
-  .know {
-    display: grid;
-    overflow: hidden;
-    border-radius: var(--round);
-    background: var(--ink-2);
-  }
-
-  .know :global(.photo) {
-    min-height: 15rem;
-    border-radius: 0;
-  }
-
-  .know > div {
-    padding: clamp(1.5rem, 4vw, 3.5rem);
-  }
-
-  .know h3 {
-    margin-bottom: 1rem;
-  }
-
+  /* On a phone every row becomes its own small block. */
   @media (max-width: 45.99rem) {
     thead {
       position: absolute;
@@ -361,65 +175,66 @@ const know = [
       display: block;
     }
 
+    tbody tr {
+      overflow: hidden;
+      border-radius: var(--round);
+      background: var(--white);
+    }
+
     tbody tr + tr {
-      margin-top: 1.25rem;
+      margin-top: 1rem;
     }
 
     tbody th,
     tbody td {
-      padding: 0.9rem 1.1rem;
+      padding: 0.9rem 1.25rem;
     }
 
     tbody th {
       padding-bottom: 0;
-      font-size: 1.1875rem;
+      font-size: 1.25rem;
     }
 
     tbody td::before {
       content: attr(data-label);
       display: block;
       color: var(--soft);
-      font-size: 0.9375rem;
-    }
-
-    tbody .us::before {
-      color: var(--yellow);
+      font-size: 1rem;
+      font-weight: 400;
     }
   }
 
   @media (min-width: 46rem) {
+    .reasons {
+      grid-template-columns: 1fr 1fr;
+    }
+
     table {
+      overflow: hidden;
+      border-radius: var(--round);
+      background: var(--white);
       table-layout: fixed;
     }
 
     th,
     td {
-      padding: 1.1rem 1.5rem;
-      font-size: 1.125rem;
+      padding: 1.1rem 1.75rem;
     }
 
-    .fit .wrap {
-      grid-template-columns: 1fr 1fr;
+    thead th {
+      padding-top: 1.75rem;
+      font-size: var(--h3);
+      font-weight: 700;
     }
 
-    .know {
-      grid-column: 1 / -1;
-      grid-template-columns: 1fr 1fr;
+    tbody tr:last-child > * {
+      padding-bottom: 1.75rem;
     }
   }
 
-  @media (min-width: 60rem) {
-    .hold {
-      grid-template-columns: 4fr 8fr;
-    }
-
-    .rack li {
-      grid-template-columns: 2fr 3fr;
-      align-items: center;
-    }
-
-    .written {
-      grid-template-columns: 5fr 7fr;
+  @media (min-width: 56rem) {
+    .written .wrap {
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

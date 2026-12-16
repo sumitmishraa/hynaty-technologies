@@ -13,9 +13,8 @@ body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font: 400 1.0625rem/1.6 var(--text);
-  accent-color: var(--aqua);
-  caret-color: var(--aqua);
+  font: 400 1.125rem/1.6 var(--font);
+  accent-color: var(--teal);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -46,18 +45,16 @@ ol {
 h1,
 h2,
 h3 {
-  font-family: var(--head);
-  font-stretch: 112%;
-  font-weight: 640;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
   text-wrap: balance;
 }
 
 h1 {
   font-size: var(--h1);
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
 }
 
 h2 {
@@ -66,8 +63,8 @@ h2 {
 
 h3 {
   font-size: var(--h3);
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
 
 img,
@@ -93,7 +90,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--aqua);
+  outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
 
@@ -112,7 +109,7 @@ textarea {
 }
 
 .wrap {
-  width: min(100% - 2 * var(--margin), 82rem);
+  width: min(100% - 2 * var(--margin), 78rem);
   margin-inline: auto;
 }
 
@@ -120,18 +117,24 @@ textarea {
   padding-block: var(--section);
 }
 
-/* A heading on the left, its explanation on the right. */
+.sun {
+  background: var(--sun);
+}
+
+.sand {
+  background: var(--sand);
+}
+
 .open {
   display: grid;
-  gap: 1rem var(--gap);
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  gap: 0.9rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 .lead {
   max-width: 34em;
   font-size: var(--lead);
   line-height: 1.5;
-  text-wrap: pretty;
 }
 
 .actions {
@@ -144,14 +147,15 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3.375rem;
-  padding: 0.75rem 1.5rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
   border: 0;
-  border-radius: var(--round);
+  border-radius: 99rem;
   background: var(--yellow);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.2;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -163,29 +167,49 @@ textarea {
   transform: scale(0.97);
 }
 
-.button.quiet {
-  background: var(--mist-2);
-}
-
-.dark .button.quiet {
-  background: var(--ink-3);
-  color: var(--white);
-}
-
 .button.solid {
   background: var(--ink);
   color: var(--white);
 }
 
+.button.quiet {
+  background: var(--sand);
+}
+
+.sun .button.quiet,
+.sand .button.quiet {
+  background: var(--white);
+}
+
 .link {
-  color: var(--aqua);
-  font-weight: 600;
+  color: var(--teal);
+  font-weight: 650;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
 }
 
 .dark .link {
-  color: var(--aqua-up);
+  color: var(--yellow);
+}
+
+/* A list of what you get, each line with a tick. */
+.ticks {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem 1.5rem;
+}
+
+.ticks li {
+  display: flex;
+  gap: 0.7rem;
+  line-height: 1.4;
+}
+
+.ticks .icon {
+  flex: none;
+  height: 1.4em;
+  color: var(--teal);
+  stroke-width: 2.6;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -193,23 +217,12 @@ textarea {
     background: var(--yellow-up);
   }
 
-  .button.quiet:hover {
-    background: #cbd7e0;
-  }
-
-  .dark .button.quiet:hover {
-    background: #2c4d6b;
-  }
-
   .button.solid:hover {
-    background: var(--ink-3);
+    background: var(--ink-2);
   }
-}
 
-@media (min-width: 60rem) {
-  .open {
-    grid-template-columns: 7fr 5fr;
-    align-items: end;
+  .button.quiet:hover {
+    background: #ebe6dd;
   }
 }
 

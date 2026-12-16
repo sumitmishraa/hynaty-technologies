@@ -1,26 +1,26 @@
 export const faq: { q: string; a: string }[] = [
   {
-    q: 'Do I need to know which service I need?',
-    a: 'No. Describe the problem in plain words. We will tell you where we would start, and why.',
+    q: 'What if I don’t know which service I need?',
+    a: 'That is fine. Tell us what is going wrong in your own words, and we will tell you what would help.',
+  },
+  {
+    q: 'Do you work with small companies?',
+    a: 'Yes, small and large. A ten-person office does not need what a bank needs, so we only suggest what fits you.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'It depends on the work. You get the price in writing before we start, with what is included and what is not.',
+  },
+  {
+    q: 'Can you take over from our current IT person or vendor?',
+    a: 'Yes. We first check what is there, then tell you what to keep, what to fix and what to replace.',
   },
   {
     q: 'How long does a move to the cloud take?',
-    a: 'It depends on how many systems you run, how they connect and how much downtime you can accept. We assess that first, then move in waves, simplest systems first. You see the schedule before anything moves.',
+    a: 'That depends on how much you run today. We check that first and show you the dates before anything moves.',
   },
   {
-    q: 'Do you work with startups, or only with large companies?',
-    a: 'With both. A ten-person office does not need what a bank needs, so we size the work to the company and leave room for the next step.',
-  },
-  {
-    q: 'Can you take over IT or a project that someone else started?',
-    a: 'Yes. We begin with an audit of what exists: access, code, documents and open problems. Then we tell you what to keep, what to repair and what to replace.',
-  },
-  {
-    q: 'How does the cost work?',
-    a: 'Some work is a project with an agreed scope, and some is ongoing support. In both cases you get it in writing before we start: what is included, what is not, and what would change the price.',
-  },
-  {
-    q: 'What happens after the project ends?',
-    a: 'We can stay on to support, monitor and improve it. You also get written handover notes, so your systems are never locked to us.',
+    q: 'What happens when the work is finished?',
+    a: 'We can stay on to support you. You also get written notes on how everything is set up, so you are never locked in to us.',
   },
 ];

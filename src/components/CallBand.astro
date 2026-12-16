@@ -1,74 +1,60 @@
 ---
+// The invitation at the foot of a page: a question, the number, and a person on the phone.
+import Photo from './Photo.astro';
 import { site } from '../data/site';
 interface Props {
   title?: string;
-  line: string;
+  line?: string;
 }
-const { title = 'Tell us what is not working', line } = Astro.props;
+const {
+  title = 'Not sure what you need? Just ask.',
+  line = 'Tell us what is going wrong in your own words. We will tell you what would help.',
+} = Astro.props;
 ---
 
-<section class="band">
+<section class="section">
   <div class="wrap">
-    <div class="say">
-      <h2>{title}</h2>
-      <p class="lead">{line}</p>
-    </div>
-    <div class="ways">
-      <a class="number" href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
-      <p class="actions">
-        <a class="button solid" href="/contact">Write to us</a>
-        <a class="button solid" href={`https://wa.me/${site.phone.whatsapp}`} target="_blank" rel="noopener">Message on WhatsApp</a>
-      </p>
+    <div class="box sun">
+      <div class="say">
+        <h2>{title}</h2>
+        <p class="lead">{line}</p>
+        <p class="actions">
+          <a class="button solid" href={`tel:${site.phone.tel}`}>Call {site.phone.display}</a>
+          <a class="button quiet" href={`https://wa.me/${site.phone.whatsapp}`} target="_blank" rel="noopener">WhatsApp us</a>
+        </p>
+      </div>
+      <Photo name="call" focus="55% 40%" ratio="auto" sizes="(min-width: 56rem) 36vw, 92vw" />
     </div>
   </div>
 </section>
 
 <style>
-  .band {
-    padding-block: clamp(3.5rem, 6.5vw, 6rem);
-    background: var(--yellow);
-  }
-
-  .band :focus-visible {
-    outline-color: var(--ink);
-  }
-
-  .wrap,
-  .say,
-  .ways {
+  .box {
     display: grid;
-    gap: 2rem var(--gap);
+    overflow: hidden;
+    border-radius: var(--round);
   }
 
-  .say,
-  .ways {
-    gap: 1.25rem;
-    align-content: start;
+  .box :global(.photo) {
+    min-height: 16rem;
+    border-radius: 0;
+  }
+
+  .say {
+    display: grid;
+    align-content: center;
     justify-items: start;
+    gap: 1.1rem;
+    padding: clamp(1.75rem, 5vw, 4.5rem);
   }
 
-  .number {
-    font-family: var(--head);
-    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 3.25rem);
-    font-stretch: 112%;
-    font-weight: 640;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    text-decoration: none;
-    white-space: nowrap;
+  .actions {
+    margin-top: 0.75rem;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .number:hover {
-      text-decoration: underline;
-      text-decoration-thickness: 3px;
-      text-underline-offset: 0.18em;
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .wrap {
-      grid-template-columns: 7fr 5fr;
+  @media (min-width: 56rem) {
+    .box {
+      grid-template-columns: 3fr 2fr;
     }
   }
 </style>

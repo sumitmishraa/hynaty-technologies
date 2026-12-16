@@ -4,6 +4,17 @@
 
 <svg viewBox="0 0 40 40" aria-hidden="true" fill="none">
   <path d="M4 4h11v32H4ZM25 4h11v32H25Z" fill="currentColor"></path>
-  <path d="M6.750 27C21 27 19 13 33.250 13" stroke="#0b1b2b" stroke-width="11" stroke-linecap="square"></path>
+  <path d="M6.750 27C21 27 19 13 33.250 13" class="cut" stroke-width="11" stroke-linecap="square"></path>
   <path d="M6.750 27C21 27 19 13 33.250 13" stroke="#ffc91f" stroke-width="5.500" stroke-linecap="square"></path>
 </svg>
+
+<style>
+  /* The gap around the cable is the colour of the ground behind the logo. */
+  .cut {
+    stroke: var(--white);
+  }
+
+  :global(.dark) .cut {
+    stroke: var(--ink);
+  }
+</style>

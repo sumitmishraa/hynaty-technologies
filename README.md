@@ -26,7 +26,7 @@ npm run preview  # look at the production files
 | To change | Edit |
 | --- | --- |
 | Name, address, phone, WhatsApp number, email, menu | `src/data/site.ts` |
-| The seven services with their tools, and the problems in the home page patch panel | `src/data/services.ts` |
+| The seven services, with what is included and the tools | `src/data/services.ts` |
 | The questions on the contact page | `src/data/faq.ts` |
 | Photographs, their descriptions and credits | `src/data/images.ts` and `src/assets/photos/` |
 | Colours, type sizes, spacing | `src/styles/tokens.css` |
@@ -38,8 +38,8 @@ npm run preview  # look at the production files
 
 The form does not store or send anything itself. It writes the message and opens WhatsApp or the visitor's email app with the text filled in, and the visitor presses send there.
 
-## Photographs and typefaces
+## Photographs and typeface
 
 All photographs come from [Unsplash](https://unsplash.com) under the [Unsplash licence](https://unsplash.com/license), which allows free commercial use. `src/data/images.ts` records the photographer and source of each one, and every page credits its photographers in the footer. The photographs do not show Hynaty's staff, clients or office.
 
-Headings use Archivo by Omnibus-Type and text uses IBM Plex Sans by IBM. Both are under the SIL Open Font Licence and are served from this site.
+The typeface is Figtree by Erik Kennedy, under the SIL Open Font Licence. It is served from this site.

@@ -1,91 +1,62 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import PatchPanel from '../components/PatchPanel.astro';
-import Icon from '../components/Icon.astro';
 import CallBand from '../components/CallBand.astro';
 import { site } from '../data/site';
-import { serviceById, type ServiceId } from '../data/services';
+import { services } from '../data/services';
 import { servicePhoto, type PhotoName } from '../data/images';
 
-const order: ServiceId[] = ['cloud', 'security', 'web', 'devops', 'data', 'it', 'consulting'];
-
-const before = [
-  'Several suppliers, and nobody owns the whole',
-  'Faults that return because the cause was never traced',
-  'Backups that nobody has tested',
-  'Bills that grow without an explanation',
-];
-const after = [
-  'One plan, and one team that answers for it',
-  'Causes traced, fixed and written down',
-  'Backups restored on purpose, to prove they work',
-  'Every cost matched to a system and an owner',
-];
-
 const steps = [
-  { name: 'Assess', text: 'We map your systems, costs and risks, and talk to the people who use them every day.' },
-  { name: 'Design', text: 'You get a plan in plain words: what changes, in what order, what it costs and who owns it.' },
-  { name: 'Build', text: 'We deliver in stages you can see and test, with a way back at every stage.' },
-  { name: 'Run', text: 'We stay on to support, measure and tune, so the system keeps fitting the business.' },
+  { name: 'You tell us the problem', text: 'In your own words, by phone, on WhatsApp or at our office.' },
+  { name: 'We give you a clear plan', text: 'What we will do, how long it takes and what it costs, in writing.' },
+  { name: 'We do the work', text: 'In small steps you can see, so your business keeps running.' },
+  { name: 'We stay to help', text: 'When something needs fixing or changing, you call the same team.' },
 ];
 
-const trades: { name: string; text: string; photo: PhotoName; focus: string }[] = [
-  { name: 'Finance', text: 'Payments and records that are secure, traceable and ready for an audit.', photo: 'payment', focus: '52% 50%' },
-  { name: 'Retail', text: 'One stock figure across the counter, the website and the store room.', photo: 'shop', focus: '78% 50%' },
-  { name: 'Logistics', text: 'Dispatch, tracking and billing that stay connected on the road.', photo: 'truck', focus: '72% 50%' },
-  { name: 'Healthcare', text: 'Patient records that are private, backed up and quick to find.', photo: 'hospital', focus: '30% 50%' },
-  { name: 'Startups', text: 'A base you can launch on now and still use when you grow.', photo: 'startup', focus: '50% 50%' },
+const people: { name: string; text: string; photo: PhotoName; focus: string }[] = [
+  { name: 'Shops', text: 'One stock count for the counter and the website.', photo: 'shop', focus: '42% 50%' },
+  { name: 'Clinics', text: 'Patient records that are private and quick to find.', photo: 'doctor', focus: '50% 60%' },
+  { name: 'Warehouses', text: 'Orders, dispatch and billing that stay in step.', photo: 'warehouse', focus: '36% 50%' },
+  { name: 'Offices and startups', text: 'Laptops, email and software that just work.', photo: 'startup', focus: '78% 50%' },
 ];
 ---
 
 <Base
-  title={`${site.name} | Cloud, web, data and security in New Delhi`}
+  title={`${site.name} | IT company in New Delhi for websites, cloud and IT support`}
   description={site.description}
-  credits={['fibre', ...order.map((id) => servicePhoto[id].name), 'tangled', 'tidy', 'technician', ...trades.map((t) => t.photo)]}
+  credits={['team', ...services.map((s) => servicePhoto[s.id].name), 'meeting', ...people.map((p) => p.photo), 'call']}
 >
-  <section class="hero dark">
-    <Photo name="fibre" focus="60% 42%" ratio="auto" sizes="100vw" eager />
+  <section class="hero sun">
     <div class="wrap">
-      <h1>Technology your business runs on</h1>
-      <p class="lead">
-        Hynaty plans, builds and looks after cloud, websites, data, security and daily IT. One team in New Delhi answers for all
-        of it.
-      </p>
-      <p class="actions">
-        <a class="button" href="/contact">Talk to us</a>
-        <a class="button quiet" href="/services">See our services</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="open">
-        <h2>What is the problem?</h2>
+      <div class="say">
+        <h1>We take care of your company’s IT</h1>
         <p class="lead">
-          Pick the sentence that sounds like your company. The yellow cable shows where we would start, and the aqua ones show what
-          usually belongs to it.
+          {site.name} is an IT company in New Delhi. We build websites and apps, set up the cloud, keep your data safe and support
+          your team every day.
+        </p>
+        <p class="actions">
+          <a class="button solid" href="/contact">Talk to us</a>
+          <a class="button quiet" href="#services">See what we do</a>
         </p>
       </div>
-      <PatchPanel />
+      <Photo name="team" focus="50% 60%" ratio="auto" sizes="(min-width: 60rem) 55vw, 100vw" eager />
     </div>
   </section>
 
-  <section class="services">
+  <section class="section" id="services">
     <div class="wrap">
-      <h2>Seven services that fit together</h2>
-      <ul>
+      <div class="open">
+        <h2>What we can do for you</h2>
+        <p class="lead">Seven services, one team. Choose one to see what is included.</p>
+      </div>
+      <ul class="services">
         {
-          order.map((id) => (
-            <li class={id}>
-              <a href={`/services#${id}`}>
-                <Photo {...servicePhoto[id]} ratio="auto" sizes="(min-width: 60rem) 50vw, 92vw" />
-                <h3>
-                  {serviceById[id].name}
-                  <Icon name="arrow" />
-                </h3>
-                <p>{serviceById[id].line}</p>
+          services.map((s) => (
+            <li>
+              <a href={`/services#${s.id}`}>
+                <Photo {...servicePhoto[s.id]} ratio="3 / 2" sizes="(min-width: 60rem) 26rem, (min-width: 36rem) 45vw, 92vw" />
+                <h3>{s.name}</h3>
+                <p>{s.line}</p>
               </a>
             </li>
           ))
@@ -94,69 +65,39 @@ const trades: { name: string; text: string; photo: PhotoName; focus: string }[] 
     </div>
   </section>
 
-  <section class="order dark section">
-    <div class="wrap">
-      <h2>From tangled to under control</h2>
-      <div class="side">
-        <Photo name="tangled" focus="50% 45%" ratio="4 / 3" sizes="(min-width: 60rem) 45vw, 92vw" />
-        <h3>What we often find</h3>
-        <ul>
-          {before.map((b) => <li>{b}</li>)}
-        </ul>
-      </div>
-      <div class="side good">
-        <Photo name="tidy" focus="40% 50%" ratio="4 / 3" sizes="(min-width: 60rem) 45vw, 92vw" />
-        <h3>What we leave behind</h3>
-        <ul>
-          {
-            after.map((a) => (
-              <li>
-                <Icon name="check" />
-                {a}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section sand">
     <div class="wrap how">
-      <Photo name="technician" focus="50% 60%" ratio="auto" sizes="(min-width: 60rem) 38vw, 92vw" />
       <div>
-        <h2>How we work</h2>
+        <h2>How it works</h2>
         <ol>
           {
             steps.map((s) => (
               <li>
-                <Icon name="port" />
                 <h3>{s.name}</h3>
                 <p>{s.text}</p>
               </li>
             ))
           }
         </ol>
-        <a class="button" href="/why-us">Why companies choose us</a>
+        <a class="button" href="/why-us">Why choose us</a>
       </div>
+      <Photo name="meeting" focus="55% 50%" ratio="auto" sizes="(min-width: 60rem) 48vw, 92vw" />
     </div>
   </section>
 
-  <section class="trades section">
+  <section class="section who">
     <div class="wrap">
       <div class="open">
-        <h2>Built around your trade</h2>
-        <p class="lead">A clinic, a warehouse and a shop do not break in the same way, so we start with how your day runs.</p>
+        <h2>Who we help</h2>
+        <p class="lead">Any business that depends on computers, big or small.</p>
       </div>
       <ul>
         {
-          trades.map((t) => (
+          people.map((p) => (
             <li>
-              <Photo name={t.photo} focus={t.focus} ratio="auto" sizes="(min-width: 60rem) 34vw, 45vw" />
-              <div>
-                <h3>{t.name}</h3>
-                <p>{t.text}</p>
-              </div>
+              <Photo name={p.photo} focus={p.focus} ratio="4 / 5" sizes="(min-width: 60rem) 19rem, 45vw" />
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
             </li>
           ))
         }
@@ -164,53 +105,41 @@ const trades: { name: string; text: string; photo: PhotoName; focus: string }[] 
     </div>
   </section>
 
-  <CallBand line="Two or three plain sentences are enough. We will tell you where we would start." />
+  <CallBand />
 </Base>
 
 <style>
-  /* The photograph fills the screen; the headline sits on an ink panel that steps up into it. */
   .hero {
-    display: grid;
-    grid-template-rows: minmax(13rem, 1fr) auto;
-    min-height: min(100svh - var(--bar), 58rem);
     overflow: clip;
   }
 
-  .hero > :global(.photo) {
-    grid-area: 1 / 1;
+  .hero .wrap {
+    display: grid;
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+  }
+
+  .say {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 1.4rem;
+    padding-top: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  .say .actions {
+    margin-top: 0.5rem;
+  }
+
+  /* On a phone the photograph runs to both edges of the screen. */
+  .hero :global(.photo) {
+    height: clamp(16rem, 62vw, 30rem);
+    margin-inline: calc(50% - 50vw);
     border-radius: 0;
   }
 
-  .hero .wrap {
-    position: relative;
+  .services {
     display: grid;
-    gap: 1.25rem var(--gap);
-    padding-bottom: clamp(2rem, 4vw, 3.5rem);
-  }
-
-  .hero h1 {
-    --up: clamp(2.5rem, 11vw, 11rem);
-    position: relative;
-    z-index: 1;
-    width: fit-content;
-    max-width: 9.6em;
-    margin-top: calc(var(--up) * -1);
-    padding: clamp(1.5rem, 3vw, 3rem) clamp(1.25rem, 3vw, 3rem) 0 0;
-    background: var(--ink);
-  }
-
-  .hero h1::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0 100% 0 -50vw;
-    background: var(--ink);
-  }
-
-  .services ul {
-    display: grid;
-    gap: 2.5rem var(--gap);
-    margin-top: clamp(2rem, 4vw, 3.5rem);
+    gap: 2.25rem var(--gap);
   }
 
   .services a {
@@ -218,65 +147,45 @@ const trades: { name: string; text: string; photo: PhotoName; focus: string }[] 
     text-decoration: none;
   }
 
-  .services :global(.photo) {
-    height: clamp(13rem, 30vw, 24rem);
+  /* On a phone: short rows, so all seven can be compared without much scrolling. */
+  @media (max-width: 35.99rem) {
+    .services {
+      gap: 1.25rem;
+    }
+
+    .services a {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      grid-template-rows: auto 1fr;
+      column-gap: 1.1rem;
+    }
+
+    .services :global(.photo) {
+      grid-row: 1 / 3;
+      aspect-ratio: 1;
+      border-radius: 1rem;
+    }
   }
 
-  .services h3 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin: 1.1rem 0 0.4rem;
-    font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
-    letter-spacing: -0.02em;
+  .services h3,
+  .who h3 {
+    margin: 1.1rem 0 0.25rem;
   }
 
-  .services h3 :global(.icon) {
-    flex: none;
-    color: var(--aqua);
-    transition: transform 200ms var(--ease);
+  @media (max-width: 35.99rem) {
+    .services h3 {
+      margin-top: 0.4rem;
+    }
   }
 
-  .services p {
-    max-width: 32em;
+  .services p,
+  .who li p {
     color: var(--soft);
+    line-height: 1.45;
   }
 
-  .order {
-    margin-top: var(--section);
-  }
-
-  .order .wrap {
-    display: grid;
-    gap: 2.5rem var(--gap);
-  }
-
-  .order h3 {
-    margin: 1.5rem 0 1rem;
-  }
-
-  .side ul {
-    display: grid;
-    gap: 0.75rem;
-    color: var(--soft-on-ink);
-    font-size: 1.125rem;
-    line-height: 1.4;
-  }
-
-  .good ul {
-    color: var(--white);
-  }
-
-  .good li {
-    display: flex;
-    gap: 0.75rem;
-  }
-
-  .good li :global(.icon) {
-    flex: none;
-    color: var(--yellow);
-    stroke-width: 2.6;
+  .services :global(img) {
+    transition: transform 400ms var(--ease);
   }
 
   .how {
@@ -285,174 +194,111 @@ const trades: { name: string; text: string; photo: PhotoName; focus: string }[] 
   }
 
   .how > :global(.photo) {
-    min-height: 22rem;
+    min-height: 17rem;
   }
 
   .how ol {
-    margin-block: clamp(1.75rem, 3vw, 2.75rem);
+    display: grid;
+    gap: 1.6rem;
+    margin-block: clamp(1.75rem, 3vw, 2.5rem);
+    counter-reset: step;
   }
 
-  /* One cable runs through the four ports. */
   .how li {
-    --jack: 2.25rem;
     position: relative;
-    padding: 0.2rem 0 2.25rem calc(var(--jack) + 1.5rem);
+    padding-left: 4.25rem;
   }
 
-  .how li :global(.icon) {
+  .how li::before {
+    content: counter(step);
+    counter-increment: step;
     position: absolute;
-    z-index: 1;
     left: 0;
     top: 0;
-    width: var(--jack);
-    height: var(--jack);
-    color: var(--ink);
-    fill: var(--yellow);
-  }
-
-  .how li:not(:last-child)::before {
-    content: '';
-    position: absolute;
-    left: calc(var(--jack) / 2 - 4px);
-    top: 1.75rem;
-    bottom: -0.5rem;
-    width: 8px;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
     background: var(--yellow);
-  }
-
-  .how li:last-child {
-    padding-bottom: 0;
-  }
-
-  .how h3 {
-    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-    letter-spacing: -0.02em;
+    font-size: 1.25rem;
+    font-weight: 750;
   }
 
   .how li p {
-    max-width: 32em;
-    margin-top: 0.4rem;
-    font-size: 1.125rem;
-    line-height: 1.5;
-  }
-
-  .trades {
-    background: var(--mist);
-  }
-
-  .trades ul {
-    display: grid;
-    gap: 1.25rem var(--gap);
-  }
-
-  .trades li {
-    display: grid;
-    grid-template-columns: 2fr 3fr;
-    gap: 1.1rem;
-    align-items: center;
-  }
-
-  .trades li :global(.photo) {
-    height: 9rem;
-  }
-
-  .trades li p {
-    margin-top: 0.35rem;
+    max-width: 30em;
+    margin-top: 0.15rem;
+    color: var(--soft);
     line-height: 1.45;
   }
 
+  .who {
+    padding-bottom: 0;
+  }
+
+  .who ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem var(--gap);
+  }
+
   @media (hover: hover) and (pointer: fine) {
-    .services a:hover h3 :global(.icon) {
-      transform: translateX(0.4rem);
+    .services a:hover :global(img) {
+      transform: scale(1.03);
+    }
+
+    .services a:hover h3 {
+      text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 0.25em;
     }
   }
 
-  @media (min-width: 40rem) {
-    .hero {
-      grid-template-rows: minmax(16rem, 1fr) auto;
-    }
-
-    .services ul {
-      grid-template-columns: repeat(12, 1fr);
-    }
-
-    .services li {
-      grid-column: span 6;
-    }
-
-    .services .cloud {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .order .wrap {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .order h2 {
-      grid-column: 1 / -1;
+  @media (min-width: 36rem) {
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 60rem) {
     .hero .wrap {
-      grid-template-columns: 7fr 5fr;
-      align-items: end;
+      grid-template-columns: 5fr 6fr;
+      min-height: min(100svh - var(--bar) - 4rem, 40rem);
     }
 
-    .hero h1 {
-      grid-column: 1 / -1;
-      justify-self: start;
+    .say {
+      padding-block: 3rem;
     }
 
-    .hero .actions {
-      justify-content: end;
+    /* On a wide screen it runs to the top, the bottom and the right edge. */
+    .hero :global(.photo) {
+      height: auto;
+      margin-left: 0;
+      margin-right: calc((100vw - min(100vw - 2 * var(--margin), 78rem)) / -2);
+      border-radius: 2.5rem 0 0 2.5rem;
     }
 
-    .services .cloud,
-    .services .consulting {
-      grid-column: span 7;
+    /* Three on the first row, four on the second. */
+    .services {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      row-gap: 3rem;
     }
 
-    .services .security,
-    .services .it {
-      grid-column: span 5;
+    .services li {
+      grid-column: span 3;
     }
 
-    .services .web,
-    .services .devops,
-    .services .data {
+    .services li:nth-child(-n + 3) {
       grid-column: span 4;
     }
 
-    .services .web :global(.photo),
-    .services .devops :global(.photo),
-    .services .data :global(.photo) {
-      height: clamp(13rem, 22vw, 18rem);
-    }
-
-    .services .web h3,
-    .services .devops h3,
-    .services .data h3 {
-      font-size: 1.375rem;
-    }
-
     .how {
-      grid-template-columns: 5fr 6fr;
+      grid-template-columns: 1fr 1fr;
     }
 
-    .trades ul {
-      grid-template-columns: repeat(5, 1fr);
-    }
-
-    .trades li {
-      grid-template-columns: none;
-      align-content: start;
-    }
-
-    .trades li :global(.photo) {
-      height: clamp(17rem, 30vw, 26rem);
+    .who ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

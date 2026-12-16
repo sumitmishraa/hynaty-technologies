@@ -1,12 +1,8 @@
 ---
 // There is no server behind this form. It writes the message for the visitor and opens
 // WhatsApp or their email app with everything filled in. Nothing is stored or sent from here.
-import { services, problems, serviceById } from '../data/services';
+import { services } from '../data/services';
 import { site } from '../data/site';
-
-const needs = Object.fromEntries(
-  problems.map((p) => [p.id, { service: serviceById[p.start].name, text: `${p.label}.` }]),
-);
 ---
 
 <form
@@ -14,7 +10,6 @@ const needs = Object.fromEntries(
   novalidate
   data-whatsapp={site.phone.whatsapp}
   data-email={site.email}
-  data-needs={JSON.stringify(needs)}
 >
   <div class="field">
     <label for="name">Your name</label>
@@ -28,15 +23,15 @@ const needs = Object.fromEntries(
   </div>
 
   <div class="field wide">
-    <label for="service">What is it about?</label>
+    <label for="service">What do you need help with?</label>
     <select id="service" name="service">
       <option>I am not sure yet</option>
-      {services.map((s) => <option>{s.name}</option>)}
+      {services.map((s) => <option data-id={s.id}>{s.name}</option>)}
     </select>
   </div>
 
   <div class="field wide">
-    <label for="message">What is going wrong, or what do you want to build?</label>
+    <label for="message">Your message</label>
     <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
     <p class="error" id="message-error" hidden>Please write a line or two about what you need.</p>
   </div>
@@ -47,7 +42,7 @@ const needs = Object.fromEntries(
   </div>
 
   <p class="wide note">
-    This opens WhatsApp or your email app with your message written out. Check it, then press send there.
+    Your message opens in WhatsApp or your email app, ready to send.
   </p>
   <p class="wide" id="sent" role="status"></p>
 
@@ -76,13 +71,10 @@ const needs = Object.fromEntries(
       return ok;
     };
 
-    // Arriving from the home page with a problem already picked.
-    const need = new URLSearchParams(location.search).get('need');
-    const needs = JSON.parse(form.dataset.needs ?? '{}') as Record<string, { service: string; text: string }>;
-    if (need && Object.hasOwn(needs, need)) {
-      field('service').value = needs[need].service;
-      field('message').value = `${needs[need].text} `;
-    }
+    // Arriving from a service: pick it in the list.
+    const about = new URLSearchParams(location.search).get('about');
+    const option = [...form.querySelectorAll<HTMLOptionElement>('option')].find((o) => about && o.dataset.id === about);
+    if (option) option.selected = true;
 
     // Once a field has been marked wrong, clear the mark as soon as it is right.
     required.forEach((name) =>
@@ -153,8 +145,8 @@ const needs = Object.fromEntries(
     width: 100%;
     min-height: 3.5rem;
     padding: 0.8rem 1rem 0.7rem;
-    border: 1.5px solid #74889a;
-    border-radius: var(--round);
+    border: 1.5px solid var(--line);
+    border-radius: 0.75rem;
     background: var(--white);
     line-height: 1.4;
     transition: border-color 160ms ease;
@@ -172,9 +164,9 @@ const needs = Object.fromEntries(
   input:focus,
   select:focus,
   textarea:focus {
-    outline: 3px solid #8fd0d8;
+    outline: 3px solid #9fd3da;
     outline-offset: 0;
-    border-color: var(--aqua);
+    border-color: var(--teal);
   }
 
   [aria-invalid='true'] {
@@ -190,6 +182,10 @@ const needs = Object.fromEntries(
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+  }
+
+  .send .quiet {
+    background: var(--sand);
   }
 
   .note {

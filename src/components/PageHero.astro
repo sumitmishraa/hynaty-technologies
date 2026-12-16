@@ -1,5 +1,5 @@
 ---
-// The opening of an inner page: title and lead on ink, and a wide photograph that steps down into the page.
+// The opening of an inner page: title and lead beside one photograph.
 import Photo from './Photo.astro';
 import type { PhotoName } from '../data/images';
 interface Props {
@@ -10,51 +10,40 @@ interface Props {
 const { title, photo, focus } = Astro.props;
 ---
 
-<section class="hero dark">
+<section class="hero sun">
   <div class="wrap">
-    <h1>{title}</h1>
-    <div class="say"><slot /></div>
-    <Photo name={photo} focus={focus} ratio="auto" sizes="(min-width: 91rem) 82rem, 92vw" eager />
+    <div class="say">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+    <Photo name={photo} focus={focus} ratio="3 / 2" sizes="(min-width: 91rem) 38rem, (min-width: 56rem) 45vw, 92vw" eager />
   </div>
 </section>
 
 <style>
   .hero {
-    --step: clamp(3rem, 8vw, 8rem);
-    margin-bottom: var(--step);
+    padding-block: clamp(2rem, 4.5vw, 4.5rem);
   }
 
   .wrap {
     display: grid;
-    gap: 1.5rem var(--gap);
-    padding-top: clamp(2.5rem, 5vw, 5rem);
-  }
-
-  h1 {
-    max-width: 12em;
-    font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4.25rem);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
   }
 
   .say {
     display: grid;
-    align-content: end;
     justify-items: start;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
 
-  .wrap :global(.photo) {
-    height: clamp(15rem, 38vw, 32rem);
-    margin-top: clamp(1rem, 2.5vw, 2.5rem);
-    margin-bottom: calc(var(--step) * -1);
+  h1 {
+    font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.625rem);
   }
 
-  @media (min-width: 60rem) {
+  @media (min-width: 56rem) {
     .wrap {
-      grid-template-columns: 7fr 5fr;
-    }
-
-    .wrap :global(.photo) {
-      grid-column: 1 / -1;
+      grid-template-columns: 1fr 1fr;
     }
   }
 </style>

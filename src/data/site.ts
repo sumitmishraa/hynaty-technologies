@@ -4,7 +4,7 @@ export const site = {
   legalName: 'Hynaty Technologies Pvt Ltd',
   shortName: 'Hynaty',
   description:
-    'Hynaty Technologies builds and runs cloud, web, DevOps, data and security systems for growing businesses, from Pragati Tower in New Delhi.',
+    'Hynaty Technologies is an IT company in New Delhi. We build websites and apps, set up the cloud, keep your data safe and support your team every day.',
   address: {
     office: '506, 5th Floor',
     building: 'Pragati Tower',

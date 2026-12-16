@@ -2,286 +2,147 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
-import Icon from '../components/Icon.astro';
 import CallBand from '../components/CallBand.astro';
 import { site } from '../data/site';
-import type { ServiceId } from '../data/services';
 
 const values = [
-  { name: 'Clarity', text: 'Plain words, written down. If you cannot explain our plan to a colleague, we have not finished writing it.' },
-  { name: 'Reliability', text: 'Systems should work on an ordinary Tuesday and on your busiest day of the year.' },
-  { name: 'Security', text: 'We treat your data as we would want ours treated, from the first sketch to the last login.' },
-  { name: 'Accountability', text: 'Every task has a name against it. The person who promised it is the person who answers for it.' },
-  { name: 'Honesty', text: 'If you do not need something, we say so. If we get something wrong, you hear it from us first.' },
-];
-
-const roles: { name: string; icon: ServiceId; text: string }[] = [
-  { name: 'Technology consultants', icon: 'consulting', text: 'Turn business goals into an order of work.' },
-  { name: 'Cloud engineers', icon: 'cloud', text: 'Design, move and run the systems underneath.' },
-  { name: 'Web and app developers', icon: 'web', text: 'Build what your customers and staff use.' },
-  { name: 'DevOps engineers', icon: 'devops', text: 'Make releases small, frequent and calm.' },
-  { name: 'Data analysts', icon: 'data', text: 'Turn scattered records into useful numbers.' },
-  { name: 'Security specialists', icon: 'security', text: 'Find the gap before someone else does.' },
-  { name: 'Support specialists', icon: 'it', text: 'Answer when something stops working.' },
+  { name: 'Clear', text: 'We use plain words and put things in writing.' },
+  { name: 'Reliable', text: 'We do what we said, by the day we said.' },
+  { name: 'Careful', text: 'We treat your data as if it were our own.' },
+  { name: 'Honest', text: 'If you do not need something, we tell you.' },
 ];
 ---
 
 <Base
   title={`About ${site.name} | An IT company in New Delhi`}
-  description="Hynaty Technologies Pvt Ltd is an IT company in Rajendra Place, New Delhi. We advise on technology, build it and look after it once it is running."
-  credits={['delhi', 'talking', 'whiteboard', 'review']}
+  description="Hynaty Technologies Pvt Ltd is an IT company in Rajendra Place, New Delhi. We build, fix and look after the technology businesses use every day."
+  credits={['laughing', 'talking', 'outdoors', 'call']}
 >
-  <PageHero title="We keep growing businesses running" photo="delhi" focus="50% 45%">
+  <PageHero title="We make technology easy for businesses" photo="laughing" focus="60% 60%">
     <p class="lead">
-      {site.legalName} is an IT company in Rajendra Place, New Delhi. We advise on technology, build it, and look after it once it
-      is running.
+      {site.legalName} is an IT company in Rajendra Place, New Delhi. We build, fix and look after the technology you use every
+      day.
     </p>
   </PageHero>
 
   <section class="section">
     <div class="wrap who">
-      <Photo name="talking" focus="50% 50%" ratio="16 / 10" sizes="(min-width: 60rem) 50vw, 92vw" />
+      <Photo name="talking" focus="50% 50%" ratio="3 / 2" sizes="(min-width: 56rem) 45vw, 92vw" />
       <div>
         <h2>Who we are</h2>
         <p>
-          Most growing businesses collect technology one piece at a time, from different shops, for reasons nobody remembers. It
-          works until it has to work together.
+          Most businesses buy technology one piece at a time, from different people. It works until the pieces have to work
+          together.
         </p>
         <p>
-          We bring the cloud, the website, the data, the security and the daily support under one roof, and take responsibility for
-          how they connect.
+          That is where we come in. Our team looks after your website, cloud, data, security and daily IT together, so you can get
+          on with running your business.
         </p>
-        <p>
-          Our office is in Pragati Tower. Pragati is the Hindi word for progress, and that is how we judge a project: the business
-          should run better after it than before.
-        </p>
+        <p>Our office is in Pragati Tower. Pragati means progress in Hindi, and that is what we want for every customer.</p>
       </div>
     </div>
   </section>
 
-  <section class="wrap aims">
-    <div class="dark">
-      <h2>Our mission</h2>
-      <p>Help businesses work better, decide faster, stay secure and grow.</p>
-    </div>
-    <Photo name="whiteboard" focus="30% 45%" ratio="auto" sizes="(min-width: 60rem) 30vw, 92vw" />
-    <div class="vision">
-      <h2>Our vision</h2>
-      <p>Every company running on systems it understands and trusts.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap values">
-      <h2>What we care about</h2>
-      <dl>
-        {
-          values.map((v) => (
-            <div>
-              <dt>{v.name}</dt>
-              <dd>{v.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
+  <section class="section sand">
+    <div class="wrap aims">
+      <div>
+        <h2>Our mission</h2>
+        <p>To help businesses work better, stay safe and grow, with technology that is easy to use.</p>
+      </div>
+      <div>
+        <h2>Our vision</h2>
+        <p>A future where every business, big or small, understands and trusts the technology it runs on.</p>
+      </div>
     </div>
   </section>
 
-  <section class="team section">
+  <section class="section values">
     <div class="wrap">
-      <div class="open">
-        <h2>Who works on your project</h2>
-        <p class="lead">A project gets the people it needs, and one lead who stays from the first call.</p>
-      </div>
-      <div class="people">
-        <Photo name="review" focus="50% 50%" ratio="auto" sizes="(min-width: 60rem) 40vw, 92vw" />
-        <ul>
+      <div>
+        <h2>What you can expect from us</h2>
+        <dl>
           {
-            roles.map((r) => (
-              <li>
-                <Icon name={r.icon} />
-                <div>
-                  <h3>{r.name}</h3>
-                  <p>{r.text}</p>
-                </div>
-              </li>
+            values.map((v) => (
+              <div>
+                <dt>{v.name}</dt>
+                <dd>{v.text}</dd>
+              </div>
             ))
           }
-        </ul>
+        </dl>
       </div>
+      <Photo name="outdoors" focus="50% 45%" ratio="auto" sizes="(min-width: 56rem) 40vw, 92vw" />
     </div>
   </section>
 
-  <CallBand title="Where should it run better?" line="Tell us what you would like to be different a year from now." />
+  <CallBand title="Come and say hello" line="Call us, or visit our office in Rajendra Place, New Delhi." />
 </Base>
 
 <style>
   .who {
     display: grid;
-    gap: 2.5rem clamp(2rem, 6vw, 6rem);
-  }
-
-  .who :global(.photo) {
-    align-self: center;
+    gap: 2rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
   }
 
   .who > div {
     display: grid;
-    align-content: center;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .who p {
     max-width: 34em;
-    font-size: 1.125rem;
   }
 
   .aims {
     display: grid;
-    overflow: hidden;
-    border-radius: var(--round);
-  }
-
-  .aims > div {
-    display: grid;
-    align-content: space-between;
-    gap: 2.5rem;
-    padding: clamp(1.75rem, 4vw, 3.75rem);
-  }
-
-  .vision {
-    background: var(--mist-2);
-  }
-
-  .aims :global(.photo) {
-    min-height: 16rem;
-    border-radius: 0;
-  }
-
-  .aims h2 {
-    font-size: var(--h3);
-    letter-spacing: -0.015em;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
   }
 
   .aims p {
-    max-width: 18em;
-    font-family: var(--head);
-    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
-    font-stretch: 112%;
-    font-weight: 560;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-    text-wrap: pretty;
+    max-width: 24em;
+    margin-top: 0.75rem;
+    font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+    line-height: 1.45;
   }
 
   .values {
+    padding-bottom: 0;
+  }
+
+  .values .wrap {
     display: grid;
-    gap: 2.5rem var(--gap);
-    align-items: start;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  }
+
+  .values :global(.photo) {
+    min-height: 20rem;
   }
 
   dl {
     display: grid;
-    gap: clamp(1.75rem, 2.8vw, 2.5rem);
+    gap: 1.5rem;
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+    padding-bottom: 1rem;
   }
 
   dt {
-    font-family: var(--head);
-    font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
-    font-stretch: 112%;
-    font-weight: 640;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
 
   dd {
-    max-width: 32em;
-    margin-top: 0.35rem;
-    font-size: 1.125rem;
-    line-height: 1.5;
+    margin-top: 0.15rem;
+    color: var(--soft);
   }
 
-  .team {
-    background: var(--mist);
-  }
-
-  .people {
-    display: grid;
-    gap: 2rem clamp(2rem, 5vw, 5rem);
-  }
-
-  .people :global(.photo) {
-    min-height: 16rem;
-  }
-
-  .people ul {
-    display: grid;
-    gap: 4px;
-  }
-
-  .people li {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1rem 1.35rem;
-    border-radius: var(--round);
-    background: var(--white);
-  }
-
-  .people li > :global(.icon) {
-    flex: none;
-    width: 1.75rem;
-    height: 1.75rem;
-    color: var(--aqua);
-  }
-
-  .people li p {
-    margin-top: 0.1rem;
-    line-height: 1.4;
-  }
-
-  @media (min-width: 46rem) {
-    .aims {
+  @media (min-width: 56rem) {
+    .who,
+    .aims,
+    .values .wrap {
       grid-template-columns: 1fr 1fr;
-    }
-
-    .aims :global(.photo) {
-      grid-row: 1;
-      grid-column: 1 / -1;
-    }
-
-    dl > div {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      align-items: baseline;
-      gap: var(--gap);
-    }
-
-    dd {
-      margin: 0;
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .who {
-      grid-template-columns: 7fr 6fr;
-    }
-
-    .values {
-      grid-template-columns: 4fr 8fr;
-    }
-
-    .people {
-      grid-template-columns: 5fr 6fr;
-    }
-
-    .aims {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .aims :global(.photo) {
-      grid-row: auto;
-      grid-column: auto;
     }
   }
 </style>
