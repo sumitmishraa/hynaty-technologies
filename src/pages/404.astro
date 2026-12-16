@@ -1,54 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tower from '../components/Tower.astro';
+import Ribbons from '../components/Ribbons.astro';
 import { site } from '../data/site';
 ---
 
-<Base title={`Page not found | ${site.shortName}`} description="This page does not exist. Pick a floor, or go back to the home page." noindex>
-  <section class="wrap lost">
+<Base title={`Page not found | ${site.shortName}`} description="This page does not exist. Go back to the home page, or contact us." noindex>
+  <section>
+    <Ribbons />
     <div>
-      <h1>Nobody works on this floor</h1>
-      <p class="lead">The page you asked for is not here. Pick a service from the building, or start again from the home page.</p>
-      <p class="go">
+      <h1>This page is not here</h1>
+      <p class="lead">Start again from the home page, or tell us what you were looking for.</p>
+      <p class="actions">
         <a class="button" href="/">Go to the home page</a>
-        <a class="link" href="/contact">Contact us</a>
+        <a class="button quiet" href="/contact">Contact us</a>
       </p>
     </div>
-    <Tower />
   </section>
 </Base>
 
 <style>
-  .lost {
+  section {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 4vw, 4rem);
-    align-items: center;
+    place-items: center;
+    min-height: calc(100svh - var(--bar));
+    padding: 3rem var(--margin);
+    overflow: clip;
+    background: var(--lilac);
+    text-align: center;
   }
 
-  .lost :global(.tower) {
-    height: min(46rem, max(34rem, 100svh - 7rem));
+  div {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    max-width: 38rem;
   }
 
-  .lead {
-    margin-top: 1.5rem;
+  .actions {
+    justify-content: center;
   }
 
-  .go {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.75rem;
-    margin-top: 2rem;
-  }
-
-  @media (max-width: 60rem) {
-    .lost {
-      grid-template-columns: minmax(0, 1fr);
+  @media (max-width: 59.99rem) {
+    section {
+      align-items: start;
     }
 
-    .lost :global(.tower) {
-      height: 35rem;
+    section :global(.ribbons svg) {
+      height: 45%;
     }
   }
 </style>

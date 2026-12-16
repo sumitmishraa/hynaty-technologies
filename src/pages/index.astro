@@ -1,150 +1,162 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tower from '../components/Tower.astro';
-import ProblemPicker from '../components/ProblemPicker.astro';
+import Ribbons from '../components/Ribbons.astro';
 import Photo from '../components/Photo.astro';
-import TalkBand from '../components/TalkBand.astro';
-import { services } from '../data/services';
+import Finder from '../components/Finder.astro';
+import Icon from '../components/Icon.astro';
+import CallBand from '../components/CallBand.astro';
 import { site } from '../data/site';
+import { serviceById, type ServiceId } from '../data/services';
+import type { PhotoName } from '../data/images';
 
-const fromTheTop = [...services].reverse();
-
-// How the work runs. Each step adds storeys, and more of them are lit.
-const steps = [
-  { name: 'Assess', text: 'We look at your systems, costs and risks, and talk to the people who use them every day.', rows: 2, lit: 1 },
-  { name: 'Design', text: 'You get a plan in plain words: what changes, in what order, what it costs and who owns it.', rows: 3, lit: 4 },
-  { name: 'Implement', text: 'We build and move things in stages you can see, with a way back at every stage.', rows: 5, lit: 13 },
-  { name: 'Optimise', text: 'We stay on to measure, tune and trim, so the system keeps fitting the business.', rows: 7, lit: 28 },
+const sides: { title: string; text: string; photo: PhotoName; focus: string; ids: ServiceId[] }[] = [
+  {
+    title: 'Build something new',
+    text: 'A plan, a website, an app or a report, designed around the people who will use it.',
+    photo: 'whiteboard',
+    focus: '60% 50%',
+    ids: ['consulting', 'web', 'devops', 'data'],
+  },
+  {
+    title: 'Run what you have',
+    text: 'Servers, laptops and accounts that are looked after, backed up and locked properly.',
+    photo: 'technician',
+    focus: '50% 42%',
+    ids: ['cloud', 'security', 'it'],
+  },
 ];
 
-const trades = [
-  { name: 'Finance', text: 'Controlled access, clear audit trails and month-end reports that arrive on time.' },
-  { name: 'Retail', text: 'One stock figure across the shop, the website and the store room.' },
-  { name: 'Logistics', text: 'Dispatch, tracking and warehouse systems that stay connected.' },
-  { name: 'Healthcare', text: 'Records that are private, backed up and quick to find.' },
-  { name: 'Startups', text: 'A cloud setup that can grow without being rebuilt next year.' },
-  { name: 'Large operations', text: 'Old systems replaced in phases, while the work carries on.' },
+const claims = [
+  { name: 'One plan', text: 'Cloud, code, data and security decided together, so they fit together.' },
+  { name: 'One owner', text: 'A named person answers for the result, not just for their part of it.' },
+  { name: 'One number', text: 'Whatever breaks, you call the same people who built it.' },
+];
+
+const steps = [
+  { name: 'Assess', text: 'We look at your systems, costs and risks, and talk to the people who use them every day.' },
+  { name: 'Design', text: 'You get a plan in plain words: what changes, in what order, what it costs and who owns it.' },
+  { name: 'Implement', text: 'We build and move things in stages you can see, with a way back at every stage.' },
+  { name: 'Optimise', text: 'We stay on to measure, tune and trim, so the system keeps fitting the business.' },
+];
+
+const trades: { name: string; text: string; photo: PhotoName; focus: string }[] = [
+  { name: 'Retail', text: 'One stock figure across the shop, the website and the store room.', photo: 'saris', focus: '40% 50%' },
+  { name: 'Healthcare', text: 'Records that are private, backed up and quick to find.', photo: 'doctor', focus: '48% 30%' },
+  { name: 'Manufacturing', text: 'Old systems replaced in phases, while the machines keep running.', photo: 'mill', focus: '62% 50%' },
+  { name: 'Logistics', text: 'Dispatch, tracking and warehouse systems that stay connected.', photo: 'warehouse', focus: '40% 60%' },
+];
+
+const questions = [
+  { q: 'Do I need to know which service I need?', a: 'No. Describe the problem in plain words and we will tell you where we would start, and why.' },
+  { q: 'Can you work with the systems we already have?', a: 'Yes. Every project starts with a look at what you run today. We keep what works and replace the rest in stages.' },
+  { q: 'How will I know what it costs?', a: 'Before work starts you get a written scope: what is included, what is not, and what would change the price.' },
+  { q: 'Who will I deal with?', a: 'A project gets the people it needs, and one lead who stays from the first call.' },
+  { q: 'What happens after launch?', a: 'We keep reviewing, tuning and trimming. You also get a written handover, so you are never locked in to us.' },
 ];
 ---
 
 <Base
-  title={`${site.name} | Cloud, web and IT services in New Delhi`}
-  description="Cloud, websites and apps, DevOps, data, cyber security, managed IT and consulting from one team at Pragati Tower, Rajendra Place, New Delhi."
-  credits={['team-window', 'warehouse', 'ledger', 'autos']}
+  title={`${site.name} | Cloud, web, data and security in New Delhi`}
+  description={site.description}
+  credits={['meeting', 'developers', 'analyst', 'cables', 'designer', 'technician', 'security-screen', 'roadmap', 'whiteboard', 'laptops-table', 'saris', 'doctor', 'mill', 'warehouse']}
 >
-  <section class="stage wrap">
-    <div class="pitch">
-      <h1>All your IT under one roof</h1>
-      <p class="lead">
-        {site.name} builds and runs cloud systems, websites, data and security for growing businesses, from the fifth
-        floor of Pragati Tower in New Delhi.
-      </p>
-      <ProblemPicker />
-    </div>
-    <Tower />
-  </section>
-
-  <section class="section wrap grid together">
-    <Photo
-      name="team-window"
-      class="seen"
-      panes={[3, 2]}
-      ratio="var(--frame-ratio)"
-      focus="38% 50%"
-      sizes="(min-width: 60rem) 100vw, 130vw"
-      blinds
-    />
-    <div class="case">
-      <h2 data-rise>One team, start to finish</h2>
-      <p class="lead" data-rise style="--i:1">When five suppliers each own a piece, nobody owns the outage.</p>
-      <ul>
-        <li data-rise style="--i:2">
-          <h3><span class="pane-mark lit-mark" aria-hidden="true"></span>One plan</h3>
-          <p>Cloud, code, data and security decided together, so they fit together.</p>
-        </li>
-        <li data-rise style="--i:3">
-          <h3><span class="pane-mark lit-mark" aria-hidden="true"></span>One owner</h3>
-          <p>A named person answers for the result, not just for their part of it.</p>
-        </li>
-        <li data-rise style="--i:4">
-          <h3><span class="pane-mark lit-mark" aria-hidden="true"></span>One number</h3>
-          <p>Whatever breaks, you call the same people who built it.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section dark index">
+  <section class="hero">
+    <Ribbons />
     <div class="wrap">
-      <h2 data-rise>Seven services, one building</h2>
-      <ul>
+      <h1>One IT team for your whole business</h1>
+      <p class="lead">
+        Hynaty Technologies plans, builds and looks after cloud, websites, data and security for growing companies, from New
+        Delhi.
+      </p>
+      <p class="actions">
+        <a class="button" href="/contact">Tell us the problem</a>
+        <a class="button quiet" href="/services">See our services</a>
+      </p>
+      <div class="strip">
+        <Photo name="developers" focus="78% 45%" ratio="auto" sizes="(min-width: 46rem) 30vw, 45vw" eager />
+        <Photo name="meeting" focus="50% 45%" ratio="auto" sizes="(min-width: 46rem) 46vw, 92vw" eager />
+        <Photo name="analyst" focus="52% 40%" ratio="auto" sizes="(min-width: 46rem) 30vw, 45vw" eager />
+      </div>
+    </div>
+  </section>
+
+  <Finder />
+
+  <section class="wrap sides" aria-labelledby="sides">
+    <h2 id="sides">Two kinds of work, one team</h2>
+    {
+      sides.map((s) => (
+        <div class="side">
+          <div class="say">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+          <Photo name={s.photo} focus={s.focus} ratio="16 / 9" sizes="(min-width: 60rem) 42vw, 92vw" />
+          <ul>
+            {s.ids.map((id) => (
+              <li>
+                <a href={`/services#${id}`}>
+                  <Icon name={id} />
+                  <span>{serviceById[id].name}</span>
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="team on-colour section">
+    <div class="wrap">
+      <div class="say">
+        <h2>When five suppliers each own a piece, nobody owns the outage</h2>
+        <p class="lead">So we take all of it: the plan, the build, the security and the support.</p>
+        <a class="link" href="/why-us">Why companies choose us</a>
+      </div>
+      <Photo name="laptops-table" focus="50% 45%" ratio="4 / 3" sizes="(min-width: 60rem) 46vw, 92vw" />
+      <dl>
         {
-          fromTheTop.map((s, i) => (
-            <li data-rise style={`--i:${i % 2}`}>
-              <a href={`/services#${s.id}`}>
-                <span class="sash" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span class="title">{s.name}</span>
-                <span class="line">{s.line}</span>
-              </a>
+          claims.map((c) => (
+            <div>
+              <dt>{c.name}</dt>
+              <dd>{c.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section steps">
+    <div class="wrap">
+      <h2>How a project runs</h2>
+      <ol>
+        {
+          steps.map((s) => (
+            <li>
+              <div class="top">
+                <h3>{s.name}</h3>
+                <svg viewBox="0 0 320 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 14C40 34 80 34 120 18S200 0 240 14S300 30 320 20V40H0Z" />
+                </svg>
+              </div>
+              <p>{s.text}</p>
             </li>
           ))
         }
-        <li class="unsure" data-rise style="--i:1">
-          <p class="lead">Not sure which one you need? Most people are not. Describe the problem and we will match it.</p>
-          <a class="button" href="/contact">Describe the problem</a>
-        </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
-  <section class="section wrap rising">
-    <div class="grid">
-      <h2 data-rise>How a project rises</h2>
-      <p class="lead" data-rise style="--i:1">
-        The same four steps, whether we are moving one server or rebuilding the way a company works.
-      </p>
-    </div>
-    <ol>
-      {
-        steps.map((s, n) => (
-          <li>
-            <div data-rise style={`--i:${n}`}>
-              <h3>{s.name}</h3>
-              <p>{s.text}</p>
-            </div>
-            <div class="storeys" data-lights aria-hidden="true">
-              {Array.from({ length: s.rows * 4 }, (_, i) => {
-                const up = s.rows * 4 - 1 - i;
-                return <i class:list={{ on: up < s.lit }} style={`--i:${up}`} />;
-              })}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="section wrap trades">
-    <div class="grid">
-      <Photo name="warehouse" class="wide" panes={[2, 2]} ratio="4 / 3" focus="40% 60%" sizes="(min-width: 60rem) 56vw, 100vw" />
-      <div class="beside">
-        <h2 data-rise>Systems for real work</h2>
-        <p class="lead" data-rise style="--i:1">
-          A warehouse, a clinic and a trading desk run on different software. What they need from it is the same: that it
-          works, and that someone answers when it does not.
-        </p>
-        <Photo name="ledger" ratio="4 / 3" focus="60% 40%" sizes="(min-width: 60rem) 38vw, 100vw" />
-      </div>
-    </div>
+  <section class="wrap trades">
+    <h2>Systems for real work</h2>
     <ul>
       {
-        trades.map((t, i) => (
-          <li data-rise style={`--i:${i % 3}`}>
+        trades.map((t) => (
+          <li>
+            <Photo name={t.photo} focus={t.focus} ratio="4 / 5" sizes="(min-width: 60rem) 34vw, 70vw" />
             <h3>{t.name}</h3>
             <p>{t.text}</p>
           </li>
@@ -153,383 +165,378 @@ const trades = [
     </ul>
   </section>
 
-  <section class="section city">
-    <div class="wrap grid">
-      <h2 data-rise>Find us in New Delhi</h2>
-      <p class="lead" data-rise style="--i:1">
-        Come up to the fifth floor of Pragati Tower in Rajendra Place, or tell us about it from where you are.
-      </p>
+  <section class="section faq">
+    <div class="wrap">
+      <h2>Questions people ask first</h2>
+      <div>
+        {
+          questions.map((f, i) => (
+            <details name="faq" open={i === 0}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
     </div>
-    <Photo name="autos" panes={[4, 2]} ratio="var(--city-ratio)" focus="50% 78%" sizes="(min-width: 46rem) 100vw, 160vw" />
   </section>
 
-  <TalkBand line="Tell us what is slow, costly or worrying. We will tell you where we would start." />
+  <CallBand line="Two or three plain sentences are enough. We will tell you where we would start." />
 </Base>
 
 <style>
-  /* ---------- first screen ---------- */
+  .hero {
+    position: relative;
+    overflow: clip;
+    background: var(--lilac);
+  }
 
-  .stage {
+  .hero .wrap {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 4rem);
+    justify-items: center;
+    gap: 1.5rem;
+    padding-top: clamp(3rem, 6.5vh, 5rem);
+    text-align: center;
   }
 
-  .pitch {
-    display: flex;
-    flex-direction: column;
-    padding-block: clamp(1rem, 3.5svh, 3rem) 0;
+  .hero h1 {
+    max-width: 13em;
   }
 
-  .pitch .lead {
-    margin-top: 1.75rem;
-    max-width: 30em;
+  .hero .lead {
+    max-width: 31em;
   }
 
-  .pitch :global(.picker) {
-    margin-top: clamp(1.75rem, 4svh, 2.75rem);
+  .hero .actions {
+    justify-content: center;
   }
 
-  .stage :global(.tower) {
-    min-height: min(54rem, max(43rem, 100svh - 6rem));
-  }
-
-  @media (max-width: 60rem) {
-    .stage {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
-    }
-
-    .stage :global(.tower) {
-      min-height: 35rem;
-    }
-  }
-
-  /* ---------- one team ---------- */
-
-  .together {
-    --frame-ratio: 1 / 1;
-    align-items: stretch;
-    row-gap: 2.5rem;
-  }
-
-  .together :global(.seen) {
-    grid-column: 1 / span 7;
-    min-height: 100%;
-  }
-
-  .case {
-    grid-column: 8 / -1;
-    display: flex;
-    flex-direction: column;
-    padding-left: clamp(0rem, 2.5vw, 3rem);
-  }
-
-  .case .lead {
-    margin-top: 1.5rem;
-  }
-
-  .case ul {
-    display: grid;
-    gap: 1.75rem;
-    margin-top: auto;
-    padding-top: 3rem;
-  }
-
-  .case h3 {
-    display: flex;
-    align-items: baseline;
-    gap: 0.55em;
-  }
-
-  .case li p {
-    margin-top: 0.25rem;
-    max-width: 36ch;
-  }
-
-  @media (max-width: 60rem) {
-    .together {
-      --frame-ratio: 4 / 3;
-    }
-
-    .together :global(.seen),
-    .case {
-      grid-column: 1 / -1;
-      padding-left: 0;
-    }
-
-    .case ul {
-      margin-top: 0;
-    }
-  }
-
-  /* ---------- services ---------- */
-
-  .index {
-    padding-block: clamp(4rem, 8vw, 8rem);
-  }
-
-  .index ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 3.6vw, 3.5rem) var(--gutter);
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
-  }
-
-  .unsure {
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
-  }
-
-  .index a:not(.button) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: clamp(1rem, 1.6vw, 1.5rem);
-    align-items: start;
-    text-decoration: none;
-  }
-
-  .sash {
+  .strip {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    grid-row: span 2;
-    width: clamp(2.75rem, 4.4vw, 4rem);
-    aspect-ratio: 5 / 6;
+    gap: var(--gap);
+    width: 100%;
+    margin-top: clamp(1.5rem, 3.5vh, 2.75rem);
+    padding-bottom: clamp(2rem, 4vw, 4rem);
   }
 
-  .sash i {
-    background: var(--evergreen-up);
-    transition: background-color 260ms ease;
+  .strip :global(.photo) {
+    height: 11rem;
   }
 
-  .sash i:nth-child(2) {
-    background: var(--lit);
+  .strip :global(.photo:nth-child(2)) {
+    grid-area: 1 / 1 / auto / span 2;
+    height: 15rem;
   }
 
-  .title {
-    font-size: var(--title);
-    font-weight: 600;
-    letter-spacing: -0.022em;
-    line-height: 1.05;
-  }
-
-  .line {
-    margin-top: 0.4rem;
-    max-width: 38ch;
-    color: var(--on-dark-soft);
-    text-wrap: balance;
-  }
-
-  a:focus-visible .sash i {
-    background: var(--lit);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .index a:hover .sash i {
-      background: var(--lit);
-    }
-
-    .index a:hover .sash i:nth-child(3) {
-      transition-delay: 50ms;
-    }
-
-    .index a:hover .sash i:nth-child(4) {
-      transition-delay: 100ms;
-    }
-  }
-
-  @media (max-width: 46rem) {
-    .index ul {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  /* ---------- process ---------- */
-
-  .rising h2 {
-    grid-column: 1 / span 6;
-  }
-
-  .rising .grid .lead {
-    grid-column: 7 / -1;
-    max-width: 28em;
-  }
-
-  .rising ol {
+  .sides {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--gutter);
-    margin-top: clamp(2rem, 3vw, 3rem);
+    gap: var(--gap);
+    padding-bottom: var(--section);
   }
 
-  .rising li {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
+  .sides h2,
+  .steps h2,
+  .trades h2 {
+    margin-bottom: clamp(1.25rem, 2.6vw, 2.5rem);
+  }
+
+  .side {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 1.75rem;
+    padding: clamp(1.25rem, 2.6vw, 2.5rem);
+    border-radius: calc(var(--round) * 1.3);
+    background: var(--grey);
+  }
+
+  .side .say {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .side h3 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  }
+
+  .side ul {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+  }
+
+  .side a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-size: 1.1875rem;
+    font-weight: 560;
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  .side a :global(.icon) {
+    color: var(--violet);
+  }
+
+  .team {
+    background: var(--violet);
+    color: var(--white);
+  }
+
+  .team .wrap {
+    display: grid;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+  }
+
+  .team .say {
+    display: grid;
+    align-content: center;
+    justify-items: start;
     gap: 1.5rem;
   }
 
-  .rising li p {
-    margin-top: 0.3rem;
-    max-width: 34ch;
+  .team h2 {
+    font-size: clamp(2rem, 1.3rem + 2.1vw, 3rem);
   }
 
-  .storeys {
+  .team dl {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    padding: 6px;
-    background: var(--evergreen);
+    gap: 2rem var(--gap);
   }
 
-  .storeys i {
-    height: clamp(1.75rem, 3.5vw, 3.1rem);
-    background: var(--evergreen-up);
+  .team dt {
+    font-size: var(--h3);
+    font-weight: 620;
+    letter-spacing: -0.024em;
   }
 
-  .storeys .on {
-    background: var(--lit);
+  .team dd {
+    margin-top: 0.35rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
 
-  @media (max-width: 46rem) {
-    .rising h2,
-    .rising .grid .lead {
-      grid-column: 1 / -1;
-    }
-
-    .rising .grid .lead {
-      margin-top: 1rem;
-    }
-
-    .rising ol {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2.25rem;
-    }
-
-    .rising li {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 7.5rem;
-      align-items: end;
-      gap: 1.25rem;
-    }
-
-    .storeys {
-      gap: 4px;
-      padding: 4px;
-    }
-
-    .storeys i {
-      height: 1.3rem;
-    }
+  .steps ol {
+    display: grid;
+    gap: 1.5rem;
   }
 
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .storeys .on {
-      opacity: 0;
-      transform: scale(0.9);
-      transition:
-        opacity 380ms ease,
-        transform 480ms var(--ease-out);
-      transition-delay: calc(120ms + var(--i) * 35ms);
-      animation: failsafe 1ms 5s forwards;
-    }
-
-    .storeys.is-in .on {
-      opacity: 1;
-      transform: none;
-    }
+  .steps li {
+    --on: var(--white);
+    overflow: hidden;
+    border-radius: var(--round);
+    background: var(--lilac);
   }
 
-  /* ---------- industries ---------- */
-
-  .trades .grid {
-    align-items: stretch;
-    row-gap: 2.5rem;
+  .steps li:nth-child(1) {
+    --tone: var(--violet);
   }
 
-  .trades :global(.wide) {
-    grid-column: 1 / span 7;
-    height: 100%;
+  .steps li:nth-child(2) {
+    --tone: var(--blue);
+  }
+
+  .steps li:nth-child(3) {
+    --tone: var(--pink);
+    --on: var(--ink);
+  }
+
+  .steps li:nth-child(4) {
+    --tone: var(--coral);
+    --on: var(--ink);
+  }
+
+  .top {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: 9.5rem;
+    padding: 1.5rem 1.5rem 3.25rem;
+    background: var(--tone);
+    color: var(--on);
+  }
+
+  .top h3 {
+    font-size: clamp(1.875rem, 1.4rem + 1.2vw, 2.375rem);
+  }
+
+  .top svg {
+    position: absolute;
+    inset: auto 0 -1px;
     width: 100%;
+    height: 2.25rem;
+    fill: var(--lilac);
   }
 
-  .beside {
-    grid-column: 8 / -1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 2rem;
-    padding-left: clamp(0rem, 2.5vw, 3rem);
-  }
-
-  .beside .lead {
-    margin-top: -0.75rem;
+  .steps p {
+    padding: 0.75rem 1.5rem 2rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
 
   .trades ul {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem var(--gutter);
-    margin-top: clamp(2.5rem, 4.5vw, 4rem);
+    grid-auto-columns: min(74vw, 20rem);
+    grid-auto-flow: column;
+    gap: var(--gap);
+    margin-inline: calc(var(--margin) * -1);
+    padding-inline: var(--margin);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--margin);
   }
 
-  .trades li p {
-    margin-top: 0.3rem;
-    max-width: 36ch;
+  .trades li {
+    scroll-snap-align: start;
   }
 
-  @media (max-width: 60rem) {
-    .trades :global(.wide),
-    .beside {
-      grid-column: 1 / -1;
-      padding-left: 0;
+  .trades h3 {
+    margin: 1.25rem 0 0.4rem;
+  }
+
+  .faq .wrap {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .faq .wrap > div {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  details {
+    border-radius: var(--round);
+    background: var(--grey);
+  }
+
+  details[open] {
+    background: var(--lilac);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--round);
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    line-height: 1.3;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--violet);
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  details[open] summary::after {
+    content: '\2212';
+  }
+
+  details p {
+    max-width: 40em;
+    padding: 0 1.5rem 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .side a:hover {
+      background: var(--lilac-deep);
     }
   }
 
-  @media (max-width: 46rem) {
+  @media (min-width: 46rem) {
+    .strip {
+      grid-template-columns: 1fr 1.9fr 1fr;
+      align-items: end;
+    }
+
+    .strip :global(.photo) {
+      height: clamp(14rem, 23vw, 22rem);
+    }
+
+    .strip :global(.photo:nth-child(2)) {
+      grid-area: auto;
+      height: clamp(17rem, 29vw, 27rem);
+    }
+
+    .team dl {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .steps ol {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .sides {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sides h2 {
+      grid-column: 1 / -1;
+    }
+
+    .team .wrap {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .team dl {
+      grid-column: 1 / -1;
+    }
+
+    .steps ol {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      padding-block: 1rem;
+    }
+
+    .steps li:nth-child(odd) {
+      rotate: -2deg;
+    }
+
+    .steps li:nth-child(even) {
+      rotate: 1.6deg;
+      translate: 0 0.75rem;
+    }
+
     .trades ul {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.5rem;
-    }
-  }
-
-  /* ---------- the city ---------- */
-
-  .city {
-    --city-ratio: 21 / 9;
-  }
-
-  .city h2 {
-    grid-column: 1 / span 7;
-  }
-
-  .city .lead {
-    grid-column: 8 / -1;
-    align-self: end;
-  }
-
-  .city :global(.photo) {
-    margin-top: clamp(2rem, 3.5vw, 3.5rem);
-  }
-
-  .city + :global(.band) {
-    margin-top: 0;
-  }
-
-  @media (max-width: 46rem) {
-    .city {
-      --city-ratio: 4 / 5;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-flow: row;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
     }
 
-    .city h2,
-    .city .lead {
-      grid-column: 1 / -1;
-    }
-
-    .city .lead {
-      margin-top: 1rem;
+    .faq .wrap {
+      grid-template-columns: 5fr 8fr;
     }
   }
 </style>

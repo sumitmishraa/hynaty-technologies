@@ -1,0 +1,73 @@
+---
+// The opening of an inner page: title and action beside a photograph, tied in by the ribbons.
+import Photo from './Photo.astro';
+import type { PhotoName } from '../data/images';
+interface Props {
+  photo: PhotoName;
+  focus?: string;
+}
+const { photo, focus } = Astro.props;
+---
+
+<section class="hero">
+  <svg class="ribbon" viewBox="0 0 760 560" fill="none" stroke-width="72" aria-hidden="true">
+    <path d="M60 -60C60 80 190 60 250 140C330 250 200 330 250 430C290 510 430 480 480 620" stroke="var(--pink)"></path>
+    <path class="top" d="M560 -60C560 60 660 90 820 90" stroke="var(--blue)"></path>
+    <path d="M820 420C680 420 640 500 640 620" stroke="var(--violet)"></path>
+  </svg>
+  <div class="wrap">
+    <div class="say"><slot /></div>
+    <Photo name={photo} focus={focus} ratio="5 / 4" sizes="(min-width: 60rem) 45vw, 92vw" eager />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    background: var(--lilac);
+  }
+
+  .wrap {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(3rem, 5vw, 5rem);
+  }
+
+  .say {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 1.5rem;
+  }
+
+  .ribbon {
+    position: absolute;
+    right: -6%;
+    bottom: 0;
+    height: 24rem;
+    width: auto;
+    max-width: none;
+  }
+
+  .top {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .top {
+      display: inline;
+    }
+
+    .wrap {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+
+    .ribbon {
+      right: 0;
+      height: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+// Separate systems woven into one: the flat ribbon artwork at the two sides of a field.
+---
+
+<div class="ribbons" aria-hidden="true">
+  <svg class="left" viewBox="0 0 460 620" fill="none" stroke-width="84">
+    <path class="top" d="M96 -900V-60C96 60 30 92 -60 170" stroke="var(--coral)"></path>
+    <path d="M-60 486C30 560 112 540 176 470C250 388 348 398 388 500C404 540 408 600 408 700" stroke="var(--pink)"></path>
+    <path d="M-60 176C80 176 166 250 166 390V700" stroke="var(--violet)"></path>
+  </svg>
+  <svg class="right" viewBox="0 0 460 620" fill="none" stroke-width="84">
+    <path class="top" d="M352 -900V-60C352 70 430 100 520 176" stroke="var(--blue)"></path>
+    <path d="M520 150C380 150 300 236 300 372V700" stroke="var(--coral)"></path>
+    <path d="M520 520C430 580 350 560 292 486C226 402 120 404 78 506C62 546 56 600 56 700" stroke="var(--violet)"></path>
+  </svg>
+</div>
+
+<style>
+  .ribbons {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  svg {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    max-height: 46rem;
+    width: auto;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .left {
+    left: max(-7rem, -24rem + 18vw);
+  }
+
+  .right {
+    right: max(-7rem, -24rem + 18vw);
+  }
+
+  /* On a phone the words fill the width, so the ribbons stay down behind the pictures. */
+  @media (max-width: 59.99rem) {
+    svg {
+      height: 24rem;
+    }
+
+    .top {
+      display: none;
+    }
+  }
+</style>

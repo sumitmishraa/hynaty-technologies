@@ -13,36 +13,36 @@ export interface Service {
   uses: string[];
 }
 
-// Ground floor first: each service rests on the one before it, the way a building does.
+// First the plan, last the daily care.
 export const services: Service[] = [
   {
-    id: 'it',
-    name: 'Managed IT Services',
-    line: 'Networks, devices and a helpdesk that people can actually reach.',
-    headline: 'IT that stays out of the way',
+    id: 'consulting',
+    name: 'IT Consulting',
+    line: 'A long list of problems, turned into a plan you can fund.',
+    headline: 'A plan you can fund and finish',
     intro:
-      'We look after the networks, laptops and daily support your business runs on, so a printer or a password never holds up a working day.',
+      'We work with your leadership to turn a backlog of technology problems into a sequence, with priorities, budgets and a realistic way to deliver it.',
     problems: [
-      'The same faults come back every few weeks',
-      'Every new laptop is set up a little differently',
-      'Support requests vanish into a group chat',
+      'Money goes to whatever broke last',
+      'Vendor proposals are impossible to compare',
+      'Everyone agrees on the problem, not the order',
     ],
     includes: [
-      'Managed IT support',
-      'Helpdesk',
-      'Network setup and monitoring',
-      'Laptop and device care',
-      'Software installation',
-      'Planned maintenance',
+      'IT strategy',
+      'Digital transformation roadmaps',
+      'System audits',
+      'Vendor evaluation',
+      'Technology budgeting',
+      'Architecture advice',
     ],
     steps: [
-      'Map what you have today',
-      'Fix the faults that keep returning',
-      'Agree how support requests are handled',
-      'Watch systems continuously',
-      'Review performance together',
+      'Clarify the business goals',
+      'Audit the current state',
+      'Put the opportunities in order',
+      'Build a phased roadmap',
+      'Support the rollout',
     ],
-    uses: ['New office setup', 'Hybrid and remote teams', 'Unreliable networks', 'Yearly maintenance planning'],
+    uses: ['Transformation planning', 'Investment reviews', 'Choosing a vendor', 'Modernising old systems'],
   },
   {
     id: 'cloud',
@@ -74,33 +74,33 @@ export const services: Service[] = [
     uses: ['Moving applications to the cloud', 'Recovery planning', 'Mixed office and cloud setups', 'Cloud bill review'],
   },
   {
-    id: 'security',
-    name: 'Cyber Security',
-    line: 'Find the gaps, close them, and know what to do if one opens.',
-    headline: 'Security from the first drawing',
+    id: 'web',
+    name: 'Web & App Development',
+    line: 'Websites, portals and mobile apps, hosted in the cloud from day one.',
+    headline: 'Websites and apps that earn it',
     intro:
-      'We find the gaps before someone else does, then put practical layers of protection around your people, data and systems, with a plan for the bad day.',
+      'We design and build websites, customer portals, business apps and the connections between them, hosted in the cloud and simple for your team to keep updated.',
     problems: [
-      'Nobody can say where the real gaps are',
-      'Former staff may still have access',
-      'There is no written plan for an incident',
+      'The website is slow or hard to update',
+      'Staff retype the same data into three systems',
+      'Customers cannot do anything on their own',
     ],
     includes: [
-      'Security assessment',
-      'Vulnerability management',
-      'Device and network security',
-      'Identity and access control',
-      'Incident response planning',
-      'Staff awareness training',
+      'Cloud-hosted business websites',
+      'Web applications and portals',
+      'Mobile apps',
+      'APIs and system integrations',
+      'Online stores',
+      'Care and updates after launch',
     ],
     steps: [
-      'Assess current exposure',
-      'Rank the risks that matter',
-      'Put layered controls in place',
-      'Write and rehearse the response plan',
-      'Review on a fixed schedule',
+      'Agree what the site or app must do',
+      'Design the screens with you',
+      'Build in short rounds you can see',
+      'Test on real phones and browsers',
+      'Launch, measure and improve',
     ],
-    uses: ['Security health check', 'Access clean-up', 'Protecting laptops and servers', 'Preparing for an audit'],
+    uses: ['A new company website', 'Customer and dealer portals', 'Internal business tools', 'Replacing an ageing app'],
   },
   {
     id: 'devops',
@@ -132,35 +132,6 @@ export const services: Service[] = [
     uses: ['Automated deployments', 'Moving to containers', 'Production monitoring', 'Repeatable server setup'],
   },
   {
-    id: 'web',
-    name: 'Web & App Development',
-    line: 'Websites, portals and mobile apps, hosted in the cloud from day one.',
-    headline: 'Websites and apps that earn it',
-    intro:
-      'We design and build websites, customer portals, business apps and the connections between them, hosted in the cloud and simple for your team to keep updated.',
-    problems: [
-      'The website is slow or hard to update',
-      'Staff retype the same data into three systems',
-      'Customers cannot do anything on their own',
-    ],
-    includes: [
-      'Cloud-hosted business websites',
-      'Web applications and portals',
-      'Mobile apps',
-      'APIs and system integrations',
-      'Online stores',
-      'Care and updates after launch',
-    ],
-    steps: [
-      'Agree what the site or app must do',
-      'Design the screens with you',
-      'Build in short rounds you can see',
-      'Test on real phones and browsers',
-      'Launch, measure and improve',
-    ],
-    uses: ['A new company website', 'Customer and dealer portals', 'Internal business tools', 'Replacing an ageing app'],
-  },
-  {
     id: 'data',
     name: 'Data Analytics',
     line: 'One trusted set of numbers, in front of the people who decide.',
@@ -190,33 +161,62 @@ export const services: Service[] = [
     uses: ['Management dashboards', 'Sales and demand forecasts', 'Operations reporting', 'Customer analysis'],
   },
   {
-    id: 'consulting',
-    name: 'IT Consulting',
-    line: 'A long list of problems, turned into a plan you can fund.',
-    headline: 'A plan you can fund and finish',
+    id: 'security',
+    name: 'Cyber Security',
+    line: 'Find the gaps, close them, and know what to do if one opens.',
+    headline: 'Security from the first drawing',
     intro:
-      'We work with your leadership to turn a backlog of technology problems into a sequence, with priorities, budgets and a realistic way to deliver it.',
+      'We find the gaps before someone else does, then put practical layers of protection around your people, data and systems, with a plan for the bad day.',
     problems: [
-      'Money goes to whatever broke last',
-      'Vendor proposals are impossible to compare',
-      'Everyone agrees on the problem, not the order',
+      'Nobody can say where the real gaps are',
+      'Former staff may still have access',
+      'There is no written plan for an incident',
     ],
     includes: [
-      'IT strategy',
-      'Digital transformation roadmaps',
-      'System audits',
-      'Vendor evaluation',
-      'Technology budgeting',
-      'Architecture advice',
+      'Security assessment',
+      'Vulnerability management',
+      'Device and network security',
+      'Identity and access control',
+      'Incident response planning',
+      'Staff awareness training',
     ],
     steps: [
-      'Clarify the business goals',
-      'Audit the current state',
-      'Put the opportunities in order',
-      'Build a phased roadmap',
-      'Support the rollout',
+      'Assess current exposure',
+      'Rank the risks that matter',
+      'Put layered controls in place',
+      'Write and rehearse the response plan',
+      'Review on a fixed schedule',
     ],
-    uses: ['Transformation planning', 'Investment reviews', 'Choosing a vendor', 'Modernising old systems'],
+    uses: ['Security health check', 'Access clean-up', 'Protecting laptops and servers', 'Preparing for an audit'],
+  },
+  {
+    id: 'it',
+    name: 'Managed IT Services',
+    line: 'Networks, devices and a helpdesk that people can actually reach.',
+    headline: 'IT that stays out of the way',
+    intro:
+      'We look after the networks, laptops and daily support your business runs on, so a printer or a password never holds up a working day.',
+    problems: [
+      'The same faults come back every few weeks',
+      'Every new laptop is set up a little differently',
+      'Support requests vanish into a group chat',
+    ],
+    includes: [
+      'Managed IT support',
+      'Helpdesk',
+      'Network setup and monitoring',
+      'Laptop and device care',
+      'Software installation',
+      'Planned maintenance',
+    ],
+    steps: [
+      'Map what you have today',
+      'Fix the faults that keep returning',
+      'Agree how support requests are handled',
+      'Watch systems continuously',
+      'Review performance together',
+    ],
+    uses: ['New office setup', 'Hybrid and remote teams', 'Unreliable networks', 'Yearly maintenance planning'],
   },
 ];
 
@@ -230,7 +230,7 @@ export interface Problem {
   advice: string;
 }
 
-// The question on the home page: pick a problem, see which floors answer it.
+// The question on the home page: pick a problem, see where we would start.
 export const problems: Problem[] = [
   {
     id: 'bill',

@@ -4,7 +4,6 @@
 import { services, problems, serviceById } from '../data/services';
 import { site } from '../data/site';
 
-const fromTheTop = [...services].reverse();
 const needs = Object.fromEntries(
   problems.map((p) => [p.id, { service: serviceById[p.start].name, text: `${p.label}.` }]),
 );
@@ -32,7 +31,7 @@ const needs = Object.fromEntries(
     <label for="service">What is it about?</label>
     <select id="service" name="service">
       <option>I am not sure yet</option>
-      {fromTheTop.map((s) => <option>{s.name}</option>)}
+      {services.map((s) => <option>{s.name}</option>)}
     </select>
   </div>
 
@@ -44,7 +43,7 @@ const needs = Object.fromEntries(
 
   <div class="wide send">
     <button class="button" type="submit" value="whatsapp">Send on WhatsApp</button>
-    <button class="button plain" type="submit" value="email">Send by email</button>
+    <button class="button quiet" type="submit" value="email">Send by email</button>
   </div>
 
   <p class="wide note">
@@ -130,7 +129,7 @@ const needs = Object.fromEntries(
   form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem var(--gutter);
+    gap: 1.25rem var(--gap);
   }
 
   .wide {
@@ -140,7 +139,7 @@ const needs = Object.fromEntries(
   label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: 600;
+    font-weight: 620;
   }
 
   label span {
@@ -152,13 +151,11 @@ const needs = Object.fromEntries(
   select,
   textarea {
     width: 100%;
-    min-height: 3.25rem;
+    min-height: 3.5rem;
     padding: 0.8rem 1rem 0.7rem;
-    border: 2px solid transparent;
-    border-bottom-color: var(--evergreen);
-    border-radius: 0;
-    background: #f9faf7;
-    font-size: var(--body);
+    border: 1.5px solid #85838f;
+    border-radius: 0.875rem;
+    background: var(--white);
     line-height: 1.4;
     transition: border-color 160ms ease;
   }
@@ -176,7 +173,8 @@ const needs = Object.fromEntries(
   select:focus,
   textarea:focus {
     outline: none;
-    border-color: var(--evergreen);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px var(--lilac-deep);
   }
 
   [aria-invalid='true'] {

@@ -8,6 +8,7 @@ const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? 'hynaty-technologies.v
 export default defineConfig({
   site: `https://${host}`,
   trailingSlash: 'never',
+  devToolbar: { enabled: false },
   build: { format: 'file', inlineStylesheets: 'never' },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
   image: {

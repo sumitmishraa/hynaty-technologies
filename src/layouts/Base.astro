@@ -1,9 +1,11 @@
 ---
-import '@fontsource-variable/anek-latin/standard.css';
+import '@fontsource-variable/inter/opsz.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import { site, nav, mapUrl } from '../data/site';
 import { photos, type PhotoName } from '../data/images';
+import Mark from '../components/Mark.astro';
+import { services } from '../data/services';
 
 interface Props {
   title: string;
@@ -37,16 +39,6 @@ const organisation = {
     addressCountry: 'IN',
   },
 };
-
-// The name, built from six windows of different heights.
-const letters = [
-  ['H', 100],
-  ['Y', 74],
-  ['N', 88],
-  ['A', 66],
-  ['T', 94],
-  ['Y', 80],
-] as const;
 ---
 
 <!doctype html>
@@ -58,7 +50,7 @@ const letters = [
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#eceeea" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -70,7 +62,7 @@ const letters = [
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}, with a tower of lit windows`} />
+    <meta property="og:image:alt" content={`${site.name}, with woven ribbons in violet, blue, pink and coral`} />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
@@ -78,42 +70,38 @@ const letters = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="bar wrap">
-      <a class="brand" href="/" aria-label={`${site.name}, home`}>
-        <svg viewBox="0 0 26 32" aria-hidden="true">
-          <path d="M0 0h12v9H0zM14 0h12v9H14zM0 11.5h12v9H0zM0 23h12v9H0zM14 23h12v9H14z"></path>
-          <path class="on" d="M14 11.5h12v9H14z"></path>
-        </svg>
-        <span>{site.shortName}</span>
-      </a>
-      <nav class="links" aria-label="Main">
-        {
-          nav.map((n, i) => (
-            <a class:list={[i === nav.length - 1 ? 'button' : 'item']} href={n.href} aria-current={path === n.href ? 'page' : undefined}>
-              {n.label}
-            </a>
-          ))
-        }
-      </nav>
-      <button class="open" type="button" popovertarget="menu">Menu</button>
+    <header class="bar">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}><Mark /><span>{site.shortName}</span></a>
+        <nav class="links" aria-label="Main">
+          {
+            nav.slice(0, -1).map((n) => (
+              <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>
+                {n.label}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="reach">
+          <a class="call" href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
+          <a class="button" href="/contact" aria-current={path === '/contact' ? 'page' : undefined}>Contact us</a>
+        </div>
+        <button class="open" type="button" popovertarget="menu">Menu</button>
+      </div>
     </header>
 
-    <div id="menu" class="menu dark" popover>
-      <div class="menu-top">
-        <span>{site.shortName}</span>
-        <button class="open" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
-      </div>
+    <div id="menu" class="menu on-colour" popover>
+      <button class="open" type="button" popovertarget="menu" popovertargetaction="hide">Close</button>
       <nav aria-label="Menu">
         {
-          nav.map((n, i) => (
-            <a href={n.href} style={`--i:${i}`} aria-current={path === n.href ? 'page' : undefined}>
-              <span class="pane-mark" aria-hidden="true" />
+          nav.map((n) => (
+            <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>
               {n.label}
             </a>
           ))
         }
       </nav>
-      <p class="menu-contact">
+      <p>
         <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
@@ -123,294 +111,218 @@ const letters = [
       <slot />
     </main>
 
-    <footer class="dark foot">
+    <footer class="foot">
       <div class="wrap">
-        <div class="built" role="img" aria-label={site.shortName} data-lights>
-          {
-            letters.map(([l, h], i) => (
-              <span class:list={{ on: i === 4 }} style={`--h:${h}%;--i:${i}`}>
-                <b>{l}</b>
-              </span>
-            ))
-          }
-        </div>
-        <div class="grid details">
-          <div class="who">
-            <p class="lead">{site.legalName}</p>
+        <div class="cols">
+          <div>
+            <a class="brand" href="/" aria-label={`${site.name}, home`}><Mark /><span>{site.shortName}</span></a>
             <address>
+              {site.legalName}<br />
               {site.address.office}, {site.address.building}<br />
               {site.address.area}, {site.address.city}<br />
               <a class="link" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
             </address>
           </div>
-          <nav aria-label="Footer">
+          <nav aria-label="Services">
+            <h2>Services</h2>
+            {services.map((s) => <a href={`/services#${s.id}`}>{s.name}</a>)}
+          </nav>
+          <nav aria-label="Company">
+            <h2>Company</h2>
             {nav.map((n) => <a href={n.href}>{n.label}</a>)}
           </nav>
-          <p class="reach">
+          <div class="list">
+            <h2>Reach us</h2>
             <a href={`tel:${site.phone.tel}`}>{site.phone.display}</a>
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <a href={`https://wa.me/${site.phone.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
-          </p>
+          </div>
         </div>
-        <div class="end small">
+        <div class="end">
           <p>© {new Date().getFullYear()} {site.legalName}</p>
           {by.length > 0 && <p>Photographs on this page: {by.join(', ')}, from Unsplash.</p>}
         </div>
       </div>
     </footer>
-
-    <script>
-      import '../scripts/reveal.ts';
-    </script>
   </body>
 </html>
 
 <style>
+  .skip {
+    position: fixed;
+    z-index: 30;
+    left: 1rem;
+    top: 1rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 100px;
+    background: var(--ink);
+    color: var(--white);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
   .bar {
+    position: sticky;
+    z-index: 20;
+    top: 0;
+    background: var(--white);
+  }
+
+  .bar .wrap {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    height: 5rem;
+    gap: 1rem;
+    height: var(--bar);
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    font-size: var(--lead);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    gap: 0.6rem;
+    font-size: 1.625rem;
+    font-weight: 660;
+    letter-spacing: -0.045em;
     text-decoration: none;
   }
 
-  .brand span {
-    padding-top: 0.16em;
-  }
-
-  .brand svg {
-    width: 1.375rem;
-    fill: var(--evergreen);
-  }
-
-  .brand .on {
-    fill: var(--lit);
+  .brand :global(svg) {
+    width: 2.25rem;
   }
 
   .links {
-    display: flex;
-    align-items: center;
-    gap: clamp(1.25rem, 2.4vw, 2.25rem);
+    display: none;
+    padding: 0.3rem;
+    border-radius: 100px;
+    background: var(--grey);
   }
 
-  .item {
-    padding-block: 0.6rem;
+  .links a {
+    padding: 0.65rem 1.1rem;
+    border-radius: 100px;
+    font-weight: 520;
+    line-height: 1.3;
     text-decoration: none;
-    text-underline-offset: 0.4em;
-    text-decoration-thickness: 3px;
-    text-decoration-color: var(--lit);
+    transition: background-color 160ms ease;
   }
 
-  .item[aria-current],
-  .item:focus-visible {
-    text-decoration-line: underline;
+  .links a[aria-current] {
+    background: var(--violet);
+    color: var(--white);
   }
 
-  .links .button {
-    min-height: 2.875rem;
-    padding: 0.55rem 1.25rem 0.45rem;
+  .reach {
+    display: none;
+    align-items: center;
+    gap: 1.25rem;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .item:hover {
-      text-decoration-line: underline;
-    }
+  .reach .button {
+    min-height: 3rem;
+    padding-inline: 1.35rem;
+  }
+
+  .call {
+    display: none;
+    font-weight: 560;
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   .open {
-    display: none;
-    min-height: 2.875rem;
-    padding: 0.5rem 1.1rem 0.4rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.35rem;
     border: 0;
-    background: var(--evergreen);
-    color: var(--on-dark);
-    font-weight: 600;
+    border-radius: 100px;
+    background: var(--orange);
+    font-weight: 620;
     cursor: pointer;
   }
 
   .menu {
-    position: fixed;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 100dvh;
     max-width: none;
     max-height: none;
+    margin: 0;
+    padding: 1rem var(--margin) 2rem;
     border: 0;
-    padding: 0 var(--margin) 2rem;
-    overflow: auto;
+    background: var(--violet);
+    color: var(--white);
   }
 
   .menu:popover-open {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .menu-top {
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    height: 5rem;
-    font-size: var(--lead);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 2rem;
   }
 
   .menu .open {
-    background: var(--on-dark);
+    justify-self: end;
     color: var(--ink);
-    font-size: var(--body);
-    letter-spacing: 0;
   }
 
-  .menu nav {
+  .menu nav,
+  .menu p {
     display: grid;
-    margin-block: auto;
-  }
-
-  .menu nav a {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5em;
-    padding-block: 0.28em;
-    font-size: clamp(2rem, 10vw, 3.25rem);
-    font-weight: 600;
-    letter-spacing: -0.026em;
-    line-height: 1.1;
-    text-decoration: none;
-  }
-
-  .menu .pane-mark {
-    color: var(--evergreen-up);
-  }
-
-  .menu [aria-current] .pane-mark,
-  .menu a:active .pane-mark {
-    color: var(--lit);
-  }
-
-  .menu-contact {
-    display: grid;
+    align-content: start;
     gap: 0.5rem;
   }
 
-  .menu-contact a,
-  .reach a,
-  .foot nav a {
-    justify-self: start;
-    padding-block: 0.2rem;
+  .menu a {
+    padding-block: 0.35rem;
     text-decoration: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .menu:popover-open nav a {
-      transition:
-        opacity 320ms var(--ease-out),
-        transform 420ms var(--ease-out);
-      transition-delay: calc(var(--i) * 40ms);
-
-      @starting-style {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-    }
+  .menu nav a {
+    font-size: 2.25rem;
+    font-weight: 620;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
   }
 
-  @media (max-width: 52rem) {
-    .bar {
-      height: 4.5rem;
-    }
-
-    .links {
-      display: none;
-    }
-
-    .open {
-      display: block;
-    }
+  .menu a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 0.2em;
   }
-
-  /* ---------- footer ---------- */
 
   .foot {
-    margin-top: var(--section);
-    padding-block: var(--margin) 1.75rem;
+    padding-block: clamp(3.5rem, 6vw, 5.5rem) 2rem;
+    background: var(--grey);
   }
 
-  /* A closing band or picture runs straight into the footer. */
-  main:has(> :global(.band):last-child, > :global(.flush):last-child) + .foot {
-    margin-top: 0;
-  }
-
-  .built {
+  .cols {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    align-items: end;
-    gap: var(--mullion);
-    height: 25vw;
+    gap: 2.5rem var(--gap);
   }
 
-  .built span {
-    display: grid;
-    place-items: end center;
-    height: var(--h);
-    overflow: hidden;
-    background: var(--evergreen-up);
-    color: var(--on-dark);
+  .foot address {
+    margin-top: 1.25rem;
   }
 
-  .built .on {
-    background: var(--lit);
-    color: var(--ink);
-  }
-
-  .built b {
-    font-size: 22.500vw;
-    font-weight: 640;
-    font-stretch: 75%;
-    line-height: 0.68;
-    letter-spacing: 0;
-    padding-bottom: 0.02em;
-  }
-
-  .details {
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
-    row-gap: 2.5rem;
-  }
-
-  .who {
-    grid-column: 1 / span 6;
-  }
-
-  address {
-    margin-top: 0.75rem;
-    font-style: normal;
+  .foot h2 {
+    margin-bottom: 0.6rem;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
   }
 
   .foot nav,
-  .reach {
+  .list {
     display: grid;
     align-content: start;
-    gap: 0.15rem;
+    justify-items: start;
   }
 
-  .foot nav {
-    grid-column: 7 / span 3;
-  }
-
-  .reach {
-    grid-column: 10 / span 3;
+  .foot nav a,
+  .list a {
+    padding-block: 0.35rem;
+    text-decoration: none;
   }
 
   .end {
@@ -419,49 +331,48 @@ const letters = [
     justify-content: space-between;
     gap: 0.5rem 2rem;
     margin-top: clamp(2.5rem, 5vw, 4.5rem);
-    color: var(--on-dark-soft);
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .links a:not([aria-current]):hover {
+      background: var(--lilac-deep);
+    }
+
     .foot nav a:hover,
-    .reach a:hover,
-    .menu-contact a:hover {
+    .list a:hover {
       text-decoration: underline;
-      text-decoration-color: var(--lit);
+      text-decoration-color: var(--violet);
       text-decoration-thickness: 2px;
-      text-underline-offset: 0.28em;
+      text-underline-offset: 0.3em;
     }
   }
 
-  @media (max-width: 52rem) {
-    .who {
-      grid-column: 1 / -1;
+  @media (min-width: 34rem) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
     }
+  }
 
-    .foot nav {
-      grid-column: 1 / span 5;
-    }
-
+  @media (min-width: 60rem) {
+    .links,
     .reach {
-      grid-column: 6 / -1;
+      display: flex;
+    }
+
+    .bar .open {
+      display: none;
+    }
+
+    .cols {
+      grid-template-columns: 2fr 1.3fr 1fr 1.2fr;
     }
   }
 
-  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    .built span {
-      transform: translateY(105%);
-      transition: transform 900ms var(--ease-out);
-      transition-delay: calc(var(--i) * 70ms);
-      animation: failsafe 1ms 5s forwards;
-    }
-
-    .built {
-      overflow: clip;
-    }
-
-    .built.is-in span {
-      transform: none;
-      animation: none;
+  @media (min-width: 78rem) {
+    .call {
+      display: block;
     }
   }
 </style>

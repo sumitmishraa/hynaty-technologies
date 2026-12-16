@@ -41,4 +41,4 @@ The form does not store or send anything itself. It writes the message and opens
 
 All photographs come from [Unsplash](https://unsplash.com) under the [Unsplash licence](https://unsplash.com/license), which allows free commercial use. `src/data/images.ts` records the photographer and source of each one, and every page credits its photographers in the footer. The photographs do not show Hynaty's staff, clients or office.
 
-The typeface is Anek by Ek Type, under the SIL Open Font Licence.
+The typeface is Inter by Rasmus Andersson, under the SIL Open Font Licence.

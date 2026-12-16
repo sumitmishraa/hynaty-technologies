@@ -1,28 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
-import TalkBand from '../components/TalkBand.astro';
+import Icon from '../components/Icon.astro';
+import CallBand from '../components/CallBand.astro';
 import { site } from '../data/site';
 
 const promises = [
   {
     name: 'One team for the whole job',
+    tone: 'violet',
     text: 'Strategy, build, security and support sit together. You do not carry messages between suppliers.',
   },
   {
     name: 'Business first, tools second',
+    tone: 'blue',
     text: 'Every recommendation starts from a cost, a risk or a delay you already feel. If a tool does not change one of those, we leave it out.',
   },
   {
     name: 'Sized to you',
+    tone: 'pink',
     text: 'A ten-person office does not need what a bank needs. We build for the load you have and leave room for the next step.',
   },
   {
     name: 'Security from the first drawing',
+    tone: 'ink',
     text: 'Access, backups and recovery are part of the design, not a separate quote at the end.',
   },
   {
     name: 'Still here after launch',
+    tone: 'coral',
     text: 'Costs drift and systems age. We keep reviewing, tuning and trimming once the project is live.',
   },
 ];
@@ -41,57 +48,65 @@ const papers = [
   { name: 'The order of work', text: 'Stages with dates, and what you can check at the end of each.' },
   { name: 'The handover', text: 'How your systems are set up, so you are never locked in to us.' },
 ];
+
+const fits = [
+  'You have more than one IT supplier and no single owner',
+  'You are growing, and the systems are starting to creak',
+  'You want advice and delivery from the same people',
+  'You would like to understand what you are paying for',
+];
+const misfits = [
+  'You only need spare hands for a few weeks',
+  'The decision is made and only the lowest price matters',
+  'Nobody on your side has time to answer questions',
+];
 ---
 
 <Base
   title={`Why choose ${site.shortName} | One IT team instead of several vendors`}
   description="One accountable team, advice that starts from your business, security planned in from the start and everything in writing. See how that compares with several vendors."
-  credits={['laptops-table', 'notes', 'whiteboard', 'designer']}
+  credits={['team-window', 'planning-cards', 'notes']}
 >
-  <section class="top">
-    <div class="wrap grid">
-      <h1>Why choose Hynaty</h1>
-      <p class="lead">
-        Because most IT trouble is not a technology problem. It is five people each looking after a fifth of it.
-      </p>
-    </div>
+  <PageHero photo="team-window" focus="45% 60%">
+    <h1>One company answers for all of it</h1>
+    <p class="lead">
+      Most IT trouble is not a technology problem. It is five people each looking after a fifth of it. We take the plan, the
+      build, the security and the support.
+    </p>
+    <p class="actions"><a class="button" href="/contact">Talk to us</a></p>
+  </PageHero>
+
+  <section class="section">
     <div class="wrap">
-      <Photo name="laptops-table" panes={[5, 2]} ratio="var(--top-ratio)" focus="50% 45%" sizes="100vw" eager blinds />
+      <h2>What you can hold us to</h2>
+      <ul class="promises">
+        {
+          promises.map((p) => (
+            <li class={p.tone}>
+              <h3>{p.name}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
-  <section class="section wrap grid promise">
-    <div class="hold">
-      <h2 data-rise>What you can hold us to</h2>
-      <Photo name="notes" ratio="4 / 5" focus="62% 50%" panes={[2, 2]} sizes="(min-width: 60rem) 74vw, 100vw" />
-    </div>
-    <ul>
-      {
-        promises.map((p) => (
-          <li data-rise>
-            <h3>{p.name}</h3>
-            <p>{p.text}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="section dark compare">
-    <div class="wrap">
-      <h2 data-rise>Several vendors, or one team</h2>
+  <section class="wrap compare">
+    <h2>Several vendors, or one team</h2>
+    <div class="sheet">
       <table>
         <thead>
           <tr>
             <td></td>
             <th scope="col">Several vendors</th>
-            <th scope="col" class="us"><span class="pane-mark lit-mark" aria-hidden="true"></span>Hynaty</th>
+            <th scope="col" class="us">Hynaty</th>
           </tr>
         </thead>
         <tbody>
           {
-            rows.map(([what, them, us], i) => (
-              <tr data-rise style={`--i:${i % 3}`}>
+            rows.map(([what, them, us]) => (
+              <tr>
                 <th scope="row">{what}</th>
                 <td data-label="Several vendors">{them}</td>
                 <td class="us" data-label="Hynaty">
@@ -105,306 +120,329 @@ const papers = [
     </div>
   </section>
 
-  <section class="section wrap grid written">
-    <div class="papers">
-      <h2 data-rise>What you get in writing</h2>
-      <dl>
+  <section class="section">
+    <div class="wrap written">
+      <Photo name="planning-cards" focus="45% 50%" ratio="auto" sizes="(min-width: 60rem) 60vw, 92vw" />
+      <div>
+        <h2>What you get in writing</h2>
+        <dl>
+          {
+            papers.map((p) => (
+              <div>
+                <dt>{p.name}</dt>
+                <dd>{p.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap fit">
+    <div class="yes on-colour">
+      <h2>We fit well when</h2>
+      <ul>
         {
-          papers.map((p, i) => (
-            <div data-rise style={`--i:${i % 2}`}>
-              <dt>{p.name}</dt>
-              <dd>{p.text}</dd>
-            </div>
+          fits.map((f) => (
+            <li>
+              <Icon name="check" />
+              {f}
+            </li>
           ))
         }
-      </dl>
+      </ul>
     </div>
-    <Photo name="whiteboard" class="board" panes={[2, 2]} ratio="1 / 1" focus="70% 50%" sizes="(min-width: 60rem) 71vw, 145vw" />
+    <div class="no">
+      <h2>We may not when</h2>
+      <ul>
+        {misfits.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+    <Photo name="notes" focus="66% 50%" ratio="auto" sizes="(min-width: 60rem) 44vw, 92vw" />
   </section>
 
-  <section class="section wrap fit">
-    <h2 data-rise>Are we right for you?</h2>
-    <div class="sides">
-      <div class="yes dark">
-        <h3>We fit well when</h3>
-        <ul>
-          <li>You have more than one IT supplier and no single owner</li>
-          <li>You are growing, and the systems are starting to creak</li>
-          <li>You want advice and delivery from the same people</li>
-          <li>You would like to understand what you are paying for</li>
-        </ul>
-      </div>
-      <Photo name="designer" ratio="auto" focus="40% 50%" sizes="(min-width: 60rem) 50vw, 100vw" />
-      <div class="no">
-        <h3>We may not when</h3>
-        <ul>
-          <li>You only need spare hands for a few weeks</li>
-          <li>The decision is made and only the lowest price matters</li>
-          <li>Nobody on your side has time to answer questions</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <TalkBand line="Bring us the problem your last supplier could not own." />
+  <CallBand title="Bring us the hard one" line="The problem your last supplier could not own is a good place to start." />
 </Base>
 
 <style>
-  .top {
-    --top-ratio: 21 / 9;
-    padding-top: clamp(1rem, 3.5svh, 3rem);
-  }
-
-  .top .grid {
-    align-items: end;
-    row-gap: 1.25rem;
-  }
-
-  .top h1 {
-    grid-column: 1 / span 7;
-  }
-
-  .top .lead {
-    grid-column: 8 / -1;
-  }
-
-  .top :global(.photo) {
-    margin-top: clamp(2rem, 3.5vw, 3.5rem);
-  }
-
-  /* ---------- commitments ---------- */
-
-  .promise {
-    align-items: start;
-    row-gap: 3rem;
-  }
-
-  .hold {
-    position: sticky;
-    top: 2rem;
-    grid-column: 1 / span 5;
+  .promises {
     display: grid;
-    gap: clamp(2rem, 3vw, 3rem);
+    gap: var(--gap);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
   }
 
-  .promise ul {
-    grid-column: 7 / -1;
+  .promises li {
+    position: relative;
     display: grid;
-    gap: clamp(2.5rem, 4.6vw, 4.75rem);
+    align-content: space-between;
+    gap: 2rem;
+    min-height: 17rem;
+    padding: clamp(1.5rem, 2.4vw, 2.25rem);
+    border-radius: var(--round) var(--round) 0 var(--round);
+    background: var(--tone);
+    color: var(--white);
   }
 
-  .promise h3 {
-    font-size: var(--title);
-    letter-spacing: -0.022em;
-    line-height: 1.08;
+  /* A turned-up corner, like a note left on a desk. */
+  .promises li::before,
+  .promises li::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 3.25rem;
+    height: 3.25rem;
   }
 
-  .promise li p {
-    margin-top: 0.75rem;
-    max-width: 46ch;
+  .promises li::before {
+    background: var(--white);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
   }
 
-  /* ---------- comparison ---------- */
+  .promises li::after {
+    border-top-left-radius: 1rem;
+    background: var(--lilac-deep);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
 
-  .compare {
-    padding-block: clamp(4rem, 8vw, 8rem);
+  .promises h3 {
+    font-size: clamp(1.625rem, 1.2rem + 1.3vw, 2.25rem);
+  }
+
+  .promises p {
+    max-width: 30em;
+    padding-right: 2.5rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .violet {
+    --tone: var(--violet);
+  }
+
+  .blue {
+    --tone: var(--blue);
+  }
+
+  .ink {
+    --tone: var(--ink);
+  }
+
+  .promises .pink {
+    --tone: var(--pink);
+    color: var(--ink);
+  }
+
+  .promises .coral {
+    --tone: var(--coral);
+    color: var(--ink);
+  }
+
+  .compare h2 {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .sheet {
+    padding: clamp(1.25rem, 2vw, 2rem);
+    border-radius: calc(var(--round) * 1.3);
+    background: var(--grey);
   }
 
   table {
     width: 100%;
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-    border-collapse: separate;
-    border-spacing: 0 6px;
-    table-layout: fixed;
+    border-spacing: 0;
+    text-align: left;
   }
 
   th,
   td {
-    padding: 1.15rem 1.25rem 1.05rem 0;
-    text-align: left;
-    vertical-align: baseline;
-    font-weight: 400;
-    line-height: 1.35;
+    vertical-align: top;
+    line-height: 1.4;
   }
 
-  thead th,
-  tbody th {
-    font-weight: 600;
+  th {
+    font-weight: 620;
   }
 
-  tbody td {
-    color: var(--on-dark-soft);
-  }
-
-  tbody .us {
-    color: var(--on-dark);
-    background: var(--evergreen-up);
+  thead th {
+    font-size: var(--h3);
+    letter-spacing: -0.024em;
   }
 
   .us {
-    padding-inline: 1.5rem;
+    background: var(--violet);
+    color: var(--white);
   }
-
-  .us .pane-mark {
-    margin-right: 0.6em;
-  }
-
-  /* ---------- in writing ---------- */
 
   .written {
-    align-items: center;
-    row-gap: 3rem;
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
   }
 
-  .papers {
-    grid-column: 1 / span 5;
+  .written :global(.photo) {
+    min-height: 19rem;
   }
 
   dl {
     display: grid;
     gap: 1.75rem;
-    margin-top: clamp(2rem, 3.5vw, 3.25rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
   }
 
   dt {
-    font-size: var(--lead);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    line-height: 1.3;
+    font-size: var(--h3);
+    font-weight: 620;
+    letter-spacing: -0.024em;
+    color: var(--violet);
   }
 
   dd {
     margin-top: 0.25rem;
-    max-width: 42ch;
+    font-size: 1.125rem;
+    line-height: 1.5;
   }
 
-  .written :global(.board) {
-    grid-column: 7 / -1;
-  }
-
-  /* ---------- fit ---------- */
-
-  .sides {
+  .fit {
     display: grid;
-    grid-template-columns: 5fr 4fr 4fr;
-    gap: var(--mullion);
-    margin-top: clamp(2rem, 4vw, 3.5rem);
+    gap: var(--gap);
+    padding-bottom: var(--section);
   }
 
-  .yes,
+  .fit > div {
+    padding: clamp(1.75rem, 3vw, 3rem);
+    border-radius: var(--round);
+  }
+
+  .yes {
+    background: var(--violet);
+    color: var(--white);
+  }
+
   .no {
-    padding: clamp(1.5rem, 2.6vw, 2.75rem);
+    background: var(--grey);
   }
 
-  .no {
-    background: var(--ground-step);
+  .fit h2 {
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.375rem);
   }
 
-  .sides h3 {
-    font-size: var(--title);
-    letter-spacing: -0.022em;
-    line-height: 1.05;
-  }
-
-  .sides ul {
+  .fit ul {
     display: grid;
-    gap: 1.1rem;
-    margin-top: 1.75rem;
+    gap: 1rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
   }
 
-  .sides li {
-    font-size: var(--lead);
-    line-height: 1.3;
+  .yes li {
+    display: flex;
+    gap: 0.75rem;
   }
 
-  .sides :global(.photo) {
-    height: 100%;
+  .yes :global(.icon) {
+    flex: none;
+    stroke-width: 2.6;
   }
 
-  @media (max-width: 60rem) {
-    .hold,
-    .promise ul,
-    .papers,
-    .written :global(.board) {
-      grid-column: 1 / -1;
-    }
-
-    .hold {
-      position: static;
-    }
-
-    .hold :global(.photo) {
-      aspect-ratio: 4 / 3;
-    }
-
-    .sides {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .sides :global(.photo) {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      aspect-ratio: 2 / 1;
-    }
+  .fit :global(.photo) {
+    min-height: 19rem;
   }
 
-  @media (max-width: 46rem) {
-    .top {
-      --top-ratio: 4 / 3;
+  @media (max-width: 45.99rem) {
+    thead {
+      position: absolute;
+      width: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
 
-    .top h1,
-    .top .lead {
-      grid-column: 1 / -1;
-    }
-
-    .sides {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .yes,
-    .no {
-      min-height: 0;
-    }
-
-    /* The table turns into a list: one question, two labelled answers. */
-    table,
-    tbody,
     tr,
     tbody th,
     tbody td {
       display: block;
     }
 
-    thead {
-      display: none;
-    }
-
-    tbody tr {
-      margin-top: 2rem;
-    }
-
-    tbody th,
-    tbody td {
-      padding: 0;
+    tbody tr + tr {
+      margin-top: 2.25rem;
     }
 
     tbody th {
-      font-size: var(--lead);
+      font-size: var(--h3);
+      letter-spacing: -0.024em;
     }
 
     tbody td {
-      margin-top: 0.6rem;
-      padding: 0.8rem 1rem 0.7rem;
-    }
-
-    tbody td:not(.us) {
-      padding-inline: 0;
+      margin-top: 0.75rem;
     }
 
     tbody td::before {
-      content: attr(data-label) ': ';
-      font-weight: 600;
+      content: attr(data-label);
+      display: block;
+      font-weight: 620;
+    }
+
+    tbody .us {
+      padding: 0.9rem 1.1rem;
+      border-radius: 1rem;
+    }
+  }
+
+  @media (min-width: 46rem) {
+    table {
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      padding: 1.15rem 1.5rem;
+      font-size: 1.125rem;
+    }
+
+    thead .us {
+      border-radius: var(--round) var(--round) 0 0;
+    }
+
+    tbody tr:last-child .us {
+      border-radius: 0 0 var(--round) var(--round);
+    }
+
+    .promises {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    .promises li {
+      grid-column: span 3;
+    }
+
+    .promises li:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .fit {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .fit :global(.photo) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .promises li:nth-child(n + 3) {
+      grid-column: span 2;
+    }
+
+    .written {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .fit {
+      grid-template-columns: 1fr 1fr 0.9fr;
+    }
+
+    .fit :global(.photo) {
+      grid-column: auto;
     }
   }
 </style>

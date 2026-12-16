@@ -2,226 +2,185 @@
 import Base from '../layouts/Base.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Photo from '../components/Photo.astro';
-import Tower from '../components/Tower.astro';
+import Icon from '../components/Icon.astro';
 import { site, mapUrl } from '../data/site';
+
+const ways = [
+  { icon: 'phone', name: 'Call', value: site.phone.display, href: `tel:${site.phone.tel}` },
+  { icon: 'mail', name: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'chat', name: 'WhatsApp', value: 'Message us now', href: `https://wa.me/${site.phone.whatsapp}` },
+] as const;
 ---
 
 <Base
   title={`Contact ${site.name} | Rajendra Place, New Delhi`}
   description={`Call ${site.phone.display}, write to ${site.email} or visit ${site.address.office}, Pragati Tower, Rajendra Place, New Delhi.`}
-  credits={['phone', 'metro', 'skyline', 'connaught']}
+  credits={['phone', 'skyline', 'connaught', 'metro']}
 >
-  <section class="wrap grid top">
-    <div class="ask">
-      <h1>Tell us what’s not working</h1>
-      <p class="lead">Two or three plain sentences are enough. You do not need to know which service you need.</p>
-      <EnquiryForm />
-    </div>
-    <Photo
-      name="phone"
-      class="caller"
-      ratio="var(--caller-ratio)"
-      focus="50% 40%"
-      sizes="(min-width: 60rem) 40vw, 100vw"
-      eager
-      blinds
-    />
-  </section>
-
-  <section class="section dark direct">
-    <div class="wrap grid">
-      <h2 data-rise>Or reach us directly</h2>
-      <dl>
-        <div data-rise style="--i:1">
-          <dt>Phone</dt>
-          <dd><a href={`tel:${site.phone.tel}`}>{site.phone.display}</a></dd>
-        </div>
-        <div data-rise style="--i:2">
-          <dt>WhatsApp</dt>
-          <dd>
-            <a href={`https://wa.me/${site.phone.whatsapp}`} target="_blank" rel="noopener">{site.phone.display}</a>
-          </dd>
-        </div>
-        <div data-rise style="--i:3">
-          <dt>Email</dt>
-          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-        </div>
-      </dl>
+  <section class="top">
+    <div class="wrap">
+      <div class="say">
+        <h1>Tell us what’s not working</h1>
+        <p class="lead">Two or three plain sentences are enough. You do not need to know which service you need.</p>
+        <Photo name="phone" focus="50% 32%" ratio="auto" sizes="(min-width: 60rem) 42vw, 92vw" eager />
+      </div>
+      <div class="form"><EnquiryForm /></div>
     </div>
   </section>
 
-  <section class="section wrap grid visit">
-    <div class="where">
-      <h2 data-rise>Look for the fifth floor</h2>
-      <address data-rise style="--i:1">
+  <section class="section">
+    <div class="wrap">
+      <h2>Or reach us directly</h2>
+      <ul class="ways">
+        {
+          ways.map((w) => (
+            <li>
+              <a href={w.href} {...(w.icon === 'chat' ? { target: '_blank', rel: 'noopener' } : {})}>
+                <Icon name={w.icon} />
+                <span>{w.name}</span>
+                <strong>{w.value}</strong>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap visit">
+    <div class="where on-colour">
+      <Icon name="pin" />
+      <h2>Come to the fifth floor</h2>
+      <address class="lead">
         {site.legalName}<br />
         {site.address.office}, {site.address.building}<br />
         {site.address.area}, {site.address.city}
       </address>
-      <p class="copy" data-rise style="--i:2">
+      <p>
         Rajendra Place has its own station on the Delhi Metro’s Blue Line. Please call before you visit, so the right person is
         at their desk.
       </p>
-      <p data-rise style="--i:3">
-        <a class="button" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
-      </p>
+      <a class="button" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
-    <div class="fifth" role="img" aria-label="Drawing of a seven-floor tower with only the fifth floor lit">
-      <div inert><Tower lit={['web']} labels={false} /></div>
-    </div>
-  </section>
-
-  <section class="section delhi flush">
-    <h2 class="visually-hidden">Getting here</h2>
-    <Photo name="metro" panes={[2, 1]} ratio="auto" focus="42% 55%" sizes="(min-width: 46rem) 60vw, 100vw" />
-    <Photo name="skyline" ratio="auto" focus="62% 80%" sizes="(min-width: 46rem) 70vw, 96vw" />
-    <Photo name="connaught" ratio="auto" focus="50% 40%" sizes="(min-width: 46rem) 25vw, 50vw" />
+    <Photo name="connaught" class="tall" focus="50% 45%" ratio="auto" sizes="(min-width: 60rem) 30vw, 92vw" />
+    <Photo name="metro" focus="42% 55%" ratio="auto" sizes="(min-width: 60rem) 34vw, 92vw" />
+    <Photo name="skyline" focus="60% 70%" ratio="auto" sizes="(min-width: 60rem) 40vw, 92vw" />
   </section>
 </Base>
 
 <style>
   .top {
-    align-items: stretch;
-    row-gap: 3rem;
-    padding-top: clamp(1rem, 3.5svh, 3rem);
+    background: var(--lilac);
   }
 
-  .ask {
-    grid-column: 1 / span 7;
-  }
-
-  .ask .lead {
-    margin: 1.5rem 0 clamp(2rem, 3.5vw, 3rem);
-  }
-
-  .top :global(.caller) {
-    --caller-ratio: auto;
-    grid-column: 8 / -1;
-    height: 100%;
-    min-height: 30rem;
-  }
-
-  .direct {
-    padding-block: clamp(3.5rem, 7vw, 7rem);
-  }
-
-  .direct h2 {
-    grid-column: 1 / span 5;
-  }
-
-  dl {
-    grid-column: 6 / -1;
+  .top .wrap {
     display: grid;
-    gap: 1.75rem;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(3rem, 5vw, 5rem);
   }
 
-  dl div {
+  .say {
     display: grid;
-    grid-template-columns: 8rem minmax(0, 1fr);
-    align-items: baseline;
+    grid-template-rows: auto auto 1fr;
+    gap: 1.5rem;
   }
 
-  dt {
-    color: var(--on-dark-soft);
+  .say :global(.photo) {
+    min-height: clamp(17rem, 55vw, 27rem);
   }
 
-  dd {
-    font-size: var(--title);
-    font-weight: 600;
-    letter-spacing: -0.022em;
-    line-height: 1.1;
+  .form {
+    padding: clamp(1.25rem, 2.8vw, 2.75rem);
+    border-radius: calc(var(--round) * 1.3);
+    background: var(--white);
+  }
+
+  .ways {
+    display: grid;
+    gap: var(--gap);
+    margin-top: clamp(1.75rem, 3.5vw, 3rem);
+  }
+
+  .ways a {
+    display: grid;
+    gap: 0.35rem;
+    padding: clamp(1.5rem, 2.4vw, 2.25rem);
+    border-radius: var(--round);
+    background: var(--grey);
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  .ways :global(.icon) {
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--violet);
+  }
+
+  .ways strong {
+    font-size: clamp(1.25rem, 1rem + 0.95vw, 1.75rem);
+    font-weight: 620;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
     overflow-wrap: anywhere;
   }
 
-  dd a {
-    text-decoration: none;
-    text-decoration-color: var(--lit);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.18em;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    dd a:hover {
-      text-decoration-line: underline;
-    }
+  .visit {
+    display: grid;
+    gap: var(--gap);
+    padding-bottom: var(--section);
   }
 
   .where {
-    grid-column: 1 / span 5;
     display: grid;
     align-content: center;
-    gap: 1.75rem;
+    justify-items: start;
+    gap: 1.25rem;
+    padding: clamp(1.75rem, 3.4vw, 3.25rem);
+    border-radius: calc(var(--round) * 1.3);
+    background: var(--violet);
+    color: var(--white);
   }
 
-  address {
-    font-size: var(--lead);
-    font-style: normal;
-    line-height: 1.35;
+  .where > :global(.icon) {
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
-  .fifth {
-    grid-column: 7 / -1;
-    height: clamp(26rem, 44vw, 40rem);
+  .visit :global(.photo) {
+    height: 15rem;
   }
 
-  .fifth > div {
-    height: 100%;
+  @media (hover: hover) and (pointer: fine) {
+    .ways a:hover {
+      background: var(--lilac-deep);
+    }
   }
 
-  .fifth :global(.tower) {
-    height: 100%;
-    padding-left: 22%;
+  @media (min-width: 46rem) {
+    .ways {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
-  .delhi {
-    display: grid;
-    grid-template-columns: 5fr 4fr 3fr;
-    gap: var(--mullion);
-    height: clamp(20rem, 38vw, 38rem);
-  }
+  @media (min-width: 60rem) {
+    .top .wrap {
+      grid-template-columns: 1fr 1.1fr;
+    }
 
-  .delhi :global(.photo) {
-    height: 100%;
-    min-height: 0;
-  }
+    .visit {
+      grid-template-columns: 5fr 3.4fr 4fr;
+      grid-template-rows: 17rem 17rem;
+    }
 
-  @media (max-width: 60rem) {
-    .ask,
-    .direct h2,
-    dl,
     .where,
-    .fifth,
-    .top :global(.caller) {
-      grid-column: 1 / -1;
+    .visit :global(.tall) {
+      grid-row: 1 / -1;
     }
 
-    .top :global(.caller) {
-      --caller-ratio: 4 / 3;
-      min-height: 0;
-    }
-
-    dl {
-      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-      margin-top: 2rem;
-    }
-
-    dl div {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .fifth {
-      margin-top: 2.5rem;
-    }
-  }
-
-  @media (max-width: 46rem) {
-    .delhi {
-      grid-template: 15rem 13rem / repeat(2, minmax(0, 1fr));
-      height: auto;
-    }
-
-    .delhi :global(.photo:first-of-type) {
-      grid-column: 1 / -1;
+    .visit :global(.photo) {
+      height: 100%;
     }
   }
 </style>
