@@ -1,0 +1,70 @@
+---
+// The closing band. The whole field is one link.
+interface Props {
+  line: string;
+}
+const { line } = Astro.props;
+---
+
+<a class="band" href="/contact">
+  <span class="line lead">{line}</span>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 4h34v34h-8V17.700L9.700 44 4 38.300 30.300 12H10z"></path></svg>
+  <span class="word">Talk to us</span>
+</a>
+
+<style>
+  .band {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: space-between;
+    gap: clamp(2.5rem, 5vw, 5rem) 1rem;
+    margin-top: var(--section);
+    padding: var(--margin) var(--margin) 0;
+    background: var(--lit);
+    color: var(--ink);
+    text-decoration: none;
+    overflow: hidden;
+    transition: background-color 200ms ease;
+  }
+
+  .line {
+    max-width: 24em;
+  }
+
+  svg {
+    width: clamp(2rem, 4vw, 3.5rem);
+    height: auto;
+    fill: currentColor;
+    transition: transform 320ms var(--ease-out);
+  }
+
+  .word {
+    grid-column: 1 / -1;
+    font-size: 24.6vw;
+    font-weight: 640;
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    margin-left: -0.04em;
+    padding-top: 0.12em;
+  }
+
+  .band:focus-visible {
+    outline: 4px solid var(--ink);
+    outline-offset: -10px;
+  }
+
+  .band:active svg {
+    transform: translate(4px, -4px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .band:hover {
+      background: var(--lit-up);
+    }
+
+    .band:hover svg {
+      transform: translate(6px, -6px);
+    }
+  }
+</style>

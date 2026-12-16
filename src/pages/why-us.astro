@@ -1,0 +1,410 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import TalkBand from '../components/TalkBand.astro';
+import { site } from '../data/site';
+
+const promises = [
+  {
+    name: 'One team for the whole job',
+    text: 'Strategy, build, security and support sit together. You do not carry messages between suppliers.',
+  },
+  {
+    name: 'Business first, tools second',
+    text: 'Every recommendation starts from a cost, a risk or a delay you already feel. If a tool does not change one of those, we leave it out.',
+  },
+  {
+    name: 'Sized to you',
+    text: 'A ten-person office does not need what a bank needs. We build for the load you have and leave room for the next step.',
+  },
+  {
+    name: 'Security from the first drawing',
+    text: 'Access, backups and recovery are part of the design, not a separate quote at the end.',
+  },
+  {
+    name: 'Still here after launch',
+    text: 'Costs drift and systems age. We keep reviewing, tuning and trimming once the project is live.',
+  },
+];
+
+const rows = [
+  ['When something breaks', 'Each supplier checks their own part', 'One team finds the cause and fixes it'],
+  ['Who holds the plan', 'You do, between meetings', 'A named lead, in a document you can read'],
+  ['Security', 'Added later, quoted separately', 'Part of the design from the start'],
+  ['A change of scope', 'Several contracts to reopen', 'One conversation and one revised plan'],
+  ['What you know at the end', 'It lives in several people’s heads', 'Written down and handed to you'],
+];
+
+const papers = [
+  { name: 'The scope', text: 'What is included, what is not, and what would change the price.' },
+  { name: 'The owners', text: 'Who is responsible for each part, on our side and on yours.' },
+  { name: 'The order of work', text: 'Stages with dates, and what you can check at the end of each.' },
+  { name: 'The handover', text: 'How your systems are set up, so you are never locked in to us.' },
+];
+---
+
+<Base
+  title={`Why choose ${site.shortName} | One IT team instead of several vendors`}
+  description="One accountable team, advice that starts from your business, security planned in from the start and everything in writing. See how that compares with several vendors."
+  credits={['laptops-table', 'notes', 'whiteboard', 'designer']}
+>
+  <section class="top">
+    <div class="wrap grid">
+      <h1>Why choose Hynaty</h1>
+      <p class="lead">
+        Because most IT trouble is not a technology problem. It is five people each looking after a fifth of it.
+      </p>
+    </div>
+    <div class="wrap">
+      <Photo name="laptops-table" panes={[5, 2]} ratio="var(--top-ratio)" focus="50% 45%" sizes="100vw" eager blinds />
+    </div>
+  </section>
+
+  <section class="section wrap grid promise">
+    <div class="hold">
+      <h2 data-rise>What you can hold us to</h2>
+      <Photo name="notes" ratio="4 / 5" focus="62% 50%" panes={[2, 2]} sizes="(min-width: 60rem) 74vw, 100vw" />
+    </div>
+    <ul>
+      {
+        promises.map((p) => (
+          <li data-rise>
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section dark compare">
+    <div class="wrap">
+      <h2 data-rise>Several vendors, or one team</h2>
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Several vendors</th>
+            <th scope="col" class="us"><span class="pane-mark lit-mark" aria-hidden="true"></span>Hynaty</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(([what, them, us], i) => (
+              <tr data-rise style={`--i:${i % 3}`}>
+                <th scope="row">{what}</th>
+                <td data-label="Several vendors">{them}</td>
+                <td class="us" data-label="Hynaty">
+                  {us}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap grid written">
+    <div class="papers">
+      <h2 data-rise>What you get in writing</h2>
+      <dl>
+        {
+          papers.map((p, i) => (
+            <div data-rise style={`--i:${i % 2}`}>
+              <dt>{p.name}</dt>
+              <dd>{p.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <Photo name="whiteboard" class="board" panes={[2, 2]} ratio="1 / 1" focus="70% 50%" sizes="(min-width: 60rem) 71vw, 145vw" />
+  </section>
+
+  <section class="section wrap fit">
+    <h2 data-rise>Are we right for you?</h2>
+    <div class="sides">
+      <div class="yes dark">
+        <h3>We fit well when</h3>
+        <ul>
+          <li>You have more than one IT supplier and no single owner</li>
+          <li>You are growing, and the systems are starting to creak</li>
+          <li>You want advice and delivery from the same people</li>
+          <li>You would like to understand what you are paying for</li>
+        </ul>
+      </div>
+      <Photo name="designer" ratio="auto" focus="40% 50%" sizes="(min-width: 60rem) 50vw, 100vw" />
+      <div class="no">
+        <h3>We may not when</h3>
+        <ul>
+          <li>You only need spare hands for a few weeks</li>
+          <li>The decision is made and only the lowest price matters</li>
+          <li>Nobody on your side has time to answer questions</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <TalkBand line="Bring us the problem your last supplier could not own." />
+</Base>
+
+<style>
+  .top {
+    --top-ratio: 21 / 9;
+    padding-top: clamp(1rem, 3.5svh, 3rem);
+  }
+
+  .top .grid {
+    align-items: end;
+    row-gap: 1.25rem;
+  }
+
+  .top h1 {
+    grid-column: 1 / span 7;
+  }
+
+  .top .lead {
+    grid-column: 8 / -1;
+  }
+
+  .top :global(.photo) {
+    margin-top: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  /* ---------- commitments ---------- */
+
+  .promise {
+    align-items: start;
+    row-gap: 3rem;
+  }
+
+  .hold {
+    position: sticky;
+    top: 2rem;
+    grid-column: 1 / span 5;
+    display: grid;
+    gap: clamp(2rem, 3vw, 3rem);
+  }
+
+  .promise ul {
+    grid-column: 7 / -1;
+    display: grid;
+    gap: clamp(2.5rem, 4.6vw, 4.75rem);
+  }
+
+  .promise h3 {
+    font-size: var(--title);
+    letter-spacing: -0.022em;
+    line-height: 1.08;
+  }
+
+  .promise li p {
+    margin-top: 0.75rem;
+    max-width: 46ch;
+  }
+
+  /* ---------- comparison ---------- */
+
+  .compare {
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+
+  table {
+    width: 100%;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    table-layout: fixed;
+  }
+
+  th,
+  td {
+    padding: 1.15rem 1.25rem 1.05rem 0;
+    text-align: left;
+    vertical-align: baseline;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  thead th,
+  tbody th {
+    font-weight: 600;
+  }
+
+  tbody td {
+    color: var(--on-dark-soft);
+  }
+
+  tbody .us {
+    color: var(--on-dark);
+    background: var(--evergreen-up);
+  }
+
+  .us {
+    padding-inline: 1.5rem;
+  }
+
+  .us .pane-mark {
+    margin-right: 0.6em;
+  }
+
+  /* ---------- in writing ---------- */
+
+  .written {
+    align-items: center;
+    row-gap: 3rem;
+  }
+
+  .papers {
+    grid-column: 1 / span 5;
+  }
+
+  dl {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: clamp(2rem, 3.5vw, 3.25rem);
+  }
+
+  dt {
+    font-size: var(--lead);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  dd {
+    margin-top: 0.25rem;
+    max-width: 42ch;
+  }
+
+  .written :global(.board) {
+    grid-column: 7 / -1;
+  }
+
+  /* ---------- fit ---------- */
+
+  .sides {
+    display: grid;
+    grid-template-columns: 5fr 4fr 4fr;
+    gap: var(--mullion);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .yes,
+  .no {
+    padding: clamp(1.5rem, 2.6vw, 2.75rem);
+  }
+
+  .no {
+    background: var(--ground-step);
+  }
+
+  .sides h3 {
+    font-size: var(--title);
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+  }
+
+  .sides ul {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+  }
+
+  .sides li {
+    font-size: var(--lead);
+    line-height: 1.3;
+  }
+
+  .sides :global(.photo) {
+    height: 100%;
+  }
+
+  @media (max-width: 60rem) {
+    .hold,
+    .promise ul,
+    .papers,
+    .written :global(.board) {
+      grid-column: 1 / -1;
+    }
+
+    .hold {
+      position: static;
+    }
+
+    .hold :global(.photo) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .sides {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sides :global(.photo) {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      aspect-ratio: 2 / 1;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .top {
+      --top-ratio: 4 / 3;
+    }
+
+    .top h1,
+    .top .lead {
+      grid-column: 1 / -1;
+    }
+
+    .sides {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .yes,
+    .no {
+      min-height: 0;
+    }
+
+    /* The table turns into a list: one question, two labelled answers. */
+    table,
+    tbody,
+    tr,
+    tbody th,
+    tbody td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      margin-top: 2rem;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0;
+    }
+
+    tbody th {
+      font-size: var(--lead);
+    }
+
+    tbody td {
+      margin-top: 0.6rem;
+      padding: 0.8rem 1rem 0.7rem;
+    }
+
+    tbody td:not(.us) {
+      padding-inline: 0;
+    }
+
+    tbody td::before {
+      content: attr(data-label) ': ';
+      font-weight: 600;
+    }
+  }
+</style>

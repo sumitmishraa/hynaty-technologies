@@ -1,0 +1,32 @@
+:root {
+  /* Flat colours only. Marigold is reserved for lit windows and the main action. */
+  --ground: #eceeea;
+  --ground-step: #dce1da;
+  --ink: #14201c;
+  --ink-soft: #47554f;
+  --evergreen: #12372f;
+  --evergreen-up: #1c4b41;
+  --evergreen-down: #0c2822;
+  --lit: #f2a900;
+  --lit-up: #ffbd24;
+  --on-dark: #f3f5f0;
+  --on-dark-soft: #b9c8c1;
+
+  --font: 'Anek Latin Variable', 'Segoe UI', system-ui, sans-serif;
+
+  /* Five type steps for the whole site. */
+  --small: 0.9375rem;
+  --body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --lead: clamp(1.25rem, 1.12rem + 0.6vw, 1.625rem);
+  --head: clamp(2.125rem, 1.45rem + 2.9vw, 4rem);
+  --display: clamp(2.875rem, 1.35rem + 6.3vw, 6rem);
+  --title: clamp(1.625rem, 1.1rem + 1.9vw, 2.75rem);
+
+  --margin: clamp(1rem, 2.2vw, 2rem);
+  --gutter: clamp(1rem, 2vw, 2rem);
+  --section: clamp(6rem, 11vw, 10.5rem);
+  --mullion: clamp(6px, 0.8vw, 12px);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}

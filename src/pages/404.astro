@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Tower from '../components/Tower.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Page not found | ${site.shortName}`} description="This page does not exist. Pick a floor, or go back to the home page." noindex>
+  <section class="wrap lost">
+    <div>
+      <h1>Nobody works on this floor</h1>
+      <p class="lead">The page you asked for is not here. Pick a service from the building, or start again from the home page.</p>
+      <p class="go">
+        <a class="button" href="/">Go to the home page</a>
+        <a class="link" href="/contact">Contact us</a>
+      </p>
+    </div>
+    <Tower />
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .lost :global(.tower) {
+    height: min(46rem, max(34rem, 100svh - 7rem));
+  }
+
+  .lead {
+    margin-top: 1.5rem;
+  }
+
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 60rem) {
+    .lost {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lost :global(.tower) {
+      height: 35rem;
+    }
+  }
+</style>

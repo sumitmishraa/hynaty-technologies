@@ -1,0 +1,214 @@
+---
+// There is no server behind this form. It writes the message for the visitor and opens
+// WhatsApp or their email app with everything filled in. Nothing is stored or sent from here.
+import { services, problems, serviceById } from '../data/services';
+import { site } from '../data/site';
+
+const fromTheTop = [...services].reverse();
+const needs = Object.fromEntries(
+  problems.map((p) => [p.id, { service: serviceById[p.start].name, text: `${p.label}.` }]),
+);
+---
+
+<form
+  id="enquiry"
+  novalidate
+  data-whatsapp={site.phone.whatsapp}
+  data-email={site.email}
+  data-needs={JSON.stringify(needs)}
+>
+  <div class="field">
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+    <p class="error" id="name-error" hidden>Please add your name.</p>
+  </div>
+
+  <div class="field">
+    <label for="company">Company <span>(optional)</span></label>
+    <input id="company" name="company" type="text" autocomplete="organization" />
+  </div>
+
+  <div class="field wide">
+    <label for="service">What is it about?</label>
+    <select id="service" name="service">
+      <option>I am not sure yet</option>
+      {fromTheTop.map((s) => <option>{s.name}</option>)}
+    </select>
+  </div>
+
+  <div class="field wide">
+    <label for="message">What is going wrong, or what do you want to build?</label>
+    <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+    <p class="error" id="message-error" hidden>Please write a line or two about what you need.</p>
+  </div>
+
+  <div class="wide send">
+    <button class="button" type="submit" value="whatsapp">Send on WhatsApp</button>
+    <button class="button plain" type="submit" value="email">Send by email</button>
+  </div>
+
+  <p class="wide note">
+    This opens WhatsApp or your email app with your message written out. Check it, then press send there.
+  </p>
+  <p class="wide" id="sent" role="status"></p>
+
+  <noscript>
+    <p class="wide">
+      The form needs JavaScript. You can reach us directly at <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      or on <a class="link" href={`https://wa.me/${site.phone.whatsapp}`}>WhatsApp</a>.
+    </p>
+  </noscript>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry');
+
+  if (form) {
+    const field = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const required = ['name', 'message'];
+
+    const check = (name: string) => {
+      const input = field(name);
+      const ok = input.value.trim() !== '';
+      input.setAttribute('aria-invalid', String(!ok));
+      const error = document.getElementById(`${name}-error`);
+      if (error) error.hidden = ok;
+      return ok;
+    };
+
+    // Arriving from the home page with a problem already picked.
+    const need = new URLSearchParams(location.search).get('need');
+    const needs = JSON.parse(form.dataset.needs ?? '{}') as Record<string, { service: string; text: string }>;
+    if (need && Object.hasOwn(needs, need)) {
+      field('service').value = needs[need].service;
+      field('message').value = `${needs[need].text} `;
+    }
+
+    // Once a field has been marked wrong, clear the mark as soon as it is right.
+    required.forEach((name) =>
+      field(name).addEventListener('input', () => {
+        if (field(name).getAttribute('aria-invalid') === 'true') check(name);
+      }),
+    );
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const wrong = required.filter((name) => !check(name));
+      if (wrong.length) {
+        field(wrong[0]).focus();
+        return;
+      }
+
+      const value = (name: string) => field(name).value.trim();
+      const lines = [
+        `Hello Hynaty, this is ${value('name')}${value('company') ? ` from ${value('company')}` : ''}.`,
+        `About: ${value('service')}`,
+        '',
+        value('message'),
+      ];
+
+      const byEmail = (event.submitter as HTMLButtonElement | null)?.value === 'email';
+      const status = document.getElementById('sent');
+
+      if (byEmail) {
+        const subject = encodeURIComponent(`Enquiry from ${value('name')}: ${value('service')}`);
+        const body = encodeURIComponent(lines.join('\n').replace(/\r?\n/g, '\r\n'));
+        location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+        if (status) status.textContent = `If your email app did not open, write to ${form.dataset.email}.`;
+      } else {
+        const url = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank', 'noopener');
+        if (status) status.textContent = 'WhatsApp should now be open with your message. Press send there to reach us.';
+      }
+    });
+  }
+</script>
+
+<style>
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem var(--gutter);
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  label span {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 1rem 0.7rem;
+    border: 2px solid transparent;
+    border-bottom-color: var(--evergreen);
+    border-radius: 0;
+    background: #f9faf7;
+    font-size: var(--body);
+    line-height: 1.4;
+    transition: border-color 160ms ease;
+  }
+
+  select {
+    cursor: pointer;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 9rem;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--evergreen);
+  }
+
+  [aria-invalid='true'] {
+    border-color: #a3271b;
+  }
+
+  .error {
+    margin-top: 0.4rem;
+    color: #8f2016;
+  }
+
+  .send {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .note {
+    max-width: 48ch;
+  }
+
+  #sent:empty {
+    display: none;
+  }
+
+  @media (max-width: 34rem) {
+    form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .send .button {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,447 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import TalkBand from '../components/TalkBand.astro';
+import { services, problems, type ServiceId } from '../data/services';
+import type { PhotoName } from '../data/images';
+import { site } from '../data/site';
+
+const fromTheTop = [...services].reverse();
+
+interface View {
+  photo?: PhotoName;
+  layout: 'wide' | 'left' | 'right' | 'plain';
+  focus?: string;
+  panes?: [number, number];
+}
+
+const views: Record<ServiceId, View> = {
+  consulting: { photo: 'roadmap', layout: 'wide', focus: '50% 55%', panes: [3, 1] },
+  data: { photo: 'analyst', layout: 'right', focus: '50% 40%', panes: [1, 1] },
+  web: { photo: 'coding', layout: 'left', focus: '50% 60%' },
+  devops: { layout: 'plain' },
+  security: { layout: 'plain' },
+  cloud: { photo: 'server-rack', layout: 'wide', focus: '30% 60%', panes: [4, 1] },
+  it: { photo: 'technician', layout: 'right', focus: '50% 62%', panes: [1, 1] },
+};
+
+const used = Object.values(views).flatMap((v) => (v.photo ? [v.photo] : []));
+const needFor = (id: ServiceId) => problems.find((p) => p.start === id)?.id;
+---
+
+<Base
+  title={`IT services: cloud, web, DevOps, data and security | ${site.shortName}`}
+  description="What each Hynaty service covers: IT consulting, data analytics, web and app development, DevOps, cyber security, cloud solutions and managed IT, with the steps for each."
+  credits={used}
+>
+  <section class="wrap grid intro">
+    <h1>Seven services, floor by floor</h1>
+    <p class="lead">
+      Take one floor or the whole building. Start from the top with a plan, or go straight to the floor where the trouble
+      is.
+    </p>
+  </section>
+
+  <div class="wrap grid body">
+    <nav class="lift" aria-label="Services on this page">
+      <ul>
+        {
+          fromTheTop.map((s, i) => (
+            <li>
+              <a href={`#${s.id}`} data-for={s.id} aria-current={i === 0 ? 'true' : undefined}>
+                <span class="row" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>{s.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="floors">
+      {
+        fromTheTop.map((s, n) => {
+          const v = views[s.id];
+          return (
+            <section class:list={['service', v.layout]} id={s.id} data-service>
+              <div class="open">
+                <div class="say">
+                  <h2 data-rise>{s.name}</h2>
+                  <p class="lead" data-rise style="--i:1">
+                    {s.headline}
+                  </p>
+                  <p class="copy" data-rise style="--i:2">
+                    {s.intro}
+                  </p>
+                  <p data-rise style="--i:3">
+                    <a class="link" href={`/contact?need=${needFor(s.id)}`}>
+                      Ask about {s.name}
+                    </a>
+                  </p>
+                </div>
+                {v.photo && (
+                  <Photo
+                    name={v.photo}
+                    panes={v.panes ?? [2, 2]}
+                    ratio="var(--shot)"
+                    focus={v.focus}
+                    sizes={v.layout === 'wide' ? '(min-width: 60rem) 74vw, 100vw' : '(min-width: 60rem) 36vw, 125vw'}
+                    eager={n === 0}
+                    blinds={n === 0}
+                  />
+                )}
+              </div>
+
+              <div class="facts">
+                <div data-rise>
+                  <h3>You may recognise</h3>
+                  <ul class="marks">
+                    {s.problems.map((p) => (
+                      <li>
+                        <span class="pane-mark" aria-hidden="true" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div data-rise style="--i:1">
+                  <h3>What is included</h3>
+                  <ul class="marks">
+                    {s.includes.map((p) => (
+                      <li>
+                        <span class="pane-mark lit-mark" aria-hidden="true" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div data-rise style="--i:2">
+                  <h3>How it runs</h3>
+                  <ol>
+                    {s.steps.map((p, i) => (
+                      <li>
+                        <span class="progress" aria-hidden="true">
+                          {s.steps.map((_, k) => (
+                            <i class:list={{ on: k <= i }} />
+                          ))}
+                        </span>
+                        {p}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+
+              <p class="uses copy" data-rise>
+                <strong>Often used for:</strong> {s.uses.map((u) => u[0].toLowerCase() + u.slice(1)).join(', ')}.
+              </p>
+            </section>
+          );
+        })
+      }
+    </div>
+  </div>
+
+  <TalkBand line="Not sure which floor you need? Describe the problem and we will point you to it." />
+</Base>
+
+<script>
+  // Lights the floor being read in the side index.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.lift a')].map((a) => [a.dataset.for, a]),
+  );
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        links.forEach((a, id) => {
+          if (id === target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+    },
+    { rootMargin: '-35% 0px -60% 0px' },
+  );
+  document.querySelectorAll('[data-service]').forEach((s) => watcher.observe(s));
+</script>
+
+<style>
+  .intro {
+    padding-top: clamp(1rem, 3.5svh, 3rem);
+    align-items: end;
+    row-gap: 1.5rem;
+  }
+
+  .intro h1 {
+    grid-column: 1 / span 8;
+  }
+
+  .intro .lead {
+    grid-column: 9 / -1;
+  }
+
+  .body {
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  /* ---------- side index ---------- */
+
+  .lift {
+    position: sticky;
+    top: 1.5rem;
+    grid-column: 1 / span 3;
+    padding: 6px;
+    background: var(--evergreen);
+    color: var(--on-dark-soft);
+  }
+
+  .lift ul {
+    display: grid;
+    gap: 6px;
+  }
+
+  .lift a {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3rem;
+    font-size: clamp(0.9375rem, 0.85rem + 0.3vw, 1.125rem);
+    line-height: 1.15;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    height: 100%;
+    min-height: 2.25rem;
+  }
+
+  .row i {
+    background: var(--evergreen-up);
+    transition: background-color 260ms ease;
+  }
+
+  .row i:nth-child(2) {
+    transition-delay: 40ms;
+  }
+
+  .row i:nth-child(3) {
+    transition-delay: 80ms;
+  }
+
+  .row i:nth-child(4) {
+    transition-delay: 120ms;
+  }
+
+  .lift [aria-current] {
+    color: var(--on-dark);
+    font-weight: 600;
+  }
+
+  .lift [aria-current] i {
+    background: var(--lit);
+  }
+
+  .lift a:focus-visible {
+    outline-color: var(--lit);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lift a:hover {
+      color: var(--on-dark);
+    }
+
+    .lift a:hover i:first-child {
+      background: var(--lit);
+    }
+  }
+
+  /* ---------- one service ---------- */
+
+  .floors {
+    grid-column: 4 / -1;
+    display: grid;
+    gap: clamp(6rem, 10vw, 9.5rem);
+    padding-left: clamp(0rem, 2vw, 2.5rem);
+  }
+
+  .open {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 3rem);
+  }
+
+  .wide .open {
+    --shot: 21 / 9;
+  }
+
+  .wide .open :global(.photo) {
+    order: -1;
+  }
+
+  .wide .say {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+
+  .wide .say h2 {
+    grid-row: span 3;
+  }
+
+  .right .open,
+  .left .open {
+    --shot: 1 / 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .left .open {
+    --shot: 4 / 5;
+  }
+
+  .left .open :global(.photo) {
+    order: -1;
+  }
+
+  .plain .say {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .plain .say h2 {
+    grid-row: span 3;
+  }
+
+  .say .lead {
+    margin-top: 1.1rem;
+    font-weight: 600;
+  }
+
+  .wide .say .lead,
+  .plain .say .lead {
+    margin-top: 0.35rem;
+  }
+
+  .say .copy,
+  .say p:last-child {
+    margin-top: 0.9rem;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem var(--gutter);
+    margin-top: clamp(2rem, 3.5vw, 3.25rem);
+  }
+
+  .plain .facts {
+    padding: clamp(1.25rem, 2.4vw, 2.5rem);
+    background: var(--ground-step);
+  }
+
+  .marks,
+  .facts ol {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+
+  .marks li,
+  .facts ol li {
+    line-height: 1.35;
+  }
+
+  .marks li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.7em;
+    align-items: baseline;
+  }
+
+  .marks .pane-mark:not(.lit-mark) {
+    color: var(--evergreen);
+  }
+
+  .facts ol li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8em;
+    align-items: baseline;
+  }
+
+  .progress {
+    display: grid;
+    grid-template-columns: repeat(5, 0.4em);
+    gap: 2px;
+    height: 0.72em;
+  }
+
+  .progress i {
+    background: #bcc8bf;
+  }
+
+  .progress .on {
+    background: var(--evergreen);
+  }
+
+  .uses {
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 60rem) {
+    .intro h1,
+    .intro .lead,
+    .lift,
+    .floors {
+      grid-column: 1 / -1;
+    }
+
+    .lift {
+      position: static;
+    }
+
+    .floors {
+      margin-top: 4rem;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .wide .say,
+    .plain .say,
+    .right .open,
+    .left .open,
+    .facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wide .open {
+      --shot: 3 / 2;
+    }
+
+    .right .open :global(.photo) {
+      order: -1;
+    }
+
+    .wide .say .lead,
+    .plain .say .lead {
+      margin-top: 1.1rem;
+    }
+
+    .facts {
+      gap: 2rem;
+    }
+  }
+</style>

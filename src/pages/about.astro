@@ -1,0 +1,309 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import TalkBand from '../components/TalkBand.astro';
+import { site } from '../data/site';
+
+const values = [
+  { name: 'Clarity', text: 'Plain words, written down. If you cannot explain our plan to a colleague, we have not finished writing it.' },
+  { name: 'Reliability', text: 'Boring is a compliment. Systems should work on an ordinary Tuesday and on your busiest day.' },
+  { name: 'Security', text: 'We treat your data as we would want ours treated, from the first sketch to the last login.' },
+  { name: 'Accountability', text: 'We put a name against every task. When we get something wrong, you hear it from us first.' },
+  { name: 'Craft', text: 'Tidy code, labelled cables, documents that are up to date. Small things decide how long a system lasts.' },
+];
+
+const roles = [
+  { name: 'Technology consultants', text: 'turn business goals into an order of work.' },
+  { name: 'Cloud engineers', text: 'design, move and run the systems underneath.' },
+  { name: 'Web and app developers', text: 'build what your customers and staff actually touch.' },
+  { name: 'DevOps engineers', text: 'make releases small, frequent and dull.' },
+  { name: 'Data analysts', text: 'turn scattered records into numbers you can use.' },
+  { name: 'Security specialists', text: 'look for the gap before someone else does.' },
+  { name: 'Support specialists', text: 'answer when something stops working.' },
+];
+---
+
+<Base
+  title={`About ${site.name} | An IT company in New Delhi`}
+  description="Pragati is the Hindi word for progress. It is the name of our building in Rajendra Place, New Delhi, and a fair description of the job: practical technology that moves a business forward."
+  credits={['rooftops', 'planning-cards', 'window-chairs', 'metro-window']}
+>
+  <section class="top wrap">
+    <div class="sign dark">
+      <p class="word" lang="hi">प्रगति</p>
+      <div class="means">
+        <h1>Pragati means progress</h1>
+        <p class="lead">
+          It is the name on our building in Rajendra Place. It is also the whole job: leave a business running better than we
+          found it.
+        </p>
+      </div>
+    </div>
+    <Photo name="rooftops" panes={[1, 3]} ratio="var(--top-ratio)" focus="47% 50%" sizes="(min-width: 60rem) 88vw, 100vw" eager blinds />
+  </section>
+
+  <section class="section wrap grid who">
+    <div class="words">
+      <h2 data-rise>Who we are</h2>
+      <p class="lead" data-rise style="--i:1">
+        {site.legalName} is an IT company in New Delhi. We advise on technology, build it, and look after it once it is
+        running.
+      </p>
+      <p class="copy" data-rise style="--i:2">
+        Most growing businesses collect technology the way a house collects furniture: one piece at a time, from different
+        shops, for reasons nobody remembers. It works until it has to work together.
+      </p>
+      <p class="copy" data-rise style="--i:3">
+        We bring the cloud, the website, the data, the security and the daily support under one roof, and take
+        responsibility for how they fit.
+      </p>
+    </div>
+    <Photo
+      name="planning-cards"
+      class="city"
+      panes={[3, 2]}
+      ratio="var(--city-ratio)"
+      focus="45% 50%"
+      sizes="(min-width: 60rem) 58vw, 100vw"
+    />
+  </section>
+
+  <section class="section wrap aims">
+    <Photo name="window-chairs" panes={[4, 1]} ratio="var(--aims-ratio)" focus="50% 70%" sizes="100vw" />
+    <div class="grid">
+      <div data-rise>
+        <h2>Our mission</h2>
+        <p class="lead">To give every business technology it can understand, afford and rely on.</p>
+      </div>
+      <div data-rise style="--i:1">
+        <h2>Our vision</h2>
+        <p class="lead">A city full of companies whose systems help them grow instead of holding them back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap values">
+    <h2 data-rise>What we care about</h2>
+    <ul>
+      {
+        values.map((v) => (
+          <li data-rise>
+            <h3>{v.name}</h3>
+            <p>{v.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section dark team">
+    <div class="wrap grid">
+      <Photo name="metro-window" class="train" ratio="var(--train-ratio)" focus="60% 40%" sizes="(min-width: 60rem) 42vw, 100vw" />
+      <div class="roles">
+        <h2 data-rise>Who works on your project</h2>
+        <p class="lead" data-rise style="--i:1">A project gets the people it needs, and one lead who stays from the first call.</p>
+        <ul>
+          {
+            roles.map((r) => (
+              <li data-rise>
+                <span class="pane-mark lit-mark" aria-hidden="true" />
+                <p>
+                  <strong>{r.name}</strong> {r.text}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <TalkBand line="Tell us what progress would look like for you this year." />
+</Base>
+
+<style>
+  /* Anek Devanagari, cut down to the one word it sets here. */
+  @font-face {
+    font-family: 'Anek Pragati';
+    src: url('../assets/fonts/pragati.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: swap;
+  }
+
+  .top {
+    --top-ratio: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: var(--mullion);
+    min-height: min(50rem, max(38rem, calc(100svh - 6.5rem)));
+  }
+
+  .sign {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.25rem, 2.2vw, 2rem);
+    overflow: clip;
+  }
+
+  .word {
+    margin-left: -0.02em;
+    padding-top: 0.19em;
+    font-family: 'Anek Pragati', 'Nirmala UI', sans-serif;
+    font-size: 44cqi;
+    font-weight: 560;
+    line-height: 1.02;
+    white-space: nowrap;
+    color: var(--lit);
+  }
+
+  .means .lead {
+    margin-top: 1.25rem;
+    max-width: 30em;
+  }
+
+  .who {
+    align-items: stretch;
+    row-gap: 2.5rem;
+    --city-ratio: auto;
+  }
+
+  .words {
+    grid-column: 1 / span 5;
+    padding-block: clamp(0rem, 3vw, 3rem);
+  }
+
+  .words .lead {
+    margin: 1.75rem 0 1.25rem;
+  }
+
+  .who :global(.city) {
+    grid-column: 6 / -1;
+    height: 100%;
+    min-height: clamp(20rem, 46vw, 44rem);
+    margin-left: clamp(0rem, 2vw, 2rem);
+  }
+
+  .aims {
+    --aims-ratio: 21 / 9;
+  }
+
+  .aims .grid {
+    margin-top: clamp(2rem, 3.5vw, 3.5rem);
+    row-gap: 2.5rem;
+  }
+
+  .aims .grid > div {
+    grid-column: span 6;
+  }
+
+  .aims .lead {
+    margin-top: 1rem;
+    max-width: 26em;
+  }
+
+  .values ul {
+    display: grid;
+    gap: clamp(1.75rem, 3vw, 3rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .values li {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: baseline;
+  }
+
+  .values li p {
+    max-width: 52ch;
+  }
+
+  .values h3 {
+    font-size: var(--title);
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+  }
+
+  .team {
+    --frame: var(--evergreen);
+    --train-ratio: auto;
+    padding-block: clamp(4rem, 7vw, 7rem);
+  }
+
+  .team .grid {
+    align-items: stretch;
+    row-gap: 2.5rem;
+  }
+
+  .team :global(.train) {
+    grid-column: 1 / span 5;
+    height: 100%;
+  }
+
+  .roles {
+    grid-column: 7 / -1;
+  }
+
+  .roles .lead {
+    margin-top: 1.25rem;
+  }
+
+  .roles ul {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(2rem, 3.5vw, 3.25rem);
+  }
+
+  .roles li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8em;
+    align-items: baseline;
+  }
+
+  @media (max-width: 60rem) {
+    .top {
+      --top-ratio: 16 / 9;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    .words,
+    .who :global(.city),
+    .team :global(.train),
+    .roles {
+      grid-column: 1 / -1;
+    }
+
+    .who {
+      --city-ratio: 4 / 3;
+    }
+
+    .who :global(.city) {
+      min-height: 0;
+      margin-left: 0;
+    }
+
+    .team {
+      --train-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .aims .grid > div {
+      grid-column: 1 / -1;
+    }
+
+    .aims {
+      --aims-ratio: 3 / 2;
+    }
+
+    .values li {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.4rem;
+    }
+  }
+</style>

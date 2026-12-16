@@ -1,0 +1,535 @@
+---
+import Base from '../layouts/Base.astro';
+import Tower from '../components/Tower.astro';
+import ProblemPicker from '../components/ProblemPicker.astro';
+import Photo from '../components/Photo.astro';
+import TalkBand from '../components/TalkBand.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+const fromTheTop = [...services].reverse();
+
+// How the work runs. Each step adds storeys, and more of them are lit.
+const steps = [
+  { name: 'Assess', text: 'We look at your systems, costs and risks, and talk to the people who use them every day.', rows: 2, lit: 1 },
+  { name: 'Design', text: 'You get a plan in plain words: what changes, in what order, what it costs and who owns it.', rows: 3, lit: 4 },
+  { name: 'Implement', text: 'We build and move things in stages you can see, with a way back at every stage.', rows: 5, lit: 13 },
+  { name: 'Optimise', text: 'We stay on to measure, tune and trim, so the system keeps fitting the business.', rows: 7, lit: 28 },
+];
+
+const trades = [
+  { name: 'Finance', text: 'Controlled access, clear audit trails and month-end reports that arrive on time.' },
+  { name: 'Retail', text: 'One stock figure across the shop, the website and the store room.' },
+  { name: 'Logistics', text: 'Dispatch, tracking and warehouse systems that stay connected.' },
+  { name: 'Healthcare', text: 'Records that are private, backed up and quick to find.' },
+  { name: 'Startups', text: 'A cloud setup that can grow without being rebuilt next year.' },
+  { name: 'Large operations', text: 'Old systems replaced in phases, while the work carries on.' },
+];
+---
+
+<Base
+  title={`${site.name} | Cloud, web and IT services in New Delhi`}
+  description="Cloud, websites and apps, DevOps, data, cyber security, managed IT and consulting from one team at Pragati Tower, Rajendra Place, New Delhi."
+  credits={['team-window', 'warehouse', 'ledger', 'autos']}
+>
+  <section class="stage wrap">
+    <div class="pitch">
+      <h1>All your IT under one roof</h1>
+      <p class="lead">
+        {site.name} builds and runs cloud systems, websites, data and security for growing businesses, from the fifth
+        floor of Pragati Tower in New Delhi.
+      </p>
+      <ProblemPicker />
+    </div>
+    <Tower />
+  </section>
+
+  <section class="section wrap grid together">
+    <Photo
+      name="team-window"
+      class="seen"
+      panes={[3, 2]}
+      ratio="var(--frame-ratio)"
+      focus="38% 50%"
+      sizes="(min-width: 60rem) 100vw, 130vw"
+      blinds
+    />
+    <div class="case">
+      <h2 data-rise>One team, start to finish</h2>
+      <p class="lead" data-rise style="--i:1">When five suppliers each own a piece, nobody owns the outage.</p>
+      <ul>
+        <li data-rise style="--i:2">
+          <h3><span class="pane-mark lit-mark" aria-hidden="true"></span>One plan</h3>
+          <p>Cloud, code, data and security decided together, so they fit together.</p>
+        </li>
+        <li data-rise style="--i:3">
+          <h3><span class="pane-mark lit-mark" aria-hidden="true"></span>One owner</h3>
+          <p>A named person answers for the result, not just for their part of it.</p>
+        </li>
+        <li data-rise style="--i:4">
+          <h3><span class="pane-mark lit-mark" aria-hidden="true"></span>One number</h3>
+          <p>Whatever breaks, you call the same people who built it.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section dark index">
+    <div class="wrap">
+      <h2 data-rise>Seven services, one building</h2>
+      <ul>
+        {
+          fromTheTop.map((s, i) => (
+            <li data-rise style={`--i:${i % 2}`}>
+              <a href={`/services#${s.id}`}>
+                <span class="sash" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span class="title">{s.name}</span>
+                <span class="line">{s.line}</span>
+              </a>
+            </li>
+          ))
+        }
+        <li class="unsure" data-rise style="--i:1">
+          <p class="lead">Not sure which one you need? Most people are not. Describe the problem and we will match it.</p>
+          <a class="button" href="/contact">Describe the problem</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section wrap rising">
+    <div class="grid">
+      <h2 data-rise>How a project rises</h2>
+      <p class="lead" data-rise style="--i:1">
+        The same four steps, whether we are moving one server or rebuilding the way a company works.
+      </p>
+    </div>
+    <ol>
+      {
+        steps.map((s, n) => (
+          <li>
+            <div data-rise style={`--i:${n}`}>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </div>
+            <div class="storeys" data-lights aria-hidden="true">
+              {Array.from({ length: s.rows * 4 }, (_, i) => {
+                const up = s.rows * 4 - 1 - i;
+                return <i class:list={{ on: up < s.lit }} style={`--i:${up}`} />;
+              })}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap trades">
+    <div class="grid">
+      <Photo name="warehouse" class="wide" panes={[2, 2]} ratio="4 / 3" focus="40% 60%" sizes="(min-width: 60rem) 56vw, 100vw" />
+      <div class="beside">
+        <h2 data-rise>Systems for real work</h2>
+        <p class="lead" data-rise style="--i:1">
+          A warehouse, a clinic and a trading desk run on different software. What they need from it is the same: that it
+          works, and that someone answers when it does not.
+        </p>
+        <Photo name="ledger" ratio="4 / 3" focus="60% 40%" sizes="(min-width: 60rem) 38vw, 100vw" />
+      </div>
+    </div>
+    <ul>
+      {
+        trades.map((t, i) => (
+          <li data-rise style={`--i:${i % 3}`}>
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section city">
+    <div class="wrap grid">
+      <h2 data-rise>Find us in New Delhi</h2>
+      <p class="lead" data-rise style="--i:1">
+        Come up to the fifth floor of Pragati Tower in Rajendra Place, or tell us about it from where you are.
+      </p>
+    </div>
+    <Photo name="autos" panes={[4, 2]} ratio="var(--city-ratio)" focus="50% 78%" sizes="(min-width: 46rem) 100vw, 160vw" />
+  </section>
+
+  <TalkBand line="Tell us what is slow, costly or worrying. We will tell you where we would start." />
+</Base>
+
+<style>
+  /* ---------- first screen ---------- */
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .pitch {
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(1rem, 3.5svh, 3rem) 0;
+  }
+
+  .pitch .lead {
+    margin-top: 1.75rem;
+    max-width: 30em;
+  }
+
+  .pitch :global(.picker) {
+    margin-top: clamp(1.75rem, 4svh, 2.75rem);
+  }
+
+  .stage :global(.tower) {
+    min-height: min(54rem, max(43rem, 100svh - 6rem));
+  }
+
+  @media (max-width: 60rem) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stage :global(.tower) {
+      min-height: 35rem;
+    }
+  }
+
+  /* ---------- one team ---------- */
+
+  .together {
+    --frame-ratio: 1 / 1;
+    align-items: stretch;
+    row-gap: 2.5rem;
+  }
+
+  .together :global(.seen) {
+    grid-column: 1 / span 7;
+    min-height: 100%;
+  }
+
+  .case {
+    grid-column: 8 / -1;
+    display: flex;
+    flex-direction: column;
+    padding-left: clamp(0rem, 2.5vw, 3rem);
+  }
+
+  .case .lead {
+    margin-top: 1.5rem;
+  }
+
+  .case ul {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: auto;
+    padding-top: 3rem;
+  }
+
+  .case h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55em;
+  }
+
+  .case li p {
+    margin-top: 0.25rem;
+    max-width: 36ch;
+  }
+
+  @media (max-width: 60rem) {
+    .together {
+      --frame-ratio: 4 / 3;
+    }
+
+    .together :global(.seen),
+    .case {
+      grid-column: 1 / -1;
+      padding-left: 0;
+    }
+
+    .case ul {
+      margin-top: 0;
+    }
+  }
+
+  /* ---------- services ---------- */
+
+  .index {
+    padding-block: clamp(4rem, 8vw, 8rem);
+  }
+
+  .index ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 3.6vw, 3.5rem) var(--gutter);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .unsure {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .index a:not(.button) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(1rem, 1.6vw, 1.5rem);
+    align-items: start;
+    text-decoration: none;
+  }
+
+  .sash {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    grid-row: span 2;
+    width: clamp(2.75rem, 4.4vw, 4rem);
+    aspect-ratio: 5 / 6;
+  }
+
+  .sash i {
+    background: var(--evergreen-up);
+    transition: background-color 260ms ease;
+  }
+
+  .sash i:nth-child(2) {
+    background: var(--lit);
+  }
+
+  .title {
+    font-size: var(--title);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+  }
+
+  .line {
+    margin-top: 0.4rem;
+    max-width: 38ch;
+    color: var(--on-dark-soft);
+    text-wrap: balance;
+  }
+
+  a:focus-visible .sash i {
+    background: var(--lit);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .index a:hover .sash i {
+      background: var(--lit);
+    }
+
+    .index a:hover .sash i:nth-child(3) {
+      transition-delay: 50ms;
+    }
+
+    .index a:hover .sash i:nth-child(4) {
+      transition-delay: 100ms;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .index ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- process ---------- */
+
+  .rising h2 {
+    grid-column: 1 / span 6;
+  }
+
+  .rising .grid .lead {
+    grid-column: 7 / -1;
+    max-width: 28em;
+  }
+
+  .rising ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gutter);
+    margin-top: clamp(2rem, 3vw, 3rem);
+  }
+
+  .rising li {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 1.5rem;
+  }
+
+  .rising li p {
+    margin-top: 0.3rem;
+    max-width: 34ch;
+  }
+
+  .storeys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 6px;
+    background: var(--evergreen);
+  }
+
+  .storeys i {
+    height: clamp(1.75rem, 3.5vw, 3.1rem);
+    background: var(--evergreen-up);
+  }
+
+  .storeys .on {
+    background: var(--lit);
+  }
+
+  @media (max-width: 46rem) {
+    .rising h2,
+    .rising .grid .lead {
+      grid-column: 1 / -1;
+    }
+
+    .rising .grid .lead {
+      margin-top: 1rem;
+    }
+
+    .rising ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .rising li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 7.5rem;
+      align-items: end;
+      gap: 1.25rem;
+    }
+
+    .storeys {
+      gap: 4px;
+      padding: 4px;
+    }
+
+    .storeys i {
+      height: 1.3rem;
+    }
+  }
+
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .storeys .on {
+      opacity: 0;
+      transform: scale(0.9);
+      transition:
+        opacity 380ms ease,
+        transform 480ms var(--ease-out);
+      transition-delay: calc(120ms + var(--i) * 35ms);
+      animation: failsafe 1ms 5s forwards;
+    }
+
+    .storeys.is-in .on {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- industries ---------- */
+
+  .trades .grid {
+    align-items: stretch;
+    row-gap: 2.5rem;
+  }
+
+  .trades :global(.wide) {
+    grid-column: 1 / span 7;
+    height: 100%;
+    width: 100%;
+  }
+
+  .beside {
+    grid-column: 8 / -1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-left: clamp(0rem, 2.5vw, 3rem);
+  }
+
+  .beside .lead {
+    margin-top: -0.75rem;
+  }
+
+  .trades ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem var(--gutter);
+    margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  .trades li p {
+    margin-top: 0.3rem;
+    max-width: 36ch;
+  }
+
+  @media (max-width: 60rem) {
+    .trades :global(.wide),
+    .beside {
+      grid-column: 1 / -1;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 46rem) {
+    .trades ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  /* ---------- the city ---------- */
+
+  .city {
+    --city-ratio: 21 / 9;
+  }
+
+  .city h2 {
+    grid-column: 1 / span 7;
+  }
+
+  .city .lead {
+    grid-column: 8 / -1;
+    align-self: end;
+  }
+
+  .city :global(.photo) {
+    margin-top: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  .city + :global(.band) {
+    margin-top: 0;
+  }
+
+  @media (max-width: 46rem) {
+    .city {
+      --city-ratio: 4 / 5;
+    }
+
+    .city h2,
+    .city .lead {
+      grid-column: 1 / -1;
+    }
+
+    .city .lead {
+      margin-top: 1rem;
+    }
+  }
+</style>

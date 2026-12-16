@@ -1,0 +1,175 @@
+---
+// Pick a problem and the floors that solve it light up in the tower beside it.
+// A native radio group plus :has(): it works by touch, by keyboard, and without JavaScript.
+import { problems, serviceById } from '../data/services';
+
+const on = (id: string) => `.stage:has(#need-${id}:checked)`;
+
+const rules = problems
+  .map((p) => {
+    const start = `${on(p.id)} .floor[data-floor="${p.start}"]`;
+    const also = p.also.map((a) => `${on(p.id)} .floor[data-floor="${a}"]`);
+    return [
+      `${on(p.id)} [data-answer="${p.id}"]{display:grid}`,
+      `${start}{color:var(--on-dark);font-weight:650}`,
+      `${start} .w{--unlit:var(--lit);--shade:#14352d}`,
+      `${also.join(',')}{color:var(--on-dark)}`,
+      `${also.map((a) => `${a} .partly`).join(',')}{--unlit:var(--lit);--shade:#14352d}`,
+    ].join('');
+  })
+  .join('');
+---
+
+<style is:inline set:html={rules}></style>
+
+<fieldset class="picker">
+  <legend>What is getting in your way?</legend>
+  <div class="choices">
+    {
+      problems.map((p, i) => (
+        <label>
+          <input type="radio" name="need" id={`need-${p.id}`} value={p.id} checked={i === 0} />
+          <span class="pane-mark" aria-hidden="true" />
+          {p.label}
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
+
+<div class="answers" aria-live="polite">
+  {
+    problems.map((p) => (
+      <div class="answer" data-answer={p.id}>
+        <p>{p.advice}</p>
+        <div class="go">
+          <a class="button" href={`/contact?need=${p.id}`}>
+            Talk to us about this
+          </a>
+          <a class="link" href={`/services#${p.start}`}>
+            {serviceById[p.start].name}
+          </a>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .picker {
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .choices {
+    text-wrap: balance;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+    margin-top: 0.75rem;
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    min-height: 3rem;
+    padding: 0.6rem 1rem 0.5rem;
+    background: var(--ground-step);
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 150ms var(--ease-out);
+  }
+
+  label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  label:active {
+    transform: scale(0.985);
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .pane-mark {
+    color: var(--evergreen);
+    transition: color 180ms ease;
+  }
+
+  label:has(:checked) {
+    background: var(--evergreen);
+    color: var(--on-dark);
+  }
+
+  label:has(:checked) .pane-mark {
+    color: var(--lit);
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    z-index: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    label:not(:has(:checked)):hover {
+      background: #cfd7cf;
+    }
+  }
+
+  .answers {
+    margin-top: 1.5rem;
+    min-height: 8.25rem;
+  }
+
+  .answer {
+    display: none;
+    gap: 1.125rem;
+    max-width: 38rem;
+  }
+
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .answer {
+      transition:
+        opacity 280ms var(--ease-out),
+        transform 280ms var(--ease-out);
+
+      @starting-style {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .choices {
+      grid-template-columns: 1fr;
+    }
+
+    .answers {
+      min-height: 11rem;
+    }
+  }
+</style>
