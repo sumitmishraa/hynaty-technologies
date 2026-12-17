@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
-import { site, mapUrl } from '../data/site';
+import MessageArt from '../components/MessageArt.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
 import { faq } from '../data/faq';
 
 const ways = [
@@ -15,8 +17,7 @@ const ways = [
 
 <Base
   title={`Contact ${site.name} | Rajendra Place, New Delhi`}
-  description={`Call ${site.phone.display}, write to ${site.email} or visit ${site.address.office}, Pragati Tower, Rajendra Place, New Delhi.`}
-  credits={['call', 'connaught', 'advice']}
+  description={`Call ${site.phone.display}, write to ${site.email} or send a WhatsApp message. ${site.name} is an IT company for businesses, based in Rajendra Place, New Delhi.`}
 >
   <section class="top sun">
     <div class="wrap">
@@ -38,7 +39,7 @@ const ways = [
             ))
           }
         </ul>
-        <Photo name="call" focus="50% 35%" ratio="auto" sizes="(min-width: 60rem) 34rem, 92vw" eager />
+        <div class="art"><MessageArt /></div>
       </div>
       <div class="form">
         <h2>Send us a message</h2>
@@ -48,21 +49,24 @@ const ways = [
   </section>
 
   <section class="section">
-    <div class="wrap visit">
-      <div class="where">
-        <h2>Visit our office</h2>
-        <address class="lead">
-          {site.legalName}<br />
-          {site.address.office}, {site.address.building}<br />
-          {site.address.area}, {site.address.city}
-        </address>
-        <p>We are close to Rajendra Place metro station on the Blue Line. Please call before you come, so someone is free to meet you.</p>
-        <a class="button" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+    <div class="wrap offer">
+      <div class="what">
+        <h2>What you can ask us about</h2>
+        <p class="lead">Seven services for your business, all from one team. Choose one to see what is included.</p>
+        <ul>
+          {
+            services.map((s) => (
+              <li>
+                <a href={`/services#${s.id}`}>
+                  {s.name}
+                  <Icon name="arrow" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <div>
-        <Photo name="connaught" focus="50% 45%" ratio="3 / 2" sizes="(min-width: 56rem) 45vw, 92vw" />
-        <p class="caption">Connaught Place, a few metro stops from our office.</p>
-      </div>
+      <Photo name="meeting" focus="55% 50%" ratio="auto" sizes="(min-width: 60rem) 42vw, 92vw" />
     </div>
   </section>
 
@@ -115,8 +119,8 @@ const ways = [
   .ways a {
     display: flex;
     align-items: center;
-    gap: 1.1rem;
-    padding: 0.9rem 1.35rem;
+    gap: clamp(0.75rem, 3vw, 1.1rem);
+    padding: 0.9rem clamp(1rem, 4vw, 1.35rem);
     border-radius: var(--round);
     background: var(--white);
     line-height: 1.35;
@@ -132,13 +136,18 @@ const ways = [
 
   .ways strong {
     display: block;
-    font-size: 1.3125rem;
+    font-size: clamp(0.875rem, 4.4vw, 1.3125rem);
     font-weight: 700;
     overflow-wrap: anywhere;
   }
 
-  .say :global(.photo) {
-    min-height: 13rem;
+  /* The drawing stands on the same line as the foot of the form. */
+  .art {
+    align-self: end;
+    width: 100%;
+    max-width: 31rem;
+    margin-inline: auto;
+    padding-top: 0.75rem;
   }
 
   .form {
@@ -152,31 +161,47 @@ const ways = [
     font-size: clamp(1.5rem, 1.35rem + 0.7vw, 2rem);
   }
 
-  .visit,
+  .offer,
   .faq {
     display: grid;
     gap: 2rem clamp(2rem, 6vw, 6rem);
-    align-items: center;
   }
 
-  .where {
+  .offer > :global(.photo) {
+    min-height: 17rem;
+  }
+
+  .what {
     display: grid;
-    justify-items: start;
-    gap: 1.1rem;
+    align-content: center;
+    gap: 1rem;
   }
 
-  .where p {
-    max-width: 30em;
-  }
-
-  .caption {
+  .what ul {
+    display: grid;
+    gap: 0.6rem;
     margin-top: 0.75rem;
-    color: var(--soft);
-    font-size: 1rem;
   }
 
-  .faq {
-    align-items: start;
+  .what li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+    padding: 0.9rem 1.35rem;
+    border-radius: var(--round);
+    background: var(--sand);
+    font-size: 1.1875rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+
+  .what :global(.icon) {
+    flex: none;
+    color: var(--teal);
+    transition: transform 160ms var(--ease);
   }
 
   .ask {
@@ -241,17 +266,34 @@ const ways = [
     summary:hover {
       color: var(--teal);
     }
+
+    .what li a:hover {
+      background: var(--sun);
+    }
+
+    .what li a:hover :global(.icon) {
+      transform: translateX(4px);
+    }
   }
 
-  @media (min-width: 56rem) {
-    .visit {
+  @media (min-width: 36rem) {
+    .what ul {
       grid-template-columns: 1fr 1fr;
+    }
+
+    /* Seven in two columns: the last one takes the whole row. */
+    .what li:last-child {
+      grid-column: 1 / -1;
     }
   }
 
   @media (min-width: 60rem) {
     .top .wrap {
       grid-template-columns: 1fr 1.15fr;
+    }
+
+    .offer {
+      grid-template-columns: 6fr 5fr;
     }
 
     .faq {

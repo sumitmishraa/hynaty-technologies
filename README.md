@@ -28,11 +28,11 @@ npm run preview  # look at the production files
 | Name, address, phone, WhatsApp number, email, menu | `src/data/site.ts` |
 | The seven services, with what is included and the tools | `src/data/services.ts` |
 | The questions on the contact page | `src/data/faq.ts` |
-| Photographs, their descriptions and credits | `src/data/images.ts` and `src/assets/photos/` |
+| Photographs, their descriptions and sources | `src/data/images.ts` and `src/assets/photos/` |
 | Colours, type sizes, spacing | `src/styles/tokens.css` |
 | The words on a page | the matching file in `src/pages/` |
 
-**Swap a photograph:** save the new file over the old one in `src/assets/photos/` with the same name, then update its description (`alt`) and credit (`by`) in `src/data/images.ts`.
+**Swap a photograph:** save the new file over the old one in `src/assets/photos/` with the same name, then update its description (`alt`) and photographer (`by`) in `src/data/images.ts`.
 
 ## The enquiry form
 
@@ -40,6 +40,6 @@ The form does not store or send anything itself. It writes the message and opens
 
 ## Photographs and typeface
 
-All photographs come from [Unsplash](https://unsplash.com) under the [Unsplash licence](https://unsplash.com/license), which allows free commercial use. `src/data/images.ts` records the photographer and source of each one, and every page credits its photographers in the footer. The photographs do not show Hynaty's staff, clients or office.
+All photographs come from [Unsplash](https://unsplash.com) under the [Unsplash licence](https://unsplash.com/license), which allows free commercial use without a credit. `src/data/images.ts` records the photographer and source of each one. The photographs do not show Hynaty's staff, clients or office.
 
 The typeface is Figtree by Erik Kennedy, under the SIL Open Font Licence. It is served from this site.

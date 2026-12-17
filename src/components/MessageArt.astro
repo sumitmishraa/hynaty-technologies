@@ -1,0 +1,87 @@
+---
+// Drawing for the contact page: a message reaches a laptop and an answer is being typed.
+---
+
+<svg class="art" viewBox="0 0 520 262" aria-hidden="true">
+  <!-- Plant -->
+  <g fill="var(--teal)">
+    <path d="M74 190C36 182 24 150 28 122c30 6 48 30 46 68Z"></path>
+    <path d="M78 190c-10-42 2-78 24-96 18 30 10 70-24 96Z"></path>
+    <path d="M84 190c4-28 20-44 44-48 2 26-14 46-44 48Z"></path>
+  </g>
+  <path d="M46 186h66l-8 60H54Z" fill="var(--white)"></path>
+
+  <!-- Laptop -->
+  <rect x="158" y="62" width="232" height="164" rx="14" fill="var(--ink)"></rect>
+  <rect x="169" y="73" width="210" height="142" rx="5" fill="var(--white)"></rect>
+  <path d="M130 226h288v6a14 14 0 0 1-14 14H144a14 14 0 0 1-14-14Z" fill="var(--ink-2)"></path>
+  <path d="M246 226h56v3a5 5 0 0 1-5 5h-46a5 5 0 0 1-5-5Z" fill="var(--ink)"></path>
+
+  <!-- The conversation -->
+  <path d="M197 88h92a12 12 0 0 1 12 12v22a12 12 0 0 1-12 12h-88l-16 12v-46a12 12 0 0 1 12-12Z" fill="var(--sand)"></path>
+  <path d="M202 104h82M202 118h54" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"></path>
+  <path d="M276 152h76a12 12 0 0 1 12 12v42l-16-12h-72a12 12 0 0 1-12-12v-18a12 12 0 0 1 12-12Z" fill="var(--yellow)"></path>
+  <g class="dots" fill="var(--ink)">
+    <circle cx="294" cy="173" r="5"></circle>
+    <circle cx="314" cy="173" r="5"></circle>
+    <circle cx="334" cy="173" r="5"></circle>
+  </g>
+
+  <!-- Envelope on its way in -->
+  <g class="letter">
+    <rect x="408" y="30" width="88" height="62" rx="9" fill="var(--white)"></rect>
+    <path d="m415 40 37 28 37-28" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+
+  <!-- Cup -->
+  <path d="M474 204h10a14 14 0 0 1 0 28h-12" fill="none" stroke="var(--teal)" stroke-width="7"></path>
+  <path d="M432 194h44v38a14 14 0 0 1-14 14h-16a14 14 0 0 1-14-14Z" fill="var(--teal)"></path>
+
+  <rect y="246" width="520" height="16" rx="8" fill="var(--yellow)"></rect>
+</svg>
+
+<style>
+  .art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Both movements play a few times when the page opens, then rest. */
+  @media (prefers-reduced-motion: no-preference) {
+    .dots circle {
+      animation: type 1.1s ease-in-out 4;
+    }
+
+    .dots circle:nth-child(2) {
+      animation-delay: 140ms;
+    }
+
+    .dots circle:nth-child(3) {
+      animation-delay: 280ms;
+    }
+
+    .letter {
+      animation: arrive 700ms var(--ease) both;
+    }
+  }
+
+  @keyframes type {
+    0%,
+    60%,
+    100% {
+      transform: none;
+    }
+
+    30% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translate(24px, -14px);
+    }
+  }
+</style>

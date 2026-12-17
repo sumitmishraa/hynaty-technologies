@@ -2,25 +2,21 @@
 import '@fontsource-variable/figtree/wght.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
-import { site, nav, mapUrl } from '../data/site';
-import { photos, type PhotoName } from '../data/images';
+import { site, nav } from '../data/site';
 import Mark from '../components/Mark.astro';
 import { services } from '../data/services';
 
 interface Props {
   title: string;
   description: string;
-  /** Photographs used on the page, credited in the footer. */
-  credits?: PhotoName[];
   noindex?: boolean;
 }
 
-const { title, description, credits = [], noindex = false } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
 const canonical = new URL(path, Astro.site).href;
 const shareImage = new URL('/share.png', Astro.site).href;
-const by = [...new Set(credits.map((c) => photos[c].by))];
 
 const organisation = {
   '@context': 'https://schema.org',
@@ -122,8 +118,7 @@ const organisation = {
             <address>
               {site.legalName}<br />
               {site.address.office}, {site.address.building}<br />
-              {site.address.area}, {site.address.city}<br />
-              <a class="link" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+              {site.address.area}, {site.address.city}
             </address>
           </div>
           <nav aria-label="Services">
@@ -141,10 +136,7 @@ const organisation = {
             <a href={`https://wa.me/${site.phone.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
           </div>
         </div>
-        <div class="end">
-          <p>© {new Date().getFullYear()} {site.legalName}</p>
-          {by.length > 0 && <p>Photographs on this page: {by.join(', ')}, from Unsplash.</p>}
-        </div>
+        <p class="end">© {new Date().getFullYear()} {site.legalName}</p>
       </div>
     </footer>
   </body>
@@ -312,7 +304,8 @@ const organisation = {
     gap: 2.5rem var(--gap);
   }
 
-  .cols > :first-child {
+  .cols > :first-child,
+  .cols > .list {
     grid-column: 1 / -1;
   }
 
@@ -343,8 +336,6 @@ const organisation = {
   }
 
   .end {
-    display: grid;
-    gap: 0.4rem;
     margin-top: clamp(2.5rem, 5vw, 4rem);
     color: var(--soft-on-ink);
     font-size: 0.9375rem;
@@ -410,7 +401,8 @@ const organisation = {
       grid-template-columns: 2fr 1.2fr 1fr 1.2fr;
     }
 
-    .cols > :first-child {
+    .cols > :first-child,
+    .cols > .list {
       grid-column: auto;
     }
   }

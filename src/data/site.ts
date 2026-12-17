@@ -13,12 +13,8 @@ export const site = {
     country: 'India',
   },
   phone: { display: '+91 70659 59023', tel: '+917065959023', whatsapp: '917065959023' },
-  email: 'info@hynatytech.com',
+  email: 'info@hynatytechnologies.com',
 } as const;
-
-export const mapUrl =
-  'https://www.google.com/maps/search/?api=1&query=' +
-  encodeURIComponent('Pragati Tower, Rajendra Place, New Delhi');
 
 export const nav = [
   { href: '/', label: 'Home' },

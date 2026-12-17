@@ -3,8 +3,6 @@ import type { ServiceId } from './services';
 import advice from '../assets/photos/advice.jpg';
 import call from '../assets/photos/call.jpg';
 import charts from '../assets/photos/charts.jpg';
-import connaught from '../assets/photos/connaught.jpg';
-import doctor from '../assets/photos/doctor.jpg';
 import handshake from '../assets/photos/handshake.jpg';
 import headset from '../assets/photos/headset.jpg';
 import helping from '../assets/photos/helping.jpg';
@@ -14,17 +12,15 @@ import meeting from '../assets/photos/meeting.jpg';
 import notes from '../assets/photos/notes.jpg';
 import outdoors from '../assets/photos/outdoors.jpg';
 import phone from '../assets/photos/phone.jpg';
-import shop from '../assets/photos/shop.jpg';
 import startup from '../assets/photos/startup.jpg';
 import talking from '../assets/photos/talking.jpg';
 import team from '../assets/photos/team.jpg';
-import warehouse from '../assets/photos/warehouse.jpg';
 import website from '../assets/photos/website.jpg';
 
 interface Entry {
   src: ImageMetadata;
   alt: string;
-  /** Photographer, credited in the footer of every page that uses the picture. */
+  /** Photographer. Kept here as a record; the licence asks for no credit on the site. */
   by: string;
   /** The page is unsplash.com/photos/ followed by this. */
   source: string;
@@ -87,24 +83,6 @@ export const photos = {
     by: 'Ngital',
     source: 'six-colleagues-collaborating-around-a-conference-table-with-laptops-RdEFWm0N84o',
   },
-  shop: {
-    src: shop,
-    alt: 'A smiling young shopkeeper behind her counter in a pink embroidered kurta',
-    by: 'Bill Fairs',
-    source: 'a-smiling-young-woman-in-a-pink-embroidered-shirt-dQ_wawhNzT4',
-  },
-  doctor: {
-    src: doctor,
-    alt: 'A smiling older doctor with a stethoscope around his neck',
-    by: 'Frederick Medina',
-    source: 'a-man-with-a-stethoscope-on-his-neck-PZym9GEP5I0',
-  },
-  warehouse: {
-    src: warehouse,
-    alt: 'A smiling woman in a blue shirt at a computer in a warehouse',
-    by: 'EqualStock',
-    source: 'woman-working-at-a-desk-in-a-factory-h8H_tTEDE0Y',
-  },
   startup: {
     src: startup,
     alt: 'Young colleagues working on laptops around a shared white table',
@@ -146,12 +124,6 @@ export const photos = {
     alt: 'Two men sitting and talking in a bright courtyard',
     by: 'DP Singh Bhullar',
     source: 'two-men-talking-on-sunlit-patio-9EvHU74U0-Q',
-  },
-  connaught: {
-    src: connaught,
-    alt: 'A white colonnaded corner building in Connaught Place, New Delhi, in morning light',
-    by: 'Deepak Swarnkar',
-    source: 'a-large-white-building-sitting-on-the-side-of-a-street-DLIo9wm1zso',
   },
 } satisfies Record<string, Entry>;
 

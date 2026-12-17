@@ -7,24 +7,37 @@ import { services } from '../data/services';
 import { servicePhoto, type PhotoName } from '../data/images';
 
 const steps = [
-  { name: 'You tell us the problem', text: 'In your own words, by phone, on WhatsApp or at our office.' },
+  { name: 'You tell us the problem', text: 'In your own words, by phone, on WhatsApp or by email.' },
   { name: 'We give you a clear plan', text: 'What we will do, how long it takes and what it costs, in writing.' },
   { name: 'We do the work', text: 'In small steps you can see, so your business keeps running.' },
   { name: 'We stay to help', text: 'When something needs fixing or changing, you call the same team.' },
 ];
 
-const people: { name: string; text: string; photo: PhotoName; focus: string }[] = [
-  { name: 'Shops', text: 'One stock count for the counter and the website.', photo: 'shop', focus: '42% 50%' },
-  { name: 'Clinics', text: 'Patient records that are private and quick to find.', photo: 'doctor', focus: '50% 60%' },
-  { name: 'Warehouses', text: 'Orders, dispatch and billing that stay in step.', photo: 'warehouse', focus: '36% 50%' },
-  { name: 'Offices and startups', text: 'Laptops, email and software that just work.', photo: 'startup', focus: '78% 50%' },
+const companies: { name: string; text: string; photo: PhotoName; focus: string }[] = [
+  {
+    name: 'Growing companies',
+    text: 'We set up your website, laptops, email and cloud properly from the start, so they keep up as you hire.',
+    photo: 'startup',
+    focus: '70% 50%',
+  },
+  {
+    name: 'Established companies',
+    text: 'We replace old systems and connect the ones you keep, in stages, while your business stays open.',
+    photo: 'handshake',
+    focus: '45% 40%',
+  },
+  {
+    name: 'Companies with an IT team',
+    text: 'We work beside your own people when they need extra hands for cloud, security, data or DevOps.',
+    photo: 'helping',
+    focus: '50% 40%',
+  },
 ];
 ---
 
 <Base
   title={`${site.name} | IT company in New Delhi for websites, cloud and IT support`}
   description={site.description}
-  credits={['team', ...services.map((s) => servicePhoto[s.id].name), 'meeting', ...people.map((p) => p.photo), 'call']}
 >
   <section class="hero sun">
     <div class="wrap">
@@ -88,16 +101,16 @@ const people: { name: string; text: string; photo: PhotoName; focus: string }[] 
   <section class="section who">
     <div class="wrap">
       <div class="open">
-        <h2>Who we help</h2>
-        <p class="lead">Any business that depends on computers, big or small.</p>
+        <h2>We work only with businesses</h2>
+        <p class="lead">Hynaty is a B2B company. Every service we offer is made for companies and the teams inside them.</p>
       </div>
       <ul>
         {
-          people.map((p) => (
+          companies.map((c) => (
             <li>
-              <Photo name={p.photo} focus={p.focus} ratio="4 / 5" sizes="(min-width: 60rem) 19rem, 45vw" />
-              <h3>{p.name}</h3>
-              <p>{p.text}</p>
+              <Photo name={c.photo} focus={c.focus} ratio="3 / 2" sizes="(min-width: 60rem) 26rem, 92vw" />
+              <h3>{c.name}</h3>
+              <p>{c.text}</p>
             </li>
           ))
         }
@@ -167,8 +180,7 @@ const people: { name: string; text: string; photo: PhotoName; focus: string }[] 
     }
   }
 
-  .services h3,
-  .who h3 {
+  .services h3 {
     margin: 1.1rem 0 0.25rem;
   }
 
@@ -178,8 +190,7 @@ const people: { name: string; text: string; photo: PhotoName; focus: string }[] 
     }
   }
 
-  .services p,
-  .who li p {
+  .services p {
     color: var(--soft);
     line-height: 1.45;
   }
@@ -238,8 +249,26 @@ const people: { name: string; text: string; photo: PhotoName; focus: string }[] 
 
   .who ul {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem var(--gap);
+    gap: 1.25rem var(--gap);
+  }
+
+  .who li {
+    overflow: hidden;
+    border-radius: var(--round);
+    background: var(--sand);
+  }
+
+  .who li :global(.photo) {
+    border-radius: 0;
+  }
+
+  .who h3 {
+    margin: 1.4rem 1.6rem 0.4rem;
+  }
+
+  .who li p {
+    margin: 0 1.6rem 1.75rem;
+    line-height: 1.5;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -258,6 +287,29 @@ const people: { name: string; text: string; photo: PhotoName; focus: string }[] 
   @media (min-width: 36rem) {
     .services {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* On a tablet the photograph sits beside the words. */
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .who li {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      grid-template-rows: 1fr auto auto 1fr;
+    }
+
+    .who li :global(.photo) {
+      grid-row: 1 / -1;
+    }
+
+    .who h3 {
+      grid-row: 2;
+      margin-top: 0;
+    }
+
+    .who li p {
+      grid-row: 3;
+      margin-bottom: 0;
     }
   }
 
@@ -298,7 +350,7 @@ const people: { name: string; text: string; photo: PhotoName; focus: string }[] 
     }
 
     .who ul {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>
